@@ -328,21 +328,24 @@ function render(){
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  document.title=L==='pl'?'Dublin, grudzień 2026':'Dublin, December 2026';
 }
-function go(id,push){if(!TABS.includes(id))id='fri';cur=id;renderTabs();if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+// Shareable state lives in the hash as #<lang>-<tab>, e.g. #pl-sun
+function parseHash(){const h=location.hash.slice(1).toLowerCase(),m=h.match(/^(en|pl)-([a-z]+)$/);return m?{lang:m[1],tab:m[2]}:{lang:null,tab:h}}
+function syncHash(){const h='#'+L+'-'+cur;if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){location.hash=h}}}
+function go(id,push){if(!TABS.includes(id))id='fri';cur=id;renderTabs();if(push)syncHash()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab,true)});
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=(TABS.indexOf(cur)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;go(TABS[i],true);$('tab-'+cur).focus();$('tab-'+cur).scrollIntoView({block:'nearest',inline:'nearest'})});
 $('panes').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;if(c.checked)TICK[c.dataset.id]=1;else delete TICK[c.dataset.id];saveTicks();const y=scrollY;renderTabs();scrollTo(0,y)});
 $('panes').addEventListener('click',e=>{if(e.target.id==='next'){let n;do{n=Math.floor(Math.random()*TRIVIA.length)}while(n===tf&&TRIVIA.length>1);tf=n;renderTabs()}
  const r=e.target.closest('[data-reset]');if(r){Object.keys(TICK).forEach(k=>{if(k.startsWith(r.dataset.reset+'-'))delete TICK[k]});saveTicks();renderTabs()}});
-addEventListener('hashchange',()=>go(location.hash.slice(1)));
+addEventListener('hashchange',()=>{const r=parseHash();if(r.lang&&r.lang!==L){L=r.lang;try{localStorage.setItem('dub-lang',L)}catch(e){};cur=TABS.includes(r.tab)?r.tab:cur;render()}else go(r.tab)});
 function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===th));try{localStorage.setItem('dub-theme',th)}catch(e){}}
 let th0=document.documentElement.dataset.theme;
 try{th0=localStorage.getItem('dub-theme')||th0}catch(e){}
 if(th0!=='light'&&th0!=='dark') th0=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('dub-lang',L)}catch(e){};render()}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('dub-lang',L)}catch(e){};render();syncHash()}));
 document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.th)));
-cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'fri';
-render();setTheme(th0);
+{const r=parseHash();if(r.lang)L=r.lang;cur=TABS.includes(r.tab)?r.tab:'fri'}
+render();setTheme(th0);if(location.hash)syncHash();
 }
 </script>
 </body>
