@@ -38,6 +38,7 @@ h1{font-size:clamp(36px,6vw,56px);line-height:1.02;font-weight:800;letter-spacin
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .seg button{font:500 14px "IBM Plex Sans",sans-serif;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button{display:inline-flex;align-items:center;gap:7px}.flag{width:22px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .hotel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .hotel small{color:var(--muted);font-size:13px;display:block}.hotel b{font-size:18px}.hotel span{color:var(--muted);font-size:14px;display:block}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
@@ -47,7 +48,7 @@ h1{font-size:clamp(36px,6vw,56px);line-height:1.02;font-weight:800;letter-spacin
 <div class="wrap">
 <header class="top">
  <div class="bar"><div class="sub" id="eyebrow"></div>
-  <div class="ctl"><div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pl">PL</button></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fu"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fv"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fu)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fv)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button><button data-lang="pl" aria-label="Polski"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 0h16v5H0z" fill="#fff"/><path d="M0 5h16v5H0z" fill="#DC143C"/></svg>PL</button></div>
   <div class="seg" role="group" aria-label="Theme"><button data-th="light" id="thL"></button><button data-th="dark" id="thD"></button></div></div></div>
  <h1 id="title"></h1>
  <div class="hotel"><div><small id="hLbl"></small><b>Ruby Molly Hotel by IHG</b><span id="hAddr"></span></div><div class="btns"><a class="btn" id="hMap" target="_blank" rel="noopener"></a></div></div>
