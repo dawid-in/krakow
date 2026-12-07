@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#120e0b" media="(prefers-color-scheme: dark)">
+<title>Dublin, December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: practical weekend plan for seven friends, warm but tidy.
+   IDEA: a pint of stout. Black body, cream head, a gold harp accent.
+   PICTURE: a schematic map of central Dublin with the Liffey and every stop numbered.
+   COLOUR and TYPE: stout black, cream, harp gold, Liffey blue. Archivo titles, Plex Sans body.
+   LAYOUT: hotel card, map, then tabs: one per day with tick boxes, pubs, food, extras, trivia, tips. */
+:root{color-scheme:light;--bg:#f6f2ea;--card:#fff;--ink:#17120e;--muted:#6b6259;--line:#e2dacd;--head:#efe4cc;--gold:#8a6210;--river:#8fb6cc;--map:#ebe4d6;
+ --d1:#2f5d8a;--d2:#a2461f;--d3:#4d6b2f;--ok:#2d6a45;--okbg:#e1efe5;--warn:#8a5a00;--warnbg:#f8ead0;--bad:#9b2c2c;--badbg:#f7e1e1}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120e0b;--card:#1c1714;--ink:#f1e9dc;--muted:#a99e90;--line:#352d26;--head:#2a2218;--gold:#e0b44a;--river:#2f5872;--map:#1f1a16;
+ --d1:#7fb0e0;--d2:#ee8d63;--d3:#9cc36e;--ok:#86d3a2;--okbg:#17301f;--warn:#f2c066;--warnbg:#3a2a10;--bad:#f19a9a;--badbg:#3a1a1a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance}
+a{color:var(--gold)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;gap:16px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sub{color:var(--muted);font-weight:500}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:500 14px "IBM Plex Sans",sans-serif;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hotel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hotel small{color:var(--muted);font-size:13px;display:block}.hotel b{font-size:18px}.hotel span{color:var(--muted);font-size:14px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<div class="wrap">
+<header class="top">
+ <div class="bar"><div class="sub" id="eyebrow"></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pl">PL</button></div>
+  <div class="seg" role="group" aria-label="Theme"><button data-th="light" id="thL"></button><button data-th="dark" id="thD"></button></div></div></div>
+ <h1 id="title"></h1>
+ <div class="hotel"><div><small id="hLbl"></small><b>Ruby Molly Hotel by IHG</b><span id="hAddr"></span></div><div class="btns"><a class="btn" id="hMap" target="_blank" rel="noopener"></a></div></div>
+</header>
+
+<style>
+h2{font-size:clamp(24px,3vw,30px);margin:30px 0 12px}
+.lead{color:var(--muted);max-width:70ch;margin:-4px 0 14px}
+</style>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0;margin:28px 0 0;scrollbar-width:thin;background:var(--bg)}
+.tabs{position:sticky;top:0;z-index:5;padding:8px 0}
+.tabs button{flex:none;font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-bottom:3px solid var(--tc,var(--gold))}
+.tabs button[aria-selected=true]{background:var(--tc,var(--gold));color:var(--bg);border-color:var(--tc,var(--gold))}
+.tabs .cnt{font-weight:500;opacity:.8;margin-left:6px;font-size:13px}
+.panel-t{padding-top:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-top:6px solid var(--dc)}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end}
+.dh h3{font-size:22px}.dh p{margin:2px 0 0;color:var(--muted);max-width:65ch}
+.prog{font-size:14px;color:var(--muted);white-space:nowrap}
+.stops{list-style:none;margin:0;padding:4px 18px 12px}
+.opth{margin:0;padding:12px 18px 0;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
+.stop{display:grid;grid-template-columns:44px 58px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}.stop:last-child{border:0}
+.cb{display:grid;place-items:start center;min-width:44px;min-height:44px;margin:-8px 0;padding-top:6px;cursor:pointer}
+.stop input{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--muted);border-radius:8px;background:var(--card);display:grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+.stop input::before{content:"";width:13px;height:7px;border:solid var(--card);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.stop input:checked{background:var(--dc);border-color:var(--dc)}.stop input:checked::before{opacity:1}
+.stop input:focus-visible{outline:3px solid var(--dc);outline-offset:2px}
+.stop time{font:600 15px "IBM Plex Sans",sans-serif;color:var(--dc);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+.stop.done .sb h4,.stop.done .sb>p{text-decoration:line-through;color:var(--muted)}
+.sb{display:grid;gap:4px}.st{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.st h4{font:600 16.5px "IBM Plex Sans",sans-serif}
+.sb p{margin:0;max-width:70ch}.sb a{font-size:14px;text-decoration:none;width:fit-content}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--map);color:var(--muted);white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-book{background:var(--warnbg);color:var(--warn)}.t-pint{background:var(--head);color:var(--ink)}
+.alt{font-size:14.5px;color:var(--muted)}
+.sn{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--c);color:#fff;font-size:11px;font-weight:700}
+.reset{font:500 13px "IBM Plex Sans",sans-serif;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+@media(max-width:600px){.stop{grid-template-columns:40px 48px 1fr;gap:6px}.stop time{font-size:14px}.dh,.stops{padding-inline:14px}.opth{padding-inline:14px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start}
+.cards .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cards h4{font:600 16px "IBM Plex Sans",sans-serif}
+.price{font:800 18px Archivo,sans-serif;white-space:nowrap}
+.price small{display:block;font:500 13px "IBM Plex Sans",sans-serif;color:var(--muted);text-align:right}
+.where{color:var(--muted);font-size:14px}.cards p{margin:0}.cards a{font-size:14px;text-decoration:none}
+.cheap .price{color:var(--ok)}.dear .price{color:var(--bad)}
+.feat{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px;display:grid;gap:12px;margin-bottom:14px}
+.feat small{opacity:.75;font-weight:600}.feat p{margin:0;font:600 clamp(19px,2.4vw,23px)/1.4 Archivo,sans-serif;max-width:60ch}
+.feat button{justify-self:start;font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.cards .cat{font-size:13px;font-weight:600;color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h3{font-size:18px;margin-bottom:8px}.panel ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.skip{border-left:5px solid var(--bad)}
+.chk{list-style:none;padding:0!important}.chk li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+footer{margin-top:36px;font-size:14px;color:var(--muted);max-width:75ch}
+</style>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panes"></div>
+<footer id="foot"></footer>
+</div>
+
+<script>
+{
+const GM='https://www.google.com/maps/search/',enc=x=>encodeURIComponent(x).replace(/%20/g,'+');
+const M=q=>GM+enc(q+', Dublin');
+const QN={grano:'Grano Restaurant, Manor Street',kilm:'Kilmainham Gaol Museum, Inchicore Road',howth:'Howth Market, Harbour Road, Howth',phoenix:'Papal Cross, Phoenix Park',hotel:'Ruby Molly Hotel',jameson:'Jameson Distillery Bow St',mulligans:"Mulligan's Poolbeg Street",twinkle:'Smithfield Square',spire:'The Spire',graved:'John Kavanagh The Gravediggers'};
+// Places: id, name, lat, lng, maps query, colour group
+const P={
+ hotel:['Ruby Molly Hotel',53.3478,-6.2725,'Ruby Molly Hotel 26-33 East Arran Street','ink'],
+ twinkle:['TwinkleTown, Smithfield Sq',53.3482,-6.2785,'Smithfield Square','d1'],
+ fish:['Fish Shop',53.3474,-6.2852,'Fish Shop 76 Benburb Street','d1'],
+ cobble:['The Cobblestone',53.3497,-6.2787,'The Cobblestone 77 North King Street','d1'],
+ hubbard:['Brother Hubbard North',53.3487,-6.2697,'Brother Hubbard North 153 Capel Street','d2'],
+ kilm:['Kilmainham Gaol',53.3418,-6.3097,'Kilmainham Gaol','d2'],
+ kenny:["Kenny's Bar",53.3432,-6.2918,"Kenny's Bar 174 James's Street",'pub'],
+ lark:['The Lark Inn',53.3417,-6.2776,'The Lark Inn 81 Meath Street','pub'],
+ winding:['The Winding Stair',53.3463,-6.2632,'The Winding Stair 40 Ormond Quay Lower','d2'],
+ longhall:['The Long Hall',53.3421,-6.2651,'The Long Hall South Great Georges Street','pub'],
+ stags:["The Stag's Head",53.3440,-6.2645,"The Stag's Head Dame Lane",'pub'],
+ kehoe:["Kehoe's",53.3411,-6.2600,"Kehoe's 9 South Anne Street",'pub'],
+ doug:["Doug's Bar",53.3414,-6.2590,"Doug's Bar Duke Lane Upper",'pub'],
+ jameson:['Jameson Bow St',53.3486,-6.2770,'Jameson Distillery Bow St','d3'],
+ walsh:["Walsh's",53.3517,-6.2836,"Walsh's Stoneybatter",'pub'],
+ grano:['Grano',53.3531,-6.2857,'Grano Manor Street Stoneybatter','d3'],
+ triangle:['The Auld Triangle',53.3560,-6.2640,'The Auld Triangle 28 Dorset Street Lower','pub'],
+ crafty:['The Crafty Fox',53.3356,-6.2667,'The Crafty Fox 37 Camden Row','pub'],
+ mcneill:["McNeill's",53.3492,-6.2701,"McNeill's Capel Street",'pub'],
+ mulligans:["Mulligan's",53.3466,-6.2557,"Mulligan's Poolbeg Street",'pub'],
+ brazen:['The Brazen Head',53.3449,-6.2762,'The Brazen Head Bridge Street','pub'],
+ spire:['The Spire (tour start)',53.3498,-6.2603,"The Spire O'Connell Street Upper",'d2']
+};
+const ORDER=['hotel','twinkle','fish','cobble','hubbard','kilm','kenny','lark','winding','longhall','stags','kehoe','doug','jameson','walsh','grano','triangle','crafty','mcneill','mulligans','brazen','spire'];
+const OFF={spire:[0,0],mcneill:[-18,-12],hubbard:[14,12],doug:[12,14],kehoe:[-12,-8],jameson:[4,-6],twinkle:[-6,8]};
+const NUM={};ORDER.forEach((k,i)=>NUM[k]=i);
+const T={
+ eyebrow:{en:'Fri 11 – Sun 13 December 2026 · 7 of us: 3 from the UK, 4 from Poland',pl:'pt 11 – nd 13 grudnia 2026 · 7 osób: 3 z Wielkiej Brytanii, 4 z Polski'},
+ title:{en:'Dublin for the weekend',pl:'Weekend w Dublinie'},
+ light:{en:'Light',pl:'Jasny'},dark:{en:'Dark',pl:'Ciemny'},
+ hLbl:{en:'Where we\'re all staying',pl:'Gdzie wszyscy śpimy'},
+ hAddr:{en:'26–33 East Arran St, Dublin 7 · check-in from 15:00, check-out 11:00',pl:'26–33 East Arran St, Dublin 7 · zameldowanie od 15:00, wymeldowanie do 11:00'},
+ hMap:{en:'Open in Google Maps ↗',pl:'Otwórz w Mapach Google ↗'},
+ tabMap:{en:'Places from this tab in Google Maps ↗',pl:'Miejsca z tej zakładki w Mapach Google ↗'},
+ hmap:{en:'Where everything is',pl:'Gdzie co jest'},
+ mapcap:{en:'Roughly to scale. The hotel is on the north bank, so almost everything is a 5–20 min walk.',pl:'Mniej więcej w skali. Hotel stoi na północnym brzegu, więc prawie wszystko jest 5–20 min pieszo.'},
+ legSum:{en:'Numbered list of places',pl:'Lista ponumerowanych miejsc'},
+ kd:{en:['Fri','Sat','Sun','Pubs'],pl:['Pt','Sob','Nd','Puby']},
+ tabs:{en:['Fri 11','Sat 12','Sun 13','Pubs','Food','Extras','Trivia','Tips'],pl:['Pt 11','Sob 12','Nd 13','Puby','Jedzenie','Dodatki','Ciekawostki','Praktyczne']},
+ opt:{en:'Optional, if you feel like it',pl:'Opcjonalnie, jeśli macie ochotę'},
+ optTag:{en:'Optional',pl:'Opcjonalnie'},
+ done:{en:'done',pl:'zrobione'},
+ reset:{en:'Clear ticks',pl:'Wyczyść'},
+ tickNote:{en:'Ticks are saved on your own phone only.',pl:'Zaznaczenia zapisują się tylko na waszym telefonie.'},
+ lpubs:{en:'Prices are from Guinndex, which phones pubs and logs the price of a pint of Guinness. Dublin averages about €6.90; Temple Bar pubs charge €11. Prices change, so treat them as a guide.',pl:'Ceny pochodzą z Guinndex, który dzwoni do pubów i zapisuje cenę pinty Guinnessa. Średnia w Dublinie to ok. 6,90 €; puby w Temple Bar biorą 11 €. Ceny się zmieniają, traktujcie je orientacyjnie.'},
+ leat:{en:'Local places, not tourist menus. Seven is a big table on a December weekend (office-party season), so book now.',pl:'Lokalne miejsca, nie turystyczne menu. Siedem osób to duży stolik w grudniowy weekend (sezon firmowych imprez), więc rezerwujcie teraz.'},
+ lextra:{en:'Stand-outs to slot into the free time. None of them are needed.',pl:'Najciekawsze rzeczy na wolny czas. Żadna nie jest obowiązkowa.'},
+ ltriv:{en:'Something to talk about between pints. Tap for another one, or read them all.',pl:'Coś do pogadania między pintami. Kliknijcie po kolejną albo przeczytajcie wszystkie.'},
+ another:{en:'Another fact',pl:'Kolejna ciekawostka'},
+ didyou:{en:'Did you know?',pl:'Czy wiesz, że…'},
+ hskip2:{en:'Tourist traps to skip',pl:'Pułapki turystyczne'},
+ htobook:{en:'Book now',pl:'Zarezerwujcie teraz'},
+ htips:{en:'Good to know',pl:'Dobrze wiedzieć'},
+ map:{en:'Map ↗',pl:'Mapa ↗'},
+ foot:{en:'Checked online on 7 December 2026. Opening hours, session times and pint prices change, so confirm bookings a day or two before. Sunset is around 16:10.',pl:'Sprawdzone w internecie 7 grudnia 2026. Godziny otwarcia, sesje muzyczne i ceny się zmieniają, więc potwierdźcie rezerwacje dzień lub dwa wcześniej. Słońce zachodzi ok. 16:10.'}
+};
+// stop: [time, place, title, text, tags, alt, optional]
+const DAYS=[
+ {id:'fri',c:'d1',h:{en:'Friday · settle in, market, music',pl:'Piątek · zameldowanie, jarmark, muzyka'},l:{en:'Land around 15:00 and keep it easy. Everything tonight is within 10 minutes of the hotel.',pl:'Lądowanie ok. 15:00 i spokojny wieczór. Dziś wszystko jest do 10 minut od hotelu.'},stops:[
+  ['15:00',null,{en:'Land and meet up',pl:'Lądowanie i zbiórka'},{en:'Meet the others in arrivals.',pl:'Spotykamy się w hali przylotów.'},[]],
+  ['15:30',null,{en:'Taxi to the hotel',pl:'Taksówka do hotelu'},{en:'Seven won\'t fit in a standard taxi, so pre-book a 7-seater or take two cars from the rank outside arrivals (or via the FreeNow app). About 30–40 min to East Arran St.',pl:'Siedem osób nie zmieści się w zwykłej taksówce, więc zamówcie wcześniej auto 7-osobowe albo weźcie dwie taksówki z postoju przed halą przylotów (lub przez aplikację FreeNow). Ok. 30–40 min do East Arran St.'},[['t-book',{en:'Pre-book a 7-seater',pl:'Zamówcie 7-osobowe'}]]],
+  ['16:30','hotel',{en:'Check in',pl:'Zameldowanie'},{en:'Drop the bags and rest for an hour.',pl:'Zostawiamy bagaże i godzina odpoczynku.'},[]],
+  ['17:30','twinkle',{en:'TwinkleTown Christmas market',pl:'Jarmark świąteczny TwinkleTown'},{en:'Dublin\'s main Christmas market is on Smithfield Square this year, 3 min away, and it\'s lit up after dark. Stalls, a big wheel, mulled wine. Open until 21:00, free entry.',pl:'Główny jarmark świąteczny Dublina jest w tym roku na Smithfield Square, 3 min od hotelu, i wieczorem jest pięknie oświetlony. Stragany, diabelski młyn, grzane wino. Do 21:00, wstęp wolny.'},[['t-ok',{en:'Free',pl:'Za darmo'}]]],
+  ['19:30','fish',{en:'Dinner: Fish Shop, Benburb St',pl:'Kolacja: Fish Shop, Benburb St'},{en:'Much-loved fish and chips and wine bar; the Irish Times called it Ireland\'s best chipper. The room is small, so call ahead for seven.',pl:'Bardzo lubiany bar z fish and chips i winem; Irish Times nazwał go najlepszym w Irlandii. Sala jest mała, więc zadzwońcie wcześniej i zarezerwujcie na siedem osób.'},[['t-book',{en:'Book',pl:'Rezerwacja'}]],{en:'If they can\'t fit seven: L. Mulligan Grocer in Stoneybatter, an Irish gastropub open until 00:30 on Fridays.',pl:'Jeśli nie zmieszczą siedmiu osób: L. Mulligan Grocer w Stoneybatter, irlandzki gastropub czynny w piątki do 00:30.'}],
+  ['21:30','cobble',{en:'Trad session at The Cobblestone',pl:'Sesja muzyczna w The Cobblestone'},{en:'Family-run music pub where musicians play in the corner every night. Free, but packed: stand at the back and keep it down while they play.',pl:'Rodzinny pub muzyczny, w którym muzycy grają w rogu co wieczór. Za darmo, ale tłoczno: stańcie z tyłu i nie rozmawiajcie głośno, gdy grają.'},[['t-ok',{en:'Free',pl:'Za darmo'}]]],
+  ['17:00','jameson',{en:'Jameson Bow St before dinner',pl:'Jameson Bow St przed kolacją'},{en:'The original distillery is 4 min away. 45-min tour with a tasting from €26; open until 20:00 in winter.',pl:'Oryginalna destylarnia 4 min od hotelu. 45 min z degustacją od 26 €; zimą do 20:00.'},[['t-book',{en:'Book',pl:'Rezerwacja'}]],null,1],
+  ['23:00','walsh',{en:'Nightcap at Walsh\'s',pl:'Ostatnie piwo w Walsh\'s'},{en:'If the Cobblestone is too full: a proper Stoneybatter local, 8 min away.',pl:'Jeśli w Cobblestone jest za tłoczno: prawdziwy lokalny pub w Stoneybatter, 8 min dalej.'},[],null,1]
+ ]},
+ {id:'sat',c:'d2',h:{en:'Saturday · walking tour, dinner, old pubs',pl:'Sobota · spacer, kolacja, stare puby'},l:{en:'The walking tour is the only fixed point before dinner. The afternoon is free.',pl:'Spacer z przewodnikiem to jedyny stały punkt przed kolacją. Popołudnie jest wolne.'},stops:[
+  ['09:40','spire',{en:'Walk to the Spire',pl:'Spacer pod Iglicę (The Spire)'},{en:'About 10 min from the hotel: Capel St, then Mary St and Henry St to O\'Connell St. Leave by 09:40.',pl:'Ok. 10 min od hotelu: Capel St, potem Mary St i Henry St do O\'Connell St. Wyjście najpóźniej 09:40.'},[]],
+  ['10:00','spire',{en:'Free walking tour from the Spire',pl:'Darmowy spacer spod Iglicy'},{en:'Meet at the Spire on O\'Connell St (it\'s the 120 m steel needle, see Trivia). These tours usually run 2–2.5 hours. Tip the guide at the end, about €10–15 each.',pl:'Zbiórka pod Iglicą na O\'Connell St (120-metrowa stalowa igła, zob. Ciekawostki). Takie spacery trwają zwykle 2–2,5 godziny. Na koniec napiwek dla przewodnika, ok. 10–15 € od osoby.'},[['t-ok',{en:'Booked',pl:'Zarezerwowane'}]]],
+  ['12:45','doug',{en:'Lunch and a cheap pint near Grafton St',pl:'Lunch i tania pinta przy Grafton St'},{en:'Most tours end on the south side. Doug\'s Bar on Duke Lane is a €5.00 pint on Guinndex; Kehoe\'s (1803) is around the corner.',pl:'Większość wycieczek kończy się na południu. Doug\'s Bar na Duke Lane ma pintę za 5,00 € według Guinndex; Kehoe\'s (1803) jest za rogiem.'},[['t-pint',{en:'€5.00 pint',pl:'Pinta 5,00 €'}]]],
+  ['15:00',null,{en:'Free afternoon',pl:'Wolne popołudnie'},{en:'Rest at the hotel, shop, or pick something from the optional list below. It\'s dark by about 16:10, which is when the Grafton St lights look best.',pl:'Odpoczynek w hotelu, zakupy albo coś z listy opcjonalnej poniżej. Ciemno jest ok. 16:10 i wtedy światła na Grafton St wyglądają najlepiej.'},[]],
+  ['19:30','winding',{en:'Dinner: The Winding Stair',pl:'Kolacja: The Winding Stair'},{en:'Modern Irish cooking above an old bookshop, looking onto the Ha\'penny Bridge. 10 min walk. About €31–50 a head.',pl:'Nowoczesna kuchnia irlandzka nad starą księgarnią, z widokiem na Ha\'penny Bridge. 10 min pieszo. Ok. 31–50 € na osobę.'},[['t-book',{en:'Book for 7',pl:'Rezerwacja na 7'}]]],
+  ['21:30','longhall',{en:'The Long Hall, then The Stag\'s Head',pl:'The Long Hall, potem The Stag\'s Head'},{en:'Cross the Ha\'penny Bridge and walk past Temple Bar. The Long Hall\'s Victorian interior is barely changed; The Stag\'s Head is round the corner.',pl:'Przez Ha\'penny Bridge, omijając Temple Bar. Wiktoriańskie wnętrze Long Hall prawie się nie zmieniło; The Stag\'s Head jest za rogiem.'},[]],
+  ['08:45','hubbard',{en:'Breakfast at Brother Hubbard North',pl:'Śniadanie w Brother Hubbard North'},{en:'Capel St, on the way to the Spire. Brunch with Middle Eastern flavours. Check the weekend opening time and book; leave by 09:40.',pl:'Capel St, po drodze pod Iglicę. Brunch z bliskowschodnimi smakami. Sprawdźcie godzinę otwarcia w weekend i zarezerwujcie; wyjście najpóźniej 09:40.'},[],null,1],
+  ['14:30','kilm',{en:'Kilmainham Gaol',pl:'Kilmainham Gaol'},{en:'The most moving history visit in Dublin, about 90 min, guided only. Book on the official site. On the way back: Kenny\'s (€5.20) and The Lark Inn (€5.00).',pl:'Najbardziej poruszająca lekcja historii w Dublinie, ok. 90 min, tylko z przewodnikiem. Bilety na oficjalnej stronie. W drodze powrotnej: Kenny\'s (5,20 €) i The Lark Inn (5,00 €).'},[['t-book',{en:'Book',pl:'Rezerwacja'}]],null,1],
+  ['14:30','graved',{en:'The Gravediggers, Glasnevin',pl:'The Gravediggers, Glasnevin'},{en:'1833 pub built into the cemetery wall, serving Dublin coddle (food from 14:00 on Saturdays). Bus 4, 9, 16 or 40. The Auld Triangle (€5.25) is on the way back.',pl:'Pub z 1833 r. wbudowany w mur cmentarza, z dublińskim coddle (jedzenie od 14:00 w soboty). Autobus 4, 9, 16 lub 40. W drodze powrotnej The Auld Triangle (5,25 €).'},[],null,1],
+  ['23:30','mcneill',{en:'Trad nightcap at McNeill\'s',pl:'Ostatnie piwo przy muzyce w McNeill\'s'},{en:'Tiny pub on Capel St with trad sessions, on the way home.',pl:'Malutki pub na Capel St z sesjami muzycznymi, po drodze do hotelu.'},[],null,1]
+ ]},
+ {id:'sun',c:'d3',h:{en:'Sunday · check out, favourite lunch, home',pl:'Niedziela · wymeldowanie, ulubiony lunch, powrót'},l:{en:'Check out by 11:00 and leave the bags at the hotel. Taxi to the airport at about 13:30.',pl:'Wymeldowanie do 11:00, bagaże zostają w hotelu. Taksówka na lotnisko ok. 13:30.'},stops:[
+  ['11:00','hotel',{en:'Check out, leave bags',pl:'Wymeldowanie, bagaże w hotelu'},{en:'Ask reception to hold the bags until about 13:15.',pl:'Poproście recepcję o przechowanie bagaży do ok. 13:15.'},[]],
+  ['11:45',null,{en:'Lunch at your favourite from the weekend',pl:'Lunch w ulubionym miejscu z weekendu'},{en:'Go back to whichever place the group liked most. Stay within about 10 min of the hotel so you\'re back for 13:15. Fish Shop doesn\'t open until 12:30, so it\'s tight; Brother Hubbard North on Capel St is the easiest fit.',pl:'Wróćcie tam, gdzie grupie najbardziej smakowało. Najlepiej do 10 min od hotelu, żeby wrócić na 13:15. Fish Shop otwiera się dopiero o 12:30, więc będzie ciasno; najłatwiej pasuje Brother Hubbard North na Capel St.'},[]],
+  ['13:30',null,{en:'Bags, then taxi to the airport',pl:'Bagaże i taksówka na lotnisko'},{en:'Collect the bags at 13:15 and take the pre-booked taxi at 13:30. About 30–40 min, so you\'re at the airport around three hours before the 17:20 flight.',pl:'Odbiór bagaży o 13:15 i zamówiona taksówka o 13:30. Ok. 30–40 min, więc na lotnisku będziecie ok. 3 godziny przed lotem o 17:20.'},[['t-book',{en:'Pre-book',pl:'Zamówcie'}]]],
+  ['10:00','jameson',{en:'Jameson Bow St',pl:'Jameson Bow St'},{en:'If you skipped it on Friday: 4 min from the hotel, from €26, opens 10:00. Done by about 10:45, before check-out.',pl:'Jeśli nie było czasu w piątek: 4 min od hotelu, od 26 €, otwarte od 10:00. Koniec ok. 10:45, przed wymeldowaniem.'},[['t-book',{en:'Book',pl:'Rezerwacja'}]],null,1],
+  ['09:30','phoenix',{en:'Phoenix Park deer walk',pl:'Spacer do jeleni w Phoenix Park'},{en:'Europe\'s largest enclosed city park, with wild fallow deer. 20 min walk via Stoneybatter; back by 11:00 to check out.',pl:'Największy ogrodzony park miejski w Europie, z dzikimi danielami. 20 min pieszo przez Stoneybatter; powrót na 11:00, na wymeldowanie.'},[],null,1]
+ ]}
+];
+const PUBS=[
+ ['lark',5.00,'c',{en:'Meath St, the Liberties · 0.9 km',pl:'Meath St, Liberties · 0,9 km'},{en:'Cheapest pint near the hotel. A real Liberties local, rebuilt in 2021 and now smart inside. Good on the way back from Kilmainham.',pl:'Najtańsza pinta w okolicy hotelu. Prawdziwy lokalny pub w Liberties, przebudowany w 2021, teraz elegancki w środku. Dobry w drodze z Kilmainham.'}],
+ ['doug',5.00,'c',{en:'Duke Lane Upper, off Grafton St · 1 km',pl:'Duke Lane Upper, przy Grafton St · 1 km'},{en:'A cheap pint right in the shopping centre. We found little written about it beyond the Guinndex listing (★4.6), so have one and move on if it\'s not your thing.',pl:'Tania pinta w samym centrum handlowym. Poza wpisem w Guinndex (★4,6) mało o nim informacji, więc wypijcie jedną i idźcie dalej, jeśli nie przypadnie wam do gustu.'}],
+ ['crafty',5.00,'c',{en:'Camden Row, off Wexford St · 1.3 km',pl:'Camden Row, przy Wexford St · 1,3 km'},{en:'Back-to-basics pub with open snugs and a back terrace, tucked behind Whelan\'s. Fits a night out around Camden St.',pl:'Prosty pub z otwartymi „snugami" i ogródkiem z tyłu, schowany za Whelan\'s. Pasuje na wieczór w okolicy Camden St.'}],
+ ['kenny',5.20,'c',{en:"James's St, by the James's Luas stop · 1.7 km",pl:"James's St, przy przystanku Luas James's · 1,7 km"},{en:'Traditional bar with live music and sport. On the Luas line to Kilmainham.',pl:'Tradycyjny bar z muzyką na żywo i sportem. Na linii Luas do Kilmainham.'}],
+ ['triangle',5.25,'c',{en:'Dorset St Lower · 1.4 km',pl:'Dorset St Lower · 1,4 km'},{en:'Friendly northside local with good food. On the way back from Glasnevin.',pl:'Przyjazny pub z północnej strony, dobre jedzenie. W drodze z Glasnevin.'}],
+ ['cobble',null,'',{en:'Smithfield · 3 min',pl:'Smithfield · 3 min'},{en:'Live trad music every night. The music is why you\'re here, not a bargain pint.',pl:'Muzyka irlandzka na żywo co wieczór. Przychodzi się dla muzyki, nie dla taniej pinty.'}],
+ ['walsh',null,'',{en:'Stoneybatter · 8 min',pl:'Stoneybatter · 8 min'},{en:'Great Guinness and a mix of locals and students. Delaney\'s is round the corner.',pl:'Świetny Guinness, mieszanka miejscowych i studentów. Delaney\'s jest za rogiem.'}],
+ ['mcneill',null,'',{en:'Capel St · 4 min',pl:'Capel St · 4 min'},{en:'Tiny old pub with regular trad sessions. The nearest nightcap.',pl:'Malutki stary pub z regularnymi sesjami. Najbliżej na ostatnie piwo.'}],
+ ['longhall',null,'',{en:"South Great George's St · 15 min",pl:"South Great George's St · 15 min"},{en:'Victorian interior largely unchanged since the late 1800s. Packed on Saturday nights, so go early.',pl:'Wiktoriańskie wnętrze praktycznie niezmienione od końca XIX w. W sobotę wieczorem tłum, więc przyjdźcie wcześnie.'}],
+ ['stags',null,'',{en:'Dame Lane · 12 min',pl:'Dame Lane · 12 min'},{en:'Busy Victorian pub with buskers outside. Right next to Temple Bar, but a different crowd.',pl:'Gwarny wiktoriański pub z grajkami na zewnątrz. Tuż obok Temple Bar, ale zupełnie inna publiczność.'}],
+ ['kehoe',null,'',{en:'South Anne St · 18 min',pl:'South Anne St · 18 min'},{en:'Heritage pub, licensed since 1803 and barely changed. Famous for its Guinness.',pl:'Zabytkowy pub z licencją od 1803 r., prawie niezmieniony. Słynie z Guinnessa.'}],
+ ['mulligans',null,'',{en:'Poolbeg St · 20 min',pl:'Poolbeg St · 20 min'},{en:'Locals\' pick for a historic pint of plain.',pl:'Wybór miejscowych na historyczną pintę.'}],
+ ['brazen',8.80,'d',{en:'Bridge St · 8 min',pl:'Bridge St · 8 min'},{en:'Claims to be Ireland\'s oldest pub (licensed 1198). Worth one look, but it\'s firmly on the tourist trail and pricier.',pl:'Podobno najstarszy pub w Irlandii (licencja z 1198 r.). Warto zajrzeć, ale to szlak turystyczny i drożej.'}]
+];
+const EAT=[
+ ['fish',{en:'Fri dinner',pl:'Kolacja w pt'},{en:'Fish and chips, oysters, wine',pl:'Fish and chips, ostrygi, wino'},{en:'Lunch 12:30–14:30 Wed–Mon, dinner 16:00–21:00. Small room: call ahead for seven.',pl:'Lunch 12:30–14:30 śr–pn, kolacja 16:00–21:00. Mała sala: na siedem osób zadzwońcie wcześniej.'}],
+ ['hubbard',{en:'Sat breakfast',pl:'Śniadanie w sob'},{en:'Brunch, Middle Eastern flavours, coffee',pl:'Brunch, smaki Bliskiego Wschodu, kawa'},{en:'Capel St. Weekend queues, takes bookings.',pl:'Capel St. W weekend kolejki, przyjmuje rezerwacje.'}],
+ ['winding',{en:'Sat dinner',pl:'Kolacja w sob'},{en:'Modern Irish, view of the Ha\'penny Bridge',pl:'Nowoczesna kuchnia irlandzka, widok na Ha\'penny Bridge'},{en:'About €31–50 a head. Book.',pl:'Ok. 31–50 € na osobę. Rezerwacja.'}],
+ ['grano',{en:'Any evening, alternative',pl:'Dowolny wieczór, alternatywa'},{en:'Family Italian, Michelin Guide selection',pl:'Rodzinna kuchnia włoska, wyróżnienie Michelin'},{en:'Fri 17:00–22:00, Sat 12:30–22:00. Book; early-bird menu.',pl:'Pt 17:00–22:00, sob 12:30–22:00. Rezerwacja; menu early bird.'}],
+ [null,{en:'Any evening, plan B',pl:'Dowolny wieczór, plan B'},{en:'L. Mulligan Grocer, next door to Walsh\'s: gastropub with Irish produce and a huge whiskey list',pl:'L. Mulligan Grocer, obok Walsh\'s: gastropub z irlandzkich produktów, ogromny wybór whiskey'},{en:'Fri from 16:00, Sat–Sun from 12:30. More craft beer than Guinness.',pl:'Pt od 16:00, sob–nd od 12:30. Więcej piwa kraftowego niż Guinnessa.'},'L. Mulligan Grocer 18 Stoneybatter','L. Mulligan Grocer'],
+ [null,{en:'Sat late lunch, optional',pl:'Późny obiad w sob, opcjonalnie'},{en:'The Gravediggers (John Kavanagh\'s), Glasnevin: coddle, stew, Irish tapas',pl:'The Gravediggers (John Kavanagh\'s), Glasnevin: coddle, gulasz, irlandzkie tapas'},{en:'Food Tue–Fri 12:00–20:30, Sat from 14:00, no food on Sundays.',pl:'Jedzenie wt–pt 12:00–20:30, sob od 14:00, w niedziele brak kuchni.'},'The Gravediggers John Kavanagh Prospect Square Glasnevin','John Kavanagh The Gravediggers']
+];
+const EXTRA=[
+ ['kilm',{en:'Kilmainham Gaol',pl:'Kilmainham Gaol'},{en:'Dublin\'s most moving history visit. Book only on the official site (kilmainhamgaolmuseum.ie); resale tickets are refused. If sold out, extra same-day tickets go online from 09:15.',pl:'Najbardziej poruszające miejsce historyczne w Dublinie. Bilety tylko na oficjalnej stronie (kilmainhamgaolmuseum.ie); bilety z odsprzedaży nie są honorowane. Jeśli brak miejsc, dodatkowe bilety na dany dzień pojawiają się online od 09:15.'}],
+ ['jameson',{en:'Jameson Bow St',pl:'Jameson Bow St'},{en:'The original 1780 distillery, 4 minutes from the hotel. Tour with tasting from €26, open daily from 10:00.',pl:'Oryginalna destylarnia z 1780 r., 4 minuty od hotelu. Zwiedzanie z degustacją od 26 €, codziennie od 10:00.'}],
+ [null,{en:'Glasnevin and The Gravediggers',pl:'Glasnevin i The Gravediggers'},{en:'Ireland\'s national cemetery, then a pint in the 1833 pub built into its wall. Buses 4, 9, 16 or 40 from the centre.',pl:'Narodowy cmentarz Irlandii, a potem pinta w pubie z 1833 r. wbudowanym w jego mur. Autobusy 4, 9, 16 lub 40 z centrum.'},'Glasnevin Cemetery Museum, Finglas Road'],
+ [null,{en:'Sustainable Craft Market, Botanic Gardens',pl:'Targ rękodzieła, Ogród Botaniczny'},{en:'Sat 12 and Sun 13 Dec only, 10:00–16:00, in the National Botanic Gardens next to Glasnevin. Pairs with The Gravediggers.',pl:'Tylko sob 12 i nd 13 gru, 10:00–16:00, w Narodowym Ogrodzie Botanicznym obok Glasnevin. Pasuje do wizyty w The Gravediggers.'},'National Botanic Gardens, Glasnevin'],
+ [null,{en:'Phoenix Park',pl:'Phoenix Park'},{en:'Europe\'s largest enclosed city park, with wild deer, 20 min walk from the hotel via Stoneybatter. Free, and a good hangover cure.',pl:'Największy ogrodzony park miejski w Europie, z dzikimi jeleniami, 20 min spacerem przez Stoneybatter. Za darmo i dobre na kaca.'},'Papal Cross, Phoenix Park']
+];
+const SKIP=[
+ {en:'<b>Temple Bar pubs</b> (Temple Bar Pub, Oliver St John Gogarty\'s, The Auld Dubliner): about €11 a pint, and the crowd is tourists and stag parties. Walk through once for photos.',pl:'<b>Puby w Temple Bar</b> (Temple Bar Pub, Oliver St John Gogarty\'s, The Auld Dubliner): ok. 11 € za pintę, a w środku turyści i wieczory kawalerskie. Przejdźcie raz dla zdjęć.'},
+ {en:'<b>Guinness Storehouse</b>: Ireland\'s top paid attraction at €30+. Fine if you\'re keen, but a pint in a real pub tells you more.',pl:'<b>Guinness Storehouse</b>: najpopularniejsza płatna atrakcja w Irlandii, ponad 30 €. OK, jeśli bardzo chcecie, ale pinta w prawdziwym pubie powie wam więcej.'},
+ {en:'<b>Book of Kells</b> on a weekend: long queues for a short look. Kilmainham is the better ticket.',pl:'<b>Book of Kells</b> w weekend: długie kolejki na krótkie oglądanie. Kilmainham to lepszy wybór.'},
+ {en:'<b>Kilmainham tickets from other sites</b>: only the official site is valid.',pl:'<b>Bilety do Kilmainham z innych stron</b>: ważne są tylko te z oficjalnej strony.'}
+];
+const X={graved:['The Gravediggers','The Gravediggers John Kavanagh Prospect Square Glasnevin'],howth:['Howth Market','Howth Market 3A Harbour Road Howth'],phoenix:['Phoenix Park','Phoenix Park Parkgate Street entrance']};
+const BOOK=[
+ ['t-book',{en:'Now',pl:'Teraz'},{en:'Fish Shop, Fri 11 Dec 19:30, 7 people (call; the room is small)',pl:'Fish Shop, pt 11 gru 19:30, 7 osób (zadzwońcie, sala jest mała)'}],
+ ['t-book',{en:'Now',pl:'Teraz'},{en:'The Winding Stair, Sat 12 Dec 19:30, 7 people',pl:'The Winding Stair, sob 12 gru 19:30, 7 osób'}],
+ ['t-book',{en:'This week',pl:'W tym tygodniu'},{en:'Taxis for 7: airport → hotel Fri ~15:30, hotel → airport Sun 13:30 (a 7-seater or two cars)',pl:'Taksówki dla 7 osób: lotnisko → hotel pt ok. 15:30, hotel → lotnisko nd 13:30 (auto 7-osobowe lub dwa auta)'}],
+ ['tag',{en:'If wanted',pl:'Jeśli chcecie'},{en:'Kilmainham Gaol (official site only), Jameson Bow St',pl:'Kilmainham Gaol (tylko oficjalna strona), Jameson Bow St'}],
+ ['t-ok',{en:'Done',pl:'Gotowe'},{en:'Flights, Ruby Molly Hotel, free walking tour (Sat 10:00, the Spire)',pl:'Loty, hotel Ruby Molly, darmowy spacer (sob 10:00, pod Iglicą)'}]
+];
+const TIPS=[
+ {en:'The Luas Red Line stops at Four Courts and Smithfield, both next to the hotel. Tap a contactless card or phone on the platform validator.',pl:'Tramwaj Luas (linia czerwona) staje na Four Courts i Smithfield, oba przy hotelu. Przyłóżcie kartę zbliżeniową lub telefon do czytnika na peronie.'},
+ {en:'Pubs rarely do table service: one person buys a round at the bar. With seven, a kitty (everyone puts in €20) is easier than rounds.',pl:'W pubach rzadko obsługują przy stolikach: jedna osoba kupuje kolejkę przy barze. Przy siedmiu osobach łatwiej zrobić wspólną kasę (każdy wrzuca 20 €).'},
+ {en:'Restaurant tipping is about 10–12.5% if service isn\'t already on the bill; large groups often get a service charge added.',pl:'Napiwek w restauracji to ok. 10–12,5%, jeśli serwis nie jest doliczony; dużym grupom często doliczają go automatycznie.'},
+ {en:'December means rain, around 5–9°C and early dark. Bring a waterproof, not an umbrella: the wind wins.',pl:'Grudzień to deszcz, ok. 5–9°C i wczesny zmrok. Weźcie kurtkę przeciwdeszczową zamiast parasola: wiatr wygra.'},
+ {en:'Office Christmas parties fill pubs on Fri and Sat. Go early for seats, or start in Stoneybatter.',pl:'W piątek i sobotę puby są pełne firmowych imprez świątecznych. Przyjdźcie wcześnie albo zacznijcie w Stoneybatter.'},
+ {en:'Say "sláinte" (SLAWN-cha) for cheers. Let the pint settle before you drink.',pl:'„Sláinte" (czyt. SŁAN-cze) to irlandzkie „na zdrowie". Poczekajcie, aż pinta się ustoi.'}
+];
+const TRIVIA=[
+ [{en:'Guinness',pl:'Guinness'},{en:'In 1759 Arthur Guinness signed a 9,000-year lease on the St James\'s Gate brewery, for £45 a year.',pl:'W 1759 r. Arthur Guinness podpisał dzierżawę browaru St James\'s Gate na 9000 lat, za 45 funtów rocznie.'}],
+ [{en:'Guinness',pl:'Guinness'},{en:'Guinness isn\'t actually black. Hold it up to a light and it\'s a very dark ruby red.',pl:'Guinness nie jest tak naprawdę czarny. Pod światło ma kolor bardzo ciemnej czerwieni rubinowej.'}],
+ [{en:'Guinness',pl:'Guinness'},{en:'The Guinness harp faces right; the harp on Irish coins and passports faces left. Guinness registered it first, so the state had to flip it.',pl:'Harfa Guinnessa jest zwrócona w prawo, a harfa na irlandzkich monetach i paszportach w lewo. Guinness zastrzegł ją pierwszy, więc państwo musiało ją odwrócić.'}],
+ [{en:'Guinness',pl:'Guinness'},{en:'The "perfect pour" is done in two stages and is meant to take 119.5 seconds. Don\'t drink until the surge has settled.',pl:'„Idealne nalewanie" odbywa się w dwóch etapach i ma trwać 119,5 sekundy. Nie pijcie, zanim piana się nie ustoi.'}],
+ [{en:'Whiskey',pl:'Whiskey'},{en:'The Irish spell it "whiskey" with an e; the Scots write "whisky". Jameson was founded on Bow St, round the corner from our hotel, in 1780.',pl:'Irlandczycy piszą „whiskey" z „e", Szkoci „whisky". Jameson powstał w 1780 r. przy Bow St, za rogiem od naszego hotelu.'}],
+ [{en:'History',pl:'Historia'},{en:'Vikings founded Dublin around 841. The name comes from the Irish "Dubh Linn", meaning black pool.',pl:'Dublin założyli Wikingowie ok. 841 r. Nazwa pochodzi od irlandzkiego „Dubh Linn", czyli „czarna sadzawka".'}],
+ [{en:'History',pl:'Historia'},{en:'The leaders of the 1916 Easter Rising were executed in the Stonebreakers\' Yard at Kilmainham Gaol. Public anger at the executions helped turn Ireland towards independence.',pl:'Przywódców Powstania Wielkanocnego z 1916 r. rozstrzelano na dziedzińcu Kilmainham Gaol. Gniew po egzekucjach pchnął Irlandię w stronę niepodległości.'}],
+ [{en:'Poland',pl:'Polska'},{en:'In 1979 Pope John Paul II said Mass in Phoenix Park for well over a million people, about a third of Ireland. The 35-metre Papal Cross still marks the spot.',pl:'W 1979 r. Jan Paweł II odprawił mszę w Phoenix Park dla ponad miliona ludzi, czyli około jednej trzeciej Irlandii. Miejsce wciąż wyznacza 35-metrowy Krzyż Papieski.'}],
+ [{en:'Poland',pl:'Polska'},{en:'Polish is the most widely spoken foreign language in Ireland. You\'ll hear it in shops and pubs all weekend.',pl:'Polski to najczęściej używany język obcy w Irlandii. Usłyszycie go przez cały weekend w sklepach i pubach.'}],
+ [{en:'City',pl:'Miasto'},{en:'The Ha\'penny Bridge (1816) is named after its toll: crossing it cost half a penny until 1919.',pl:'Ha\'penny Bridge (1816) nazwano od opłaty: przejście kosztowało pół pensa aż do 1919 r.'}],
+ [{en:'City',pl:'Miasto'},{en:'Temple Bar isn\'t named after a pub. The Temple family owned the land, and a "bar" was a raised path by the river.',pl:'Nazwa Temple Bar nie pochodzi od pubu. Ziemia należała do rodziny Temple, a „bar" to była podwyższona ścieżka nad rzeką.'}],
+ [{en:'City',pl:'Miasto'},{en:'The Spire on O\'Connell St is 120 m tall. It replaced Nelson\'s Pillar, which was blown up in 1966.',pl:'Iglica (The Spire) na O\'Connell St ma 120 m. Zastąpiła Kolumnę Nelsona, wysadzoną w 1966 r.'}],
+ [{en:'City',pl:'Miasto'},{en:'Phoenix Park has nothing to do with the bird. The name probably comes from the Irish "fionn uisce", meaning clear water.',pl:'Nazwa Phoenix Park nie ma nic wspólnego z feniksem. Pochodzi prawdopodobnie od irlandzkiego „fionn uisce", czyli „czysta woda".'}],
+ [{en:'City',pl:'Miasto'},{en:'Relics of St Valentine are kept in Whitefriar Street Church, a 15-minute walk from Grafton St.',pl:'Relikwie św. Walentego są w kościele przy Whitefriar Street, 15 minut pieszo od Grafton St.'}],
+ [{en:'Books',pl:'Literatura'},{en:'Dublin produced three Nobel literature winners: Shaw, Yeats and Beckett. Bram Stoker, who wrote Dracula, was born here too.',pl:'Dublin dał trzech noblistów w dziedzinie literatury: Shawa, Yeatsa i Becketta. Urodził się tu też Bram Stoker, autor „Draculi".'}],
+ [{en:'Books',pl:'Literatura'},{en:'James Joyce\'s Ulysses takes place on one day in Dublin, 16 June 1904. Fans still celebrate it every year as Bloomsday.',pl:'Akcja „Ulissesa" Joyce\'a toczy się jednego dnia w Dublinie, 16 czerwca 1904 r. Fani co roku świętują go jako Bloomsday.'}],
+ [{en:'Language',pl:'Język'},{en:'"Craic" (crack) means fun or good times. "What\'s the craic?" means "how\'s it going?"',pl:'„Craic" (czyt. krak) to dobra zabawa. „What\'s the craic?" znaczy „co słychać?".'}],
+ [{en:'Language',pl:'Język'},{en:'Locals call the Molly Malone statue "the tart with the cart". She\'s on Suffolk St, near Grafton St.',pl:'Miejscowi nazywają pomnik Molly Malone „the tart with the cart" (ladacznica z wózkiem). Stoi na Suffolk St, przy Grafton St.'}],
+ [{en:'Christmas',pl:'Święta'},{en:'On Christmas morning hundreds of Dubliners jump into the Irish Sea at the Forty Foot in Sandycove, the same spot that opens Ulysses.',pl:'W Boże Narodzenie rano setki dublińczyków skacze do Morza Irlandzkiego przy Forty Foot w Sandycove, tym samym miejscu, w którym zaczyna się „Ulisses".'}]
+];
+let L='en';
+try{L=localStorage.getItem('dub-lang')||((navigator.language||'').startsWith('pl')?'pl':'en')}catch(e){}
+let TICK={};try{TICK=JSON.parse(localStorage.getItem('dub-ticks')||'{}')}catch(e){}
+const saveTicks=()=>{try{localStorage.setItem('dub-ticks',JSON.stringify(TICK))}catch(e){}};
+const TABS=['fri','sat','sun','pubs','food','extras','trivia','tips'];
+const TC=['var(--d1)','var(--d2)','var(--d3)','var(--gold)','var(--gold)','var(--gold)','var(--gold)','var(--gold)'];
+let cur='fri',tf=Math.floor(Math.random()*TRIVIA.length);
+const t=o=>o==null?'':(o[L]??o.en);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>L==='pl'?v.toFixed(2).replace('.',',')+' €':'€'+v.toFixed(2);
+const col=g=>g==='ink'?'var(--ink)':g==='pub'?'var(--gold)':`var(--${g})`;
+const fg=g=>g==='pub'||g==='ink'?'var(--bg)':'#fff';
+const $=id=>document.getElementById(id);
+const nm=k=>P[k]?P[k][0]:X[k][0], q=k=>P[k]?P[k][3]:X[k][1];
+const mapA=(k,label)=>`<a href="${M(q(k))}" target="_blank" rel="noopener">${esc(label||nm(k))} ↗</a>`;
+const ML=qs=>GM+[...new Set(qs)].sort((a,b)=>/Howth/.test(a)-/Howth/.test(b)).map(x=>enc('"'+(x.includes(',')?x:x+' Dublin')+'"')).join('+OR+');
+const qn=k=>QN[k]||(P[k]?P[k][0]:X[k][0]);
+const mbtn=qs=>`<p style="margin:0 0 14px"><a class="btn ghost" href="${ML(qs)}" target="_blank" rel="noopener">${t(T.tabMap)}</a></p>`;
+
+function stopHtml(d,s,i){const [tm,k,h,p,tags,alt,opt]=s,id=d.id+'-'+i,on=!!TICK[id];
+ const badge='';
+ return `<li class="stop${on?' done':''}"><label class="cb"><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="${esc(t(h))}"></label><time>${tm==='late'?(L==='pl'?'później':'late'):tm}</time><div class="sb"><div class="st">${badge}<h4>${t(h)}</h4>${tags.map(([c,l])=>`<span class="tag ${c}">${t(l)}</span>`).join('')}</div><p>${t(p)}</p>${alt?`<p class="alt">${t(alt)}</p>`:''}${k?mapA(k):''}</div></li>`}
+function dayHtml(d){const main=[],opt=[];d.stops.forEach((s,i)=>(s[6]?opt:main).push([s,i]));
+ const all=d.stops.map((s,i)=>d.id+'-'+i),n=all.filter(id=>TICK[id]).length;
+ const sorted=a=>a.sort((a,b)=>a[0][0].localeCompare(b[0][0]));
+ return `<section class="day" style="--dc:var(--${d.c})"><header class="dh"><div><h3>${t(d.h)}</h3><p>${t(d.l)}</p></div><div><div class="prog">${n} / ${all.length} ${t(T.done)}</div><button class="reset" data-reset="${d.id}">${t(T.reset)}</button></div></header><ol class="stops">${main.map(([s,i])=>stopHtml(d,s,i)).join('')}</ol><h4 class="opth">${t(T.opt)}</h4><ol class="stops">${sorted(opt).map(([s,i])=>stopHtml(d,s,i)).join('')}</ol></section><p class="lead" style="margin-top:10px;font-size:14px">${t(T.tickNote)}</p>`}
+function pane(id){const lead=x=>`<p class="lead">${t(T[x])}</p>`;
+ const di=['fri','sat','sun'].indexOf(id);if(di>=0){const d=DAYS[di];return (id==='sun'?'':mbtn(d.stops.map(s=>s[1]).filter(k=>k&&k!=='bus'&&k!=='hotel').map(qn)))+dayHtml(d)}
+ if(id==='pubs')return lead('lpubs')+`<p style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn ghost" href="${ML(PUBS.filter(p=>p[1]&&p[2]==='c').map(p=>qn(p[0])))}" target="_blank" rel="noopener">${L==='pl'?'Tanie pinty w Mapach Google ↗':'Cheap pints in Google Maps ↗'}</a><a class="btn ghost" href="${ML(PUBS.filter(p=>!(p[1]&&p[2]==='c')).map(p=>qn(p[0])))}" target="_blank" rel="noopener">${L==='pl'?'Klasyczne puby w Mapach Google ↗':'Classic pubs in Google Maps ↗'}</a></p>`+`<ul class="cards">${PUBS.map(([k,pr,c,w,d])=>`<li class="${c==='c'?'cheap':c==='d'?'dear':''}"><div class="hd"><h4>${esc(P[k][0])}</h4>${pr?`<div class="price">${fmt(pr)}<small>Guinndex</small></div>`:''}</div><div class="where">${t(w)}</div><p>${t(d)}</p>${mapA(k,t(T.map))}</li>`).join('')}</ul>`;
+ if(id==='food')return lead('leat')+mbtn(EAT.map(e=>e[0]?qn(e[0]):e[5]))+`<ul class="cards">${EAT.map(([k,slot,what,hrs,qq,n2])=>`<li><span class="tag t-pint" style="width:fit-content">${t(slot)}</span><h4>${k?esc(P[k][0]):esc(n2)}</h4><p>${t(what)}</p><div class="where">${t(hrs)}</div><a href="${M(k?P[k][3]:qq)}" target="_blank" rel="noopener">${t(T.map)}</a></li>`).join('')}</ul>`;
+ if(id==='extras')return lead('lextra')+mbtn(EXTRA.map(e=>e[0]?qn(e[0]):e[3]))+`<ul class="cards">${EXTRA.map(([k,h,d,qq])=>`<li><h4>${t(h)}</h4><p>${t(d)}</p><a href="${M(k?P[k][3]:qq)}" target="_blank" rel="noopener">${t(T.map)}</a></li>`).join('')}</ul>`;
+ if(id==='trivia'){const f=TRIVIA[tf];return lead('ltriv')+`<div class="feat"><small>${t(T.didyou)} · ${t(f[0])}</small><p>${t(f[1])}</p><button id="next">${t(T.another)}</button></div><ul class="cards">${TRIVIA.map(([c,x])=>`<li><span class="cat">${t(c)}</span><p>${t(x)}</p></li>`).join('')}</ul>`}
+ return `<div class="grid2"><div class="panel skip"><h3>${t(T.hskip2)}</h3><ul>${SKIP.map(s=>`<li>${t(s)}</li>`).join('')}</ul></div><div class="panel"><h3>${t(T.htobook)}</h3><ul class="chk">${BOOK.map(([c,l,x])=>`<li><span class="tag ${c}">${t(l)}</span><span>${t(x)}</span></li>`).join('')}</ul></div><div class="panel"><h3>${t(T.htips)}</h3><ul>${TIPS.map(s=>`<li>${t(s)}</li>`).join('')}</ul></div></div>`;
+}
+function renderTabs(){const names=t(T.tabs);
+ $('tabs').innerHTML=TABS.map((id,i)=>{let c='';if(i<3){const d=DAYS[i],n=d.stops.filter((s,j)=>TICK[d.id+'-'+j]).length;c=`<span class="cnt">${n}/${d.stops.length}</span>`}
+  return `<button role="tab" id="tab-${id}" aria-selected="${id===cur}" aria-controls="pane" style="--tc:${TC[i]}" data-tab="${id}">${names[i]}${c}</button>`}).join('');
+ {const c=$('tabs'),tb=$('tab-'+cur);if(tb&&(tb.offsetLeft<c.scrollLeft||tb.offsetLeft+tb.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=tb.offsetLeft-c.offsetLeft-12}
+ $('panes').innerHTML=`<div class="panel-t" id="pane" role="tabpanel" aria-labelledby="tab-${cur}">${pane(cur)}</div>`;
+}
+function render(){
+ document.documentElement.lang=L;
+ for(const id of ['eyebrow','title','hLbl','hAddr','hMap','foot']) $(id).textContent=t(T[id]);
+ $('hMap').href=M(P.hotel[3]);
+ $('thL').textContent=t(T.light);$('thD').textContent=t(T.dark);
+ renderTabs();
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ document.title=L==='pl'?'Dublin, grudzień 2026':'Dublin, December 2026';
+}
+function go(id,push){if(!TABS.includes(id))id='fri';cur=id;renderTabs();if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab,true)});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=(TABS.indexOf(cur)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;go(TABS[i],true);$('tab-'+cur).focus();$('tab-'+cur).scrollIntoView({block:'nearest',inline:'nearest'})});
+$('panes').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;if(c.checked)TICK[c.dataset.id]=1;else delete TICK[c.dataset.id];saveTicks();const y=scrollY;renderTabs();scrollTo(0,y)});
+$('panes').addEventListener('click',e=>{if(e.target.id==='next'){let n;do{n=Math.floor(Math.random()*TRIVIA.length)}while(n===tf&&TRIVIA.length>1);tf=n;renderTabs()}
+ const r=e.target.closest('[data-reset]');if(r){Object.keys(TICK).forEach(k=>{if(k.startsWith(r.dataset.reset+'-'))delete TICK[k]});saveTicks();renderTabs()}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===th));try{localStorage.setItem('dub-theme',th)}catch(e){}}
+let th0=document.documentElement.dataset.theme;
+try{th0=localStorage.getItem('dub-theme')||th0}catch(e){}
+if(th0!=='light'&&th0!=='dark') th0=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('dub-lang',L)}catch(e){};render()}));
+document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.th)));
+cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'fri';
+render();setTheme(th0);
+}
+</script>
+</body>
+</html>
