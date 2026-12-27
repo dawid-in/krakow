@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#a92a4f">
+<meta name="theme-color" content="#a92a4f" id="tc">
 <title>Sri Lanka 2027</title>
 <meta name="claude:search" content="Po polsku i po angielsku, z kartami dla kierowcy, rozmówkami, numerami alarmowymi i listą pakowania. Plan wyprawy na Sri Lankę, 21 stycznia – 3 lutego 2027, dzień po dniu. Każdy dzień ma mapę, godziny i punkty do odhaczania; osobno są mapa całej trasy, noclegi, loty, jedzenie, polecane miejsca, pogoda, ciekawostki i lista spraw. Kolorowy nagłówek z zachodem słońca, Lwią Skałą i pociągiem na moście. Trip itinerary, travel planner, przewodnik.">
 <link rel="manifest" href="sri-lanka-html/manifest.webmanifest">
@@ -126,6 +126,13 @@ dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;heigh
 .dwx{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:1rem}.dwx svg{width:36px;height:36px;flex:none}.dwx p{margin:0}.dwx small{display:block;color:var(--muted);font-size:0.875rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:0;translate:0 -120%;z-index:20;background:#fff3d2;color:#5a1b2b;padding:12px 18px;border-radius:12px;font-weight:700}.skip:focus{translate:0 12px}
+/* Ciekawostki przy miejscu: ikona „i” i panel od dołu ekranu */
+@container (max-width:19em){.tt .t{overflow-wrap:anywhere;hyphens:auto}}.tt{display:flex;align-items:flex-start;gap:4px}.inf{flex:none;width:44px;height:44px;margin:-11px 0 -9px;border:0;background:none;padding:10px;color:var(--c,var(--accent));transition:scale .15s}.inf:active{scale:.85}.inf svg{display:block;width:24px;height:24px}.inf circle{fill:#f6c765;stroke:#8a5200;stroke-width:1}.inf path{fill:none;stroke:#5a1b2b;stroke-width:2.6;stroke-linecap:round}
+#info{width:min(100%,600px);height:auto;max-height:88vh;max-height:88dvh;margin:auto auto 0;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;overflow:auto}#info::backdrop{background:#1b101699}
+.ish{padding:0 0 max(18px,env(safe-area-inset-bottom));display:grid}.ihd{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:12px 20px 18px}.ihd>*{position:relative}.ihd .ms{position:absolute;right:-34px;bottom:-1px;width:170px;color:var(--gold);opacity:.3}.ihd p{color:var(--gold);font-weight:600}.ihd h2{font-size:min(1.625rem,9vw);overflow-wrap:anywhere}
+.ish ul{list-style:none;margin:0;padding:6px 20px}.ish li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.0625rem}.ish li:last-child{border:0}.ish li svg{width:18px;margin-top:-1px;fill:#e86f97}
+.ish details{padding:0 20px;font-size:.9375rem;color:var(--muted)}.ish details a{display:flex;align-items:center;min-height:44px}.ish .btn{margin:10px 20px 0;min-height:48px;position:sticky;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 0 0 8px var(--card)}
+@media(min-width:700px){#info{margin:auto;border-radius:22px}}
 /* Motywy regionów: płatki lotosu (Kandy), liście herbaty (Ella), fale (Mirissa), batik (Kolombo) */
 :root{--gold:#f6c765;--deep:#7a1f3a;--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26' viewBox='0 0 36 26'%3E%3Cpath d='M18 3C27 10 27 18 18 24 9 18 9 10 18 3zM0 7c7 5 7 12 0 17M36 7c-7 5-7 12 0 17' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M18 10c4 4 4 7 0 10-4-3-4-6 0-10z'/%3E%3Cpath d='M0 1h36' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}[data-b=kandy]{--deep:#842a37;--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26' viewBox='0 0 36 26'%3E%3Cpath d='M18 3C27 10 27 18 18 24 9 18 9 10 18 3zM0 7c7 5 7 12 0 17M36 7c-7 5-7 12 0 17' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M18 10c4 4 4 7 0 10-4-3-4-6 0-10z'/%3E%3Cpath d='M0 1h36' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}[data-b=ella]{--deep:#145241;--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'%3E%3Cpath d='M2 21C8 8 20 4 30 5 28 16 16 22 2 21zM30 22c0-6 4-11 12-13 1 8-4 13-12 13z'/%3E%3Cpath d='M0 1h44M0 25h44' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}[data-b=mirissa]{--deep:#154789;--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26'%3E%3Cpath d='M0 18c8 0 10-10 20-10 8 0 10 7 5 9-3 1-6-1-5-4M20 8c12 0 14 10 28 10' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='8' r='2.4'/%3E%3Cpath d='M0 24h48' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}[data-b=colombo]{--deep:#7d3d08;--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='26' viewBox='0 0 32 26'%3E%3Cpath d='M16 3l10 10-10 10L6 13z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M16 9l4 4-4 4-4-4z'/%3E%3Ccircle cx='0' cy='13' r='2.4'/%3E%3Ccircle cx='32' cy='13' r='2.4'/%3E%3Cpath d='M0 1h32M0 25h32' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
 .strip{height:32px;background:var(--deep);position:relative}.strip::before{content:"";position:absolute;inset:3px 0;background:var(--gold);-webkit-mask:var(--mot) center/auto 26px repeat-x;mask:var(--mot) center/auto 26px repeat-x}
@@ -142,7 +149,15 @@ input[type=checkbox],input[type=checkbox]::before{transition:background-color .2
 dialog{overscroll-behavior:contain}.dk{padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
 footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 /* Noc w trybie ciemnym: księżyc w pełni i gwiazdy zamiast zachodu słońca */
-.st{opacity:0}[data-theme=dark] .hero{--s1:#160f33;--s2:#47255c;--s3:#92405a;--sun:#f7ecd0;--h1:#54294f;--r1:#321730;--r2:#4a2242;--br:#60434a;--ab:#7b565a;--ar:#173a32;--tr:#0a2720;--pl:#061a15;--el:#1d1420;--ee:#36263a;background:#47255c}[data-theme=dark] .st{opacity:1}
+/* Nagłówek: pora dnia na Sri Lance (data-pd) i scena miejsca z planu (.sc.on) */
+.hero{--s1:#a92a4f;--s2:#c93f50;--s3:#f79a3e;--sun:#fff0cf;--bf:var(--h1);--bl:var(--f2);--h1:#c25a68;--f2:#8f3f58;--f3:#2f6b4f;--r1:#8f3844;--r2:#b2524d;--br:#b97e53;--ab:#d9a273;--ar:#2f7f6b;--tr:#14513f;--pl:#0f3f35;--el:#4b3340;--ee:#6b4a57;--wa:#c0566a;--w2:#94406a;--w3:#6c3263;--w4:#4a2553;--wl:#ffdca0;--wh:#ffe2c0;--rf:#7a2f33;--wd:#6b2f3c;--gd:#f6c765;--sv:#a8663f;--rc:#a8433c;--wc:#3a1f45;--lg:#3f7a5c;--lp:#b84a86;--rd:#5a3440;--lo:.75;--mo:.22;--cl:.25;color:#5a1b2b}
+[data-pd=swit] .hero{--s1:#4b3a7a;--s2:#a14d80;--s3:#ffc08a;--sun:#fff3d6;--bf:var(--h1);--bl:var(--f2);--h1:#b57796;--f2:#7f5a86;--f3:#3f7568;--r1:#7f4a68;--r2:#bd7a74;--br:#b98a74;--ab:#dcb298;--ar:#4a8279;--tr:#22564f;--pl:#1a4544;--el:#4f3f58;--ee:#76607c;--wa:#a583ae;--w2:#7a6fa6;--w3:#5a5a92;--w4:#434a7e;--wl:#ffe6c4;--wh:#ffe9dc;--rf:#8a4a55;--wd:#7a5068;--gd:#f6c765;--sv:#b98d6c;--rc:#a85a58;--wc:#33335e;--lg:#5a8a7a;--lp:#c06a9c;--rd:#5c4a66;--lo:.5;--mo:.5;--cl:.45;color:#4b2a5a}
+[data-pd=dzien] .hero{--s1:#17639b;--s2:#2478b0;--s3:#b4e2ee;--sun:#ffe48a;--bf:#9fcbd9;--bl:#6c9ab8;--h1:#7db8b0;--f2:#559f7c;--f3:#35875a;--r1:#a5573f;--r2:#cf7f52;--br:#b9855a;--ab:#e6b98d;--ar:#3d8f78;--tr:#1f6f4c;--pl:#12533f;--el:#5b525f;--ee:#81747f;--wa:#4fb8c9;--w2:#2fa0b8;--w3:#1f86a8;--w4:#176c93;--wl:#fff;--wh:#fffaf0;--rf:#b5473c;--wd:#8a5a50;--gd:#e8a92c;--sv:#d3bd6e;--rc:#c0503f;--wc:#1f4a6b;--lg:#4f9a6a;--lp:#d85fa0;--rd:#5d5f6b;--lo:0;--mo:.4;--cl:.85;color:#234}
+[data-pd=noc] .hero{--s1:#0e0f30;--s2:#24245a;--s3:#5c4080;--sun:#f7ecd0;--bf:var(--h1);--bl:var(--f2);--h1:#3a3468;--f2:#2a2a54;--f3:#1a3d44;--r1:#2d2146;--r2:#43305e;--br:#5c4d66;--ab:#77627a;--ar:#1d4048;--tr:#0f2f30;--pl:#0a2226;--el:#6a5f80;--ee:#857a9a;--wa:#38407a;--w2:#2a3266;--w3:#1e2652;--w4:#141a3e;--wl:#f7ecd0;--wh:#a49ab8;--rf:#59395c;--wd:#3a3050;--gd:#ffd36b;--sv:#4a4660;--rc:#6a3a4c;--wc:#0d1030;--lg:#3f7a6a;--lp:#d65fb0;--rd:#272540;--lo:1;--mo:.12;--cl:.1;color:#0e0f30}
+.hero{background:var(--s2)}.sc,.st,.cr{opacity:0}.sc{visibility:hidden}.sc.on{opacity:1;visibility:visible}[data-pd=noc] .st{opacity:1}[data-pd=noc] .cr{opacity:.16}[data-pd=noc] .bird,[data-pd=noc] .fn{display:none}
+.lt{fill:#ffd97a;opacity:var(--lo)}.cd{opacity:var(--cl)}.mg{opacity:var(--mo)}.gl{opacity:.6}.bm{opacity:0}[data-pd=noc] .bm{opacity:.28}
+.sunp{transform:translate(704px,206px)}[data-pd=swit] .sunp{transform:translate(620px,232px) scale(.85)}[data-pd=dzien] .sunp{transform:translate(662px,196px) scale(.58)}[data-pd=noc] .sunp{transform:translate(668px,200px) scale(.52)}
+.dim{fill:#12091c;opacity:0}[data-theme=dark] .dim{opacity:.18}[data-theme=dark][data-pd=noc] .dim{opacity:0}
 /* Duży tekst systemowy: układ w jednej kolumnie. Próg liczony w wielkości tekstu, nie w pikselach. */
 @supports (-webkit-touch-callout:none){html{font:-apple-system-body}}
 @container (max-width:16.9em){.stop{grid-template-columns:44px minmax(0,1fr) auto}.stop>div{grid-column:1/-1;order:9}.stay li{grid-template-columns:minmax(0,1fr)}.dt{padding:8px 12px;justify-content:start;text-align:left}.fl div{flex-wrap:wrap}.fl span{text-align:left}.fc li{grid-template-columns:minmax(0,1fr) auto auto}.fc .sub{order:9;grid-column:1/-1}.btn{padding-block:8px}.now{flex-wrap:wrap}.hd .ms{width:130px}
@@ -151,9 +166,25 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 @media(prefers-contrast:more){:root{--muted:#3d2a29;--line:#8a6f5c}:root[data-theme=dark]{--muted:#f0ddd0;--line:#b99c94}.hd .ms{display:none}}
 /* Ruch */
 @media(prefers-reduced-motion:no-preference){
- .trn{animation:trn 4.2s cubic-bezier(.2,.65,.3,1)}@keyframes trn{from{transform:translateX(-640px)}}
+ /* Ruch sceny jest powolny i zatrzymuje się, gdy nagłówka nie widać (.hero.off) */
+ .sc,.sunp,.st,.cd,.lt,.dim,.bm{transition:opacity .8s,visibility .8s,transform 1.4s cubic-bezier(.3,.7,.3,1)}#scene [style*=fill],#scene stop{transition:fill .9s,stop-color .9s}
+ .on .trn{animation:trn 4.2s cubic-bezier(.2,.65,.3,1)}@keyframes trn{from{transform:translateX(-640px)}}
+ .on .tr2{animation:tr2 30s linear -7s infinite}@keyframes tr2{from{transform:translateX(-440px)}70%,to{transform:translateX(1060px)}}
+ .on .w1{animation:wv 11s linear infinite}.on .w2{animation:wv2 9s linear infinite reverse}.on .w3x{animation:wv 7s linear infinite}@keyframes wv{to{transform:translateX(-120px)}}@keyframes wv2{to{transform:translateX(-160px)}}
+ .on .wh{animation:wh 13s ease-in-out -4s infinite}@keyframes wh{0%,20%{transform:translateY(74px)}38%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px)}66%,to{transform:translateY(74px)}}.wh{transform-origin:664px 390px}
+ .on .gl path{animation:gl 5s ease-in-out calc(var(--d)*-1) infinite alternate}@keyframes gl{from{opacity:.15;transform:translateX(-9px)}to{opacity:1;transform:translateX(9px)}}
+ .on .fn path{animation:fn 1.6s ease-in-out infinite alternate}.fn path{transform-origin:0 0}@keyframes fn{to{transform:scaleY(.8)}}
+ .on .bo{animation:bo 4s ease-in-out calc(var(--d)*-1) infinite alternate}@keyframes bo{from{transform:translateY(-2px) rotate(-1.5deg)}to{transform:translateY(3px) rotate(1.5deg)}}
+ .on .mg{animation:mg 26s ease-in-out infinite alternate}@keyframes mg{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+ .on .st1{animation:bo 3s ease-in-out infinite alternate}.on .wk{animation:wk 60s ease-in-out infinite alternate}@keyframes wk{from{transform:translateX(24px)}to{transform:translateX(-34px)}}
+ .on .bm{animation:bm 9s ease-in-out infinite alternate;transform-origin:428px 187px}@keyframes bm{from{transform:rotate(-7deg)}to{transform:rotate(10deg) scaleX(.7)}}
+ .on .tk{animation:tk 24s linear -9s infinite}@keyframes tk{from{transform:translateX(820px)}80%,to{transform:translateX(-700px)}}
+ .on .fl2{animation:fl2 2.6s ease-in-out infinite alternate}@keyframes fl2{50%{opacity:calc(var(--lo)*.7)}}
+ .cd path{animation:cd 40s ease-in-out infinite alternate;translate:-20px 0}@keyframes cd{to{translate:30px 0}}
+ .st circle:nth-child(3n){animation:tw 3.4s ease-in-out infinite alternate}.st circle:nth-child(4n){animation:tw 4.6s ease-in-out -2s infinite alternate}@keyframes tw{to{opacity:.25}}
+ .hero.off *{animation-play-state:paused!important}
  .sun{animation:sun 2.4s ease-out}@keyframes sun{from{transform:translateY(90px)}}
- .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 1.5s ease-in-out 3 alternate}@keyframes sw{to{transform:rotate(2.4deg)}}
+ .on .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 4s ease-in-out calc(var(--d,0s)*-1) infinite alternate}@keyframes sw{from{transform:rotate(-1deg)}to{transform:rotate(1.8deg)}}
  .bird{animation:bird 4.6s linear both}@keyframes bird{from{transform:translate(-330px,40px)}85%{opacity:1}to{transform:translate(230px,-46px);opacity:0}}
  .lot.all{animation:bloom .9s cubic-bezier(.3,1.7,.5,1)}@keyframes bloom{0%{scale:.6}60%{scale:1.25}}
  .dr{animation:dr 1.3s ease-out .1s both}@keyframes dr{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
@@ -163,21 +194,36 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bird{display:none}}
 </style>
+<script>
+// Czas na Sri Lance to zawsze UTC+5:30: świt 5:45, dzień 7:15, zachód 17:15, noc 18:45
+window.PD=()=>{const m=(Date.now()/6e4+330)%1440;return m<345?'noc':m<435?'swit':m<1035?'dzien':m<1125?'zach':'noc'};document.documentElement.dataset.pd=PD()
+</script>
 </head>
 <body>
 <a class="skip" id="skip" href="#pane"></a>
 <header class="hero">
-<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--s1,#a92a4f)"/><stop offset=".34" style="stop-color:var(--s2,#c93f50)"/><stop offset=".72" style="stop-color:var(--s3,#f79a3e)"/></linearGradient>
-<pattern id="arch" width="82" height="110" patternUnits="userSpaceOnUse" x="600" y="306"><path d="M0 0h82v110H0z" style="fill:var(--ab,#d9a273)"/><path d="M11 110V44a30 30 0 0 1 60 0v66z" style="fill:var(--ar,#2f7f6b)"/></pattern>
-<g id="palm" fill="none" style="stroke:var(--pl,#0f3f35)" stroke-linecap="round"><path d="M0 0C4-70 14-120 32-160" stroke-width="9"/><g style="fill:var(--pl,#0f3f35)" stroke="none" transform="translate(32 -160)"><path id="lf" d="M0 0C22-26 56-24 78 8 52-8 26-6 0 0z"/><use href="#lf" transform="rotate(38)"/><use href="#lf" transform="rotate(-42)"/><use href="#lf" transform="scale(-1 1)"/><use href="#lf" transform="scale(-1 1) rotate(38)"/><use href="#lf" transform="scale(-1 1) rotate(-42)"/></g></g></defs>
-<path fill="url(#sky)" d="M0 0h1200v400H0z"/><g class="st" fill="#fff6dc"><circle cx="831" cy="130" r="1.2"/><circle cx="842" cy="148" r="1.6"/><circle cx="1119" cy="100" r="1.6"/><circle cx="782" cy="30" r="2.2"/><circle cx="711" cy="179" r="1.6"/><circle cx="1056" cy="71" r="1.2"/><circle cx="202" cy="148" r="1.6"/><circle cx="658" cy="138" r="1.2"/><circle cx="867" cy="116" r="2.2"/><circle cx="985" cy="187" r="1.6"/><circle cx="317" cy="180" r="1.2"/><circle cx="923" cy="78" r="1.2"/><circle cx="748" cy="119" r="2.2"/><circle cx="676" cy="170" r="2.2"/><circle cx="146" cy="189" r="1.2"/><circle cx="588" cy="157" r="2.2"/><circle cx="689" cy="12" r="1.6"/><circle cx="860" cy="166" r="2.2"/><circle cx="951" cy="51" r="1.6"/><circle cx="762" cy="82" r="2.2"/><circle cx="888" cy="61" r="1.2"/><circle cx="365" cy="160" r="2.2"/><circle cx="326" cy="163" r="1.2"/><circle cx="1138" cy="133" r="2.2"/><circle cx="270" cy="143" r="1.6"/><circle cx="858" cy="174" r="1.2"/><circle cx="998" cy="59" r="1.2"/><circle cx="918" cy="113" r="1.6"/><circle cx="928" cy="71" r="2.2"/><circle cx="896" cy="63" r="1.6"/><circle cx="1096" cy="61" r="1.2"/><circle cx="874" cy="74" r="1.2"/><circle cx="685" cy="21" r="1.6"/><circle cx="1177" cy="37" r="2.2"/><circle cx="845" cy="175" r="2.2"/><circle cx="102" cy="134" r="1.6"/></g><g class="sun" style="fill:var(--sun,#fff0cf)"><circle cx="704" cy="206" r="102" opacity=".18"/><circle cx="704" cy="206" r="82" opacity=".25"/><circle cx="704" cy="206" r="66"/></g><g class="bird" fill="none" stroke="#5a1b2b" stroke-width="3" stroke-linecap="round"><path d="M560 130q8-9 14 0 6-9 14 0M596 112q7-8 12 0 5-8 12 0M530 108q6-7 10 0 4-7 10 0"/></g>
-<path d="M0 300C90 230 200 235 300 300 420 220 520 250 600 300 720 225 840 230 930 300 1020 235 1130 235 1200 285V310H0z" style="fill:var(--h1,#c25a68)"/>
-<path d="M452 300C486 250 486 168 520 158 552 150 604 160 634 164 664 170 664 230 704 300z" style="fill:var(--r1,#8f3844)"/><path d="M604 160C640 162 652 168 660 190 670 230 680 262 704 300H638C628 250 614 200 604 160z" style="fill:var(--r2,#b2524d)"/>
-<g class="trn" id="tr"></g>
-<path d="M0 294h1200v14H0z" style="fill:var(--br,#b97e53)"/><path d="M0 306h1200v94H0z" fill="url(#arch)"/>
-<path d="M0 400V372Q40 340 80 372 120 338 160 372 200 342 240 372 280 338 320 372 360 342 400 372 440 338 480 372 520 342 560 372 600 338 640 372 680 342 720 372 760 338 800 372 840 342 880 372 920 338 960 372 1000 342 1040 372 1080 338 1120 372 1160 342 1200 372V400z" style="fill:var(--tr,#14513f)"/>
-<g transform="translate(566 316) scale(0.92)"><path style="fill:var(--el,#4b3340)" d="M30 64V42C24 41 20 37 18 31 14 35 13 45 15 53 16 59 11 60 9 55 5 44 6 28 13 18 20 8 32 7 39 12 53 6 77 8 86 20 92 29 91 42 90 64H77V47C69 51 56 51 45 48V64zM89 24q9 9 5 21l-3-1q2-10-4-17z"/><path style="fill:var(--ee,#6b4a57)" d="M35 14c12 2 14 18 5 25-9-3-12-17-5-25z"/><path d="M19 32q-5 5-11 3 5-1 8-6z" fill="#fff3d2"/><circle cx="23" cy="21" r="1.8" fill="#fff3d2"/></g><g transform="translate(662 344) scale(0.52)"><path style="fill:var(--el,#4b3340)" d="M30 64V42C24 41 20 37 18 31 14 35 13 45 15 53 16 59 11 60 9 55 5 44 6 28 13 18 20 8 32 7 39 12 53 6 77 8 86 20 92 29 91 42 90 64H77V47C69 51 56 51 45 48V64zM89 24q9 9 5 21l-3-1q2-10-4-17z"/><path style="fill:var(--ee,#6b4a57)" d="M35 14c12 2 14 18 5 25-9-3-12-17-5-25z"/><path d="M19 32q-5 5-11 3 5-1 8-6z" fill="#fff3d2"/><circle cx="23" cy="21" r="1.8" fill="#fff3d2"/></g><g class="sw"><use href="#palm" x="395" y="398"/></g><g class="sw"><use href="#palm" transform="translate(815 398) scale(-.85 .85)"/></g><g class="sw"><use href="#palm" transform="translate(120 398) scale(1.1)"/></g><g class="sw"><use href="#palm" transform="translate(1090 398) scale(-1.1 1.1)"/></g>
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="scene">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset=".34" style="stop-color:var(--s2)"/><stop offset=".72" style="stop-color:var(--s3)"/></linearGradient>
+<pattern id="arch" width="82" height="110" patternUnits="userSpaceOnUse" x="600" y="306"><path d="M0 0h82v110H0z" style="fill:var(--ab)"/><path d="M11 110V44a30 30 0 0 1 60 0v66z" style="fill:var(--ar)"/></pattern>
+<g id="palm" fill="none" style="stroke:var(--pl)" stroke-linecap="round"><path d="M0 0C4-70 14-120 32-160" stroke-width="9"/><g style="fill:var(--pl)" stroke="none" transform="translate(32 -160)"><path id="lf" d="M0 0C22-26 56-24 78 8 52-8 26-6 0 0z"/><use href="#lf" transform="rotate(38)"/><use href="#lf" transform="rotate(-42)"/><use href="#lf" transform="scale(-1 1)"/><use href="#lf" transform="scale(-1 1) rotate(38)"/><use href="#lf" transform="scale(-1 1) rotate(-42)"/></g></g><g id="elph"><path style="fill:var(--el)" d="M30 64V42C24 41 20 37 18 31 14 35 13 45 15 53 16 59 11 60 9 55 5 44 6 28 13 18 20 8 32 7 39 12 53 6 77 8 86 20 92 29 91 42 90 64H77V47C69 51 56 51 45 48V64zM89 24q9 9 5 21l-3-1q2-10-4-17z"/><path style="fill:var(--ee)" d="M35 14c12 2 14 18 5 25-9-3-12-17-5-25z"/><path d="M19 32q-5 5-11 3 5-1 8-6z" fill="#fff3d2"/><circle cx="23" cy="21" r="1.8" fill="#fff3d2"/></g><g id="train"><g transform="translate(470 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/><rect x="8" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="24" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="40" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="56" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/></g><g transform="translate(548 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/><rect x="8" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="24" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="40" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="56" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/></g><g transform="translate(626 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/><rect x="8" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="24" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="40" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/><rect x="56" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/></g></g></defs>
+<path fill="url(#sky)" d="M0 0h1200v400H0z"/><g class="st" fill="#fff6dc"><circle cx="831" cy="130" r="1.2"/><circle cx="842" cy="148" r="1.6"/><circle cx="1119" cy="100" r="1.6"/><circle cx="782" cy="30" r="2.2"/><circle cx="711" cy="179" r="1.6"/><circle cx="1056" cy="71" r="1.2"/><circle cx="202" cy="148" r="1.6"/><circle cx="658" cy="138" r="1.2"/><circle cx="867" cy="116" r="2.2"/><circle cx="985" cy="187" r="1.6"/><circle cx="317" cy="180" r="1.2"/><circle cx="923" cy="78" r="1.2"/><circle cx="748" cy="119" r="2.2"/><circle cx="676" cy="170" r="2.2"/><circle cx="146" cy="189" r="1.2"/><circle cx="588" cy="157" r="2.2"/><circle cx="689" cy="12" r="1.6"/><circle cx="860" cy="166" r="2.2"/><circle cx="951" cy="51" r="1.6"/><circle cx="762" cy="82" r="2.2"/><circle cx="888" cy="61" r="1.2"/><circle cx="365" cy="160" r="2.2"/><circle cx="326" cy="163" r="1.2"/><circle cx="1138" cy="133" r="2.2"/><circle cx="270" cy="143" r="1.6"/><circle cx="858" cy="174" r="1.2"/><circle cx="998" cy="59" r="1.2"/><circle cx="918" cy="113" r="1.6"/><circle cx="928" cy="71" r="2.2"/><circle cx="896" cy="63" r="1.6"/><circle cx="1096" cy="61" r="1.2"/><circle cx="874" cy="74" r="1.2"/><circle cx="685" cy="21" r="1.6"/><circle cx="1177" cy="37" r="2.2"/><circle cx="845" cy="175" r="2.2"/><circle cx="102" cy="134" r="1.6"/></g>
+<g class="sunp"><g class="sun" style="fill:var(--sun)"><circle r="102" opacity=".18"/><circle r="82" opacity=".25"/><circle r="66"/><g class="cr" style="fill:var(--s2)"><circle cx="-20" cy="-14" r="13"/><circle cx="22" cy="12" r="17"/><circle cx="-12" cy="30" r="8"/></g></g></g>
+<g class="cd" fill="#fff"><path d="M0 0a15 15 0 0 1 3-30 24 24 0 0 1 45-6 19 19 0 0 1 31 14 12 12 0 0 1 1 22z" transform="translate(560 226)"/><path d="M0 0a15 15 0 0 1 3-30 24 24 0 0 1 45-6 19 19 0 0 1 31 14 12 12 0 0 1 1 22z" transform="translate(760 212) scale(.8)"/><path d="M0 0a15 15 0 0 1 3-30 24 24 0 0 1 45-6 19 19 0 0 1 31 14 12 12 0 0 1 1 22z" transform="translate(180 170) scale(1.1)"/><path d="M0 0a15 15 0 0 1 3-30 24 24 0 0 1 45-6 19 19 0 0 1 31 14 12 12 0 0 1 1 22z" transform="translate(1010 160)"/></g><g class="bird" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M560 130q8-9 14 0 6-9 14 0M596 112q7-8 12 0 5-8 12 0M530 108q6-7 10 0 4-7 10 0"/></g>
+<g class="sc" data-s="all"><path d="M0 300C90 230 200 235 300 300 420 220 520 250 600 300 720 225 840 230 930 300 1020 235 1130 235 1200 285V310H0z" style="fill:var(--h1)"/>
+<path d="M452 300C486 250 486 168 520 158 552 150 604 160 634 164 664 170 664 230 704 300z" style="fill:var(--r1)"/><path d="M604 160C640 162 652 168 660 190 670 230 680 262 704 300H638C628 250 614 200 604 160z" style="fill:var(--r2)"/>
+<g class="trn"><use href="#train"/></g><path d="M0 294h1200v14H0z" style="fill:var(--br)"/><path d="M0 306h1200v94H0z" fill="url(#arch)"/>
+<path d="M0 400V372Q40 340 80 372 120 338 160 372 200 342 240 372 280 338 320 372 360 342 400 372 440 338 480 372 520 342 560 372 600 338 640 372 680 342 720 372 760 338 800 372 840 342 880 372 920 338 960 372 1000 342 1040 372 1080 338 1120 372 1160 342 1200 372V400z" style="fill:var(--tr)"/>
+<g transform="translate(566 316) scale(0.92 0.92)"><g class=""><use href="#elph"/></g></g><g transform="translate(662 344) scale(0.52 0.52)"><g class=""><use href="#elph"/></g></g><g class="sw"><use href="#palm" x="395" y="398"/></g><g class="sw"><use href="#palm" transform="translate(815 398) scale(-.85 .85)"/></g><g class="sw"><use href="#palm" transform="translate(120 398) scale(1.1)"/></g><g class="sw"><use href="#palm" transform="translate(1090 398) scale(-1.1 1.1)"/></g></g>
+<g class="sc" data-s="sigiriya"><path d="M0 300C90 230 200 235 300 300 420 220 520 250 600 300 720 225 840 230 930 300 1020 235 1130 235 1200 285V310H0z" style="fill:var(--h1)"/><g transform="translate(-85 -62) scale(1.16 1.24)"><path d="M452 300C486 250 486 168 520 158 552 150 604 160 634 164 664 170 664 230 704 300z" style="fill:var(--r1)"/><path d="M604 160C640 162 652 168 660 190 670 230 680 262 704 300H638C628 250 614 200 604 160z" style="fill:var(--r2)"/></g><path d="M0 400V318q26 -54 52 0q22 -45 45 0q34 -30 67 0q18 -51 37 0q26 -54 53 0q26 -37 51 0q34 -54 67 0q34 -46 67 0q23 -38 46 0q23 -53 46 0q30 -27 61 0q20 -35 41 0q20 -42 39 0q19 -40 38 0q34 -46 67 0q32 -46 64 0q32 -34 65 0q30 -32 60 0q20 -34 39 0q34 -37 68 0q26 -48 53 0q28 -48 56 0q9 -45 18 0V400z" style="fill:var(--f3)"/><path d="M0 330h1200v70H0z" style="fill:var(--tr)"/><path d="M400 400 470 338H730L800 400z" style="fill:var(--wa)"/><path d="M458 338h284l10 9H448z" style="fill:var(--br)"/><g class="gl" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round" fill="none"><path style="--d:0.0s" d="M520 362h26"/><path style="--d:0.7s" d="M650 358h26"/><path style="--d:1.4s" d="M560 384h26"/><path style="--d:2.1s" d="M690 382h26"/><path style="--d:2.8s" d="M600 370h26"/><path style="--d:3.5s" d="M470 388h26"/></g><g class="fn" fill="none" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round"><g transform="translate(546 368)"><path d="M0 0V-30M0-30q-11-4-13 24M0-30q11-4 13 24"/></g><g transform="translate(654 368)"><path d="M0 0V-30M0-30q-11-4-13 24M0-30q11-4 13 24"/></g></g><g class="sw" style="--d:1.5s"><use href="#palm" transform="translate(388 398) scale(0.95 0.95)"/></g><g class="sw" style="--d:1.5s"><use href="#palm" transform="translate(822 398) scale(-0.95 0.95)"/></g><g class="sw" style="--d:2.0s"><use href="#palm" transform="translate(130 398) scale(1.1 1.1)"/></g><g class="sw" style="--d:1.0s"><use href="#palm" transform="translate(1080 398) scale(-1.1 1.1)"/></g><path d="M0 400V396q22 -24 43 0q18 -35 35 0q22 -30 44 0q12 -29 24 0q16 -34 31 0q12 -21 25 0q14 -26 27 0q20 -22 39 0q18 -30 36 0q14 -32 27 0q16 -18 31 0q15 -27 30 0q16 -21 32 0q3 -21 6 0V400z" style="fill:var(--pl)"/><path d="M770 400V396q21 -19 42 0q20 -24 39 0q12 -18 25 0q14 -34 28 0q21 -29 42 0q18 -26 35 0q12 -24 24 0q20 -22 39 0q18 -30 37 0q20 -34 41 0q14 -22 27 0q21 -30 42 0q4 -34 9 0V400z" style="fill:var(--pl)"/></g>
+<g class="sc" data-s="kandy"><path d="M0 300C90 230 200 235 300 300 420 220 520 250 600 300 720 225 840 230 930 300 1020 235 1130 235 1200 285V310H0z" style="fill:var(--h1)"/><path d="M0 306C120 262 240 280 340 250 420 226 470 262 560 262 660 262 720 216 800 226 920 240 1040 286 1200 262V340H0z" style="fill:var(--f2)"/><path d="M0 400V318q20 -42 40 0q22 -30 45 0q20 -26 39 0q18 -30 35 0q20 -34 40 0q22 -24 45 0q24 -48 47 0q24 -43 47 0q24 -34 48 0q30 -43 59 0q18 -48 35 0q20 -24 40 0q28 -37 55 0q24 -45 49 0q24 -43 48 0q28 -29 56 0q27 -37 54 0q18 -27 36 0q22 -43 45 0q18 -26 36 0q22 -35 43 0q28 -27 55 0q24 -34 48 0q26 -30 51 0q26 -27 52 0q25 -26 50 0q1 -34 2 0V400z" style="fill:var(--f3)"/><g transform="translate(500 0)"><path d="M-70 268h150v56H-70z" style="fill:var(--wh)"/><path d="M-84 270C-62 262-54 250-44 236H54C64 250 72 262 94 270z" style="fill:var(--rf)"/><path d="M-34 214h78v24h-78z" style="fill:var(--wh)"/><path d="M-50 220C-28 212-14 198 5 176 24 198 38 212 60 220z" style="fill:var(--rf)"/><path d="M5 178v-14" style="stroke:var(--gd)" stroke-width="4" stroke-linecap="round"/><circle cx="5" cy="163" r="4" style="fill:var(--gd)"/>
+<path d="M96 262h60v62H96z" style="fill:var(--wh)"/><path d="M84 266C104 260 116 246 126 222 136 246 148 260 168 266z" style="fill:var(--rf)"/><path d="M126 224v-12" style="stroke:var(--gd)" stroke-width="4" stroke-linecap="round"/><path d="M90 292h72v6H90z" style="fill:var(--br)"/>
+<g style="fill:var(--wd)"><path d="M-58 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-38 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-18 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M2 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M22 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M42 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M60 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-22 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M-4 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M14 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M103 286v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M121 286v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M139 286v-10a4.5 4.5 0 0 1 9 0v10z"/></g><g class="lt"><path d="M-58 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-38 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-18 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M2 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M22 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M42 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M60 308v-18a5.0 5.0 0 0 1 10 0v18z"/><path d="M-22 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M-4 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M14 234v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M103 286v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M121 286v-10a4.5 4.5 0 0 1 9 0v10z"/><path d="M139 286v-10a4.5 4.5 0 0 1 9 0v10z"/></g></g><path d="M690 400V326q14 -22 29 0q12 -26 25 0q18 -19 37 0q12 -18 24 0q11 -26 22 0q20 -22 39 0q12 -21 23 0q19 -29 38 0q16 -22 33 0q14 -18 27 0q15 -21 30 0q11 -32 22 0q15 -22 30 0q14 -19 28 0q16 -22 31 0q16 -18 33 0q16 -32 32 0q4 -29 7 0V400z" style="fill:var(--tr)"/><path d="M0 400V326q18 -30 36 0q16 -22 33 0q13 -19 26 0q11 -24 22 0q19 -27 38 0q12 -24 24 0q20 -30 39 0q12 -26 23 0q14 -27 27 0q18 -19 35 0q14 -21 27 0q12 -18 23 0q13 -29 26 0q10 -18 21 0V400z" style="fill:var(--tr)"/><path fill-rule="evenodd" d="M0 326h1200v20H0zM8 342l6-12 6 12zM32 342l6-12 6 12zM56 342l6-12 6 12zM80 342l6-12 6 12zM104 342l6-12 6 12zM128 342l6-12 6 12zM152 342l6-12 6 12zM176 342l6-12 6 12zM200 342l6-12 6 12zM224 342l6-12 6 12zM248 342l6-12 6 12zM272 342l6-12 6 12zM296 342l6-12 6 12zM320 342l6-12 6 12zM344 342l6-12 6 12zM368 342l6-12 6 12zM392 342l6-12 6 12zM416 342l6-12 6 12zM440 342l6-12 6 12zM464 342l6-12 6 12zM488 342l6-12 6 12zM512 342l6-12 6 12zM536 342l6-12 6 12zM560 342l6-12 6 12zM584 342l6-12 6 12zM608 342l6-12 6 12zM632 342l6-12 6 12zM656 342l6-12 6 12zM680 342l6-12 6 12zM704 342l6-12 6 12zM728 342l6-12 6 12zM752 342l6-12 6 12zM776 342l6-12 6 12zM800 342l6-12 6 12zM824 342l6-12 6 12zM848 342l6-12 6 12zM872 342l6-12 6 12zM896 342l6-12 6 12zM920 342l6-12 6 12zM944 342l6-12 6 12zM968 342l6-12 6 12zM992 342l6-12 6 12zM1016 342l6-12 6 12zM1040 342l6-12 6 12zM1064 342l6-12 6 12zM1088 342l6-12 6 12zM1112 342l6-12 6 12zM1136 342l6-12 6 12zM1160 342l6-12 6 12zM1184 342l6-12 6 12z" style="fill:var(--wh)"/><path d="M0 328q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0q12-14 24 0z" style="fill:var(--wh)"/><g class="lt fl2"><path d="M8 342l6-12 6 12z"/><path d="M32 342l6-12 6 12z"/><path d="M56 342l6-12 6 12z"/><path d="M80 342l6-12 6 12z"/><path d="M104 342l6-12 6 12z"/><path d="M128 342l6-12 6 12z"/><path d="M152 342l6-12 6 12z"/><path d="M176 342l6-12 6 12z"/><path d="M200 342l6-12 6 12z"/><path d="M224 342l6-12 6 12z"/><path d="M248 342l6-12 6 12z"/><path d="M272 342l6-12 6 12z"/><path d="M296 342l6-12 6 12z"/><path d="M320 342l6-12 6 12z"/><path d="M344 342l6-12 6 12z"/><path d="M368 342l6-12 6 12z"/><path d="M392 342l6-12 6 12z"/><path d="M416 342l6-12 6 12z"/><path d="M440 342l6-12 6 12z"/><path d="M464 342l6-12 6 12z"/><path d="M488 342l6-12 6 12z"/><path d="M512 342l6-12 6 12z"/><path d="M536 342l6-12 6 12z"/><path d="M560 342l6-12 6 12z"/><path d="M584 342l6-12 6 12z"/><path d="M608 342l6-12 6 12z"/><path d="M632 342l6-12 6 12z"/><path d="M656 342l6-12 6 12z"/><path d="M680 342l6-12 6 12z"/><path d="M704 342l6-12 6 12z"/><path d="M728 342l6-12 6 12z"/><path d="M752 342l6-12 6 12z"/><path d="M776 342l6-12 6 12z"/><path d="M800 342l6-12 6 12z"/><path d="M824 342l6-12 6 12z"/><path d="M848 342l6-12 6 12z"/><path d="M872 342l6-12 6 12z"/><path d="M896 342l6-12 6 12z"/><path d="M920 342l6-12 6 12z"/><path d="M944 342l6-12 6 12z"/><path d="M968 342l6-12 6 12z"/><path d="M992 342l6-12 6 12z"/><path d="M1016 342l6-12 6 12z"/><path d="M1040 342l6-12 6 12z"/><path d="M1064 342l6-12 6 12z"/><path d="M1088 342l6-12 6 12z"/><path d="M1112 342l6-12 6 12z"/><path d="M1136 342l6-12 6 12z"/><path d="M1160 342l6-12 6 12z"/><path d="M1184 342l6-12 6 12z"/></g><path d="M0 346h1200v54H0z" style="fill:var(--wa)"/><g class="gl" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round" fill="none"><path style="--d:0.0s" d="M380 358h26"/><path style="--d:0.7s" d="M470 374h26"/><path style="--d:1.4s" d="M560 360h26"/><path style="--d:2.1s" d="M640 384h26"/><path style="--d:2.8s" d="M720 362h26"/><path style="--d:3.5s" d="M800 378h26"/><path style="--d:0.2s" d="M240 366h26"/><path style="--d:0.9s" d="M120 380h26"/><path style="--d:1.6s" d="M930 362h26"/><path style="--d:2.3s" d="M1040 380h26"/><path style="--d:3.0s" d="M520 390h26"/></g><g transform="translate(424 386) scale(0.9)"><g class="bo" style="--d:2.0s"><ellipse cx="0" cy="3" rx="34" ry="7" style="fill:var(--f3)"/><path transform="rotate(-62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(-34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(0)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ffb3c9"/></g></g><g transform="translate(610 378) scale(0.55)"><g class="bo" style="--d:0.0s"><ellipse cx="0" cy="3" rx="34" ry="7" style="fill:var(--f3)"/><path transform="rotate(-62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(-34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(0)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ffb3c9"/></g></g><g transform="translate(752 390) scale(1)"><g class="bo" style="--d:1.0s"><ellipse cx="0" cy="3" rx="34" ry="7" style="fill:var(--f3)"/><path transform="rotate(-62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(-34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(0)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ffb3c9"/></g></g><g transform="translate(200 384) scale(0.9)"><g class="bo" style="--d:0.0s"><ellipse cx="0" cy="3" rx="34" ry="7" style="fill:var(--f3)"/><path transform="rotate(-62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(-34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(0)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ffb3c9"/></g></g><g transform="translate(990 384) scale(1)"><g class="bo" style="--d:0.0s"><ellipse cx="0" cy="3" rx="34" ry="7" style="fill:var(--f3)"/><path transform="rotate(-62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(62)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#d9668f"/><path transform="rotate(-34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(34)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ee86a8"/><path transform="rotate(0)" d="M0 0C-9-9-8-22 0-29 8-22 9-9 0 0z" fill="#ffb3c9"/></g></g><g class="sw" style="--d:2.5s"><use href="#palm" transform="translate(838 400) scale(-0.9 0.9)"/></g></g>
+<g class="sc" data-s="ella"><path d="M0 262C110 190 210 176 300 214 380 246 420 196 500 170 540 158 560 176 600 214 650 256 700 236 750 200 800 166 850 168 900 206 990 270 1100 206 1200 190V330H0z" style="fill:var(--h1)"/><path d="M0 280C140 214 260 232 360 256 470 282 520 244 620 250 730 256 800 222 900 240 1010 262 1100 226 1200 244V380H0z" style="fill:var(--f2)"/><g class="mg" fill="#fff"><ellipse cx="470" cy="244" rx="150" ry="13"/><ellipse cx="760" cy="226" rx="170" ry="11"/><ellipse cx="160" cy="236" rx="150" ry="12"/><ellipse cx="1050" cy="240" rx="160" ry="12"/></g><path d="M340 400V384q24 -35 47 0q24 -50 49 0q27 -46 54 0q30 -62 60 0q28 -62 57 0q23 -61 46 0q27 -53 54 0q34 -58 69 0q34 -59 67 0q8 -58 17 0V400z" style="fill:var(--f3)"/><g class="tr2"><use href="#train" transform="translate(-280 -32)"/></g><path fill-rule="evenodd" d="M0 262h1200v14H0zM411 276h378v90H411zM418 372v-68a14 14 0 0 1 28 0v68zM460 372v-68a14 14 0 0 1 28 0v68zM502 372v-68a14 14 0 0 1 28 0v68zM544 372v-68a14 14 0 0 1 28 0v68zM586 372v-68a14 14 0 0 1 28 0v68zM628 372v-68a14 14 0 0 1 28 0v68zM670 372v-68a14 14 0 0 1 28 0v68zM712 372v-68a14 14 0 0 1 28 0v68zM754 372v-68a14 14 0 0 1 28 0v68z" style="fill:var(--ab)"/><path d="M0 262h1200v5H0z" style="fill:var(--br)"/><path d="M0 270C130 240 270 262 340 288 380 304 390 352 420 400H0z" style="fill:var(--f3)"/><path d="M1200 268C1080 236 940 256 866 288 826 306 812 352 782 400H1200z" style="fill:var(--f3)"/><g fill="none" style="stroke:var(--tr)" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M0 300Q120 262 250 292T372 352"/><path d="M0 322Q120 286 240 314T366 372"/><path d="M0 344Q110 312 220 336T350 392"/><path d="M0 368Q90 342 190 360T300 400"/><path d="M1200 296Q1070 256 950 290T834 352"/><path d="M1200 320Q1080 282 962 312T846 374"/><path d="M1200 344Q1090 312 980 336T862 392"/><path d="M1200 368Q1110 342 1010 360T900 400"/></g><path d="M0 400V397q22 -27 43 0q24 -34 49 0q24 -29 49 0q16 -30 32 0q14 -29 28 0q22 -27 43 0q24 -40 48 0q21 -38 42 0q24 -26 47 0q22 -21 45 0q24 -35 49 0q16 -32 32 0q20 -24 39 0q19 -26 38 0q14 -35 29 0q17 -22 34 0q22 -37 44 0q19 -37 38 0q20 -40 40 0q15 -21 30 0q14 -42 29 0q24 -34 49 0q18 -22 35 0q20 -32 41 0q16 -37 31 0q20 -24 41 0q22 -29 45 0q24 -34 47 0q16 -38 33 0q14 -34 29 0q10 -34 21 0V400z" style="fill:var(--tr)"/><g class="sw" style="--d:2.5s"><use href="#palm" transform="translate(838 400) scale(-0.7 0.7)"/></g></g>
+<g class="sc" data-s="uda"><path d="M0 290C130 220 220 240 330 262 430 210 500 196 580 236 660 270 730 214 830 206 950 200 1040 262 1200 230V320H0z" style="fill:var(--h1)"/><path d="M0 400V304q12 -24 24 0q16 -21 32 0q17 -19 34 0q17 -27 34 0q12 -27 24 0q18 -19 35 0q10 -14 19 0q15 -29 30 0q16 -16 32 0q12 -19 23 0q13 -14 26 0q16 -24 32 0q16 -14 33 0q14 -27 29 0q17 -16 34 0q15 -14 30 0q12 -16 23 0q11 -14 22 0q16 -18 33 0q18 -22 36 0q16 -26 31 0q12 -18 23 0q10 -26 20 0q13 -16 26 0q12 -19 25 0q10 -16 21 0q18 -26 36 0q18 -24 36 0q12 -22 25 0q12 -27 23 0q16 -21 32 0q15 -26 30 0q18 -24 35 0q14 -26 29 0q16 -21 31 0q10 -16 19 0q12 -26 24 0q10 -26 19 0q10 -27 21 0q18 -19 35 0q14 -27 29 0q11 -18 22 0q12 -22 23 0V400z" style="fill:var(--f2)"/><path d="M0 302h1200v40H0z" style="fill:var(--wa)"/><g class="gl" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round" fill="none"><path style="--d:0.0s" d="M370 312h26"/><path style="--d:0.7s" d="M450 322h26"/><path style="--d:1.4s" d="M540 310h26"/><path style="--d:2.1s" d="M630 324h26"/><path style="--d:2.8s" d="M720 312h26"/><path style="--d:3.5s" d="M810 322h26"/><path style="--d:0.2s" d="M200 314h26"/><path style="--d:0.9s" d="M90 324h26"/><path style="--d:1.6s" d="M930 312h26"/><path style="--d:2.3s" d="M1060 322h26"/></g><path d="M0 334C200 318 360 340 560 330 760 320 940 340 1200 326V400H0z" style="fill:var(--sv)"/><g transform="translate(425 350) scale(1.05)" style="fill:var(--pl)"><path d="M-4 0C-2-30-4-46-20-64l5-4C-6-56 0-52 2-44 6-58 14-66 26-74l4 5C16-58 8-40 7 0z"/><path d="M-62-62C-56-84-30-88-18-84-6-102 34-104 44-86 62-90 82-78 80-64 40-56-20-54-62-62z"/></g><g transform="translate(812 346) scale(0.8)" style="fill:var(--pl)"><path d="M-4 0C-2-30-4-46-20-64l5-4C-6-56 0-52 2-44 6-58 14-66 26-74l4 5C16-58 8-40 7 0z"/><path d="M-62-62C-56-84-30-88-18-84-6-102 34-104 44-86 62-90 82-78 80-64 40-56-20-54-62-62z"/></g><g transform="translate(170 352) scale(1.1)" style="fill:var(--pl)"><path d="M-4 0C-2-30-4-46-20-64l5-4C-6-56 0-52 2-44 6-58 14-66 26-74l4 5C16-58 8-40 7 0z"/><path d="M-62-62C-56-84-30-88-18-84-6-102 34-104 44-86 62-90 82-78 80-64 40-56-20-54-62-62z"/></g><g transform="translate(1040 350) scale(1.1)" style="fill:var(--pl)"><path d="M-4 0C-2-30-4-46-20-64l5-4C-6-56 0-52 2-44 6-58 14-66 26-74l4 5C16-58 8-40 7 0z"/><path d="M-62-62C-56-84-30-88-18-84-6-102 34-104 44-86 62-90 82-78 80-64 40-56-20-54-62-62z"/></g><g class="wk"><g transform="translate(500 300) scale(1.02 1.02)"><g class="st1"><use href="#elph"/></g></g><g transform="translate(612 326) scale(0.55 0.55)"><g class="st1"><use href="#elph"/></g></g><g transform="translate(664 308) scale(0.86 0.86)"><g class="st1"><use href="#elph"/></g></g></g><g fill="none" style="stroke:var(--f3)" stroke-width="4" stroke-linecap="round"><path d="M20 400q-3-14-10-20M20 400q0-16 2-25M20 400q4-13 11-18"/><path d="M66 400q-3-14-10-20M66 400q0-16 2-25M66 400q4-13 11-18"/><path d="M112 400q-3-14-10-20M112 400q0-16 2-25M112 400q4-13 11-18"/><path d="M158 400q-3-14-10-20M158 400q0-16 2-25M158 400q4-13 11-18"/><path d="M204 400q-3-14-10-20M204 400q0-16 2-25M204 400q4-13 11-18"/><path d="M250 400q-3-14-10-20M250 400q0-16 2-25M250 400q4-13 11-18"/><path d="M296 400q-3-14-10-20M296 400q0-16 2-25M296 400q4-13 11-18"/><path d="M342 400q-3-14-10-20M342 400q0-16 2-25M342 400q4-13 11-18"/><path d="M388 400q-3-14-10-20M388 400q0-16 2-25M388 400q4-13 11-18"/><path d="M434 400q-3-14-10-20M434 400q0-16 2-25M434 400q4-13 11-18"/><path d="M480 400q-3-14-10-20M480 400q0-16 2-25M480 400q4-13 11-18"/><path d="M526 400q-3-14-10-20M526 400q0-16 2-25M526 400q4-13 11-18"/><path d="M572 400q-3-14-10-20M572 400q0-16 2-25M572 400q4-13 11-18"/><path d="M618 400q-3-14-10-20M618 400q0-16 2-25M618 400q4-13 11-18"/><path d="M664 400q-3-14-10-20M664 400q0-16 2-25M664 400q4-13 11-18"/><path d="M710 400q-3-14-10-20M710 400q0-16 2-25M710 400q4-13 11-18"/><path d="M756 400q-3-14-10-20M756 400q0-16 2-25M756 400q4-13 11-18"/><path d="M802 400q-3-14-10-20M802 400q0-16 2-25M802 400q4-13 11-18"/><path d="M848 400q-3-14-10-20M848 400q0-16 2-25M848 400q4-13 11-18"/><path d="M894 400q-3-14-10-20M894 400q0-16 2-25M894 400q4-13 11-18"/><path d="M940 400q-3-14-10-20M940 400q0-16 2-25M940 400q4-13 11-18"/><path d="M986 400q-3-14-10-20M986 400q0-16 2-25M986 400q4-13 11-18"/><path d="M1032 400q-3-14-10-20M1032 400q0-16 2-25M1032 400q4-13 11-18"/><path d="M1078 400q-3-14-10-20M1078 400q0-16 2-25M1078 400q4-13 11-18"/><path d="M1124 400q-3-14-10-20M1124 400q0-16 2-25M1124 400q4-13 11-18"/><path d="M1170 400q-3-14-10-20M1170 400q0-16 2-25M1170 400q4-13 11-18"/></g></g>
+<g class="sc" data-s="mirissa"><path d="M0 276h1200v124H0z" style="fill:var(--wa)"/><g class="gl" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round" fill="none"><path style="--d:0.0s" d="M690 286h30"/><path style="--d:0.7s" d="M660 296h30"/><path style="--d:1.4s" d="M712 304h30"/><path style="--d:2.1s" d="M676 314h30"/><path style="--d:2.8s" d="M560 290h30"/><path style="--d:3.5s" d="M600 306h30"/><path style="--d:0.2s" d="M790 292h30"/><path style="--d:0.9s" d="M300 290h30"/><path style="--d:1.6s" d="M180 304h30"/><path style="--d:2.3s" d="M900 298h30"/><path style="--d:3.0s" d="M1050 288h30"/></g><path d="M0 262C110 214 270 214 372 238 450 256 496 290 520 336 530 360 560 380 580 400H0z" style="fill:var(--rc)"/><path d="M0 254C110 206 270 206 372 230 440 246 480 272 500 306 440 270 330 262 220 262 130 262 60 270 0 280z" style="fill:var(--f3)"/><g class="sw" style="--d:0.5s"><use href="#palm" transform="translate(372 240) scale(0.62 0.62)"/></g><g class="sw" style="--d:2.5s"><use href="#palm" transform="translate(418 252) scale(0.5 0.5)"/></g><g class="sw" style="--d:0.0s"><use href="#palm" transform="translate(462 276) scale(0.42 0.42)"/></g><g class="sw" style="--d:3.0s"><use href="#palm" transform="translate(300 232) scale(-0.6 0.6)"/></g><g class="sw" style="--d:0.0s"><use href="#palm" transform="translate(210 228) scale(0.7 0.7)"/></g><g class="sw" style="--d:2.5s"><use href="#palm" transform="translate(110 234) scale(-0.62 0.62)"/></g><path class="wv w1" d="M-120 400V330q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0V400z" style="fill:var(--w2)"/><g class="wh"><path transform="translate(664 356)" d="M-9 34C-8 6-10-10-20-20-34-32-54-34-64-46-44-52-16-48 0-32 16-48 44-52 64-46 54-34 34-32 20-20 10-10 8 6 9 34z" style="fill:var(--wc)"/></g><path class="wv w2" d="M-120 400V352q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0V400z" style="fill:var(--w3)"/><path class="wv w3x" d="M-120 400V378q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0V400z" style="fill:var(--w4)"/></g>
+<g class="sc" data-s="galle"><path d="M0 276h1200v124H0z" style="fill:var(--wa)"/><g class="gl" style="stroke:var(--wl)" stroke-width="3" stroke-linecap="round" fill="none"><path style="--d:0.0s" d="M690 286h30"/><path style="--d:0.7s" d="M660 296h30"/><path style="--d:1.4s" d="M712 304h30"/><path style="--d:2.1s" d="M676 314h30"/><path style="--d:2.8s" d="M560 290h30"/><path style="--d:3.5s" d="M600 306h30"/><path style="--d:0.2s" d="M790 292h30"/><path style="--d:0.9s" d="M300 290h30"/><path style="--d:1.6s" d="M180 304h30"/><path style="--d:2.3s" d="M900 298h30"/><path style="--d:3.0s" d="M1050 288h30"/></g><path d="M0 250C80 236 200 236 300 262V290H0z" style="fill:var(--f3)"/><g class="bm"><path d="M428 187 1500 60V330z" style="fill:var(--wl)"/></g><path d="M412 284 418 204h20l6 80z" style="fill:var(--wh)"/><path d="M412 196h32v9h-32z" style="fill:var(--rf)"/><path d="M418 180h20v17h-20z" style="fill:var(--gd)"/><path d="M414 181C416 168 440 168 442 181z" style="fill:var(--rf)"/><path d="M0 290H470l26 110H0z" style="fill:var(--ab)"/><path d="M0 284H476v12H0z" style="fill:var(--br)"/><g style="fill:var(--br)" opacity=".5"><path d="M376 312h26v5h-26z"/><path d="M430 326h26v5h-26z"/><path d="M392 344h26v5h-26z"/><path d="M446 362h26v5h-26z"/><path d="M330 330h26v5h-26z"/><path d="M270 314h26v5h-26z"/><path d="M210 340h26v5h-26z"/><path d="M120 320h26v5h-26z"/><path d="M60 350h26v5h-26z"/><path d="M360 376h26v5h-26z"/><path d="M300 364h26v5h-26z"/></g><g class="sw" style="--d:0.5s"><use href="#palm" transform="translate(372 286) scale(0.5 0.5)"/></g><g class="sw" style="--d:1.0s"><use href="#palm" transform="translate(464 286) scale(0.38 0.38)"/></g><g class="sw" style="--d:1.5s"><use href="#palm" transform="translate(290 286) scale(0.6 0.6)"/></g><g class="sw" style="--d:2.5s"><use href="#palm" transform="translate(180 286) scale(-0.6 0.6)"/></g><g class="bo" style="--d:.6s"><g transform="translate(672 330)"><path d="M-46 0H46Q36 18 18 18H-22Q-40 18-46 0z" style="fill:var(--rf)"/><path d="M-40 0H40v4H-38z" fill="#f6c765"/><path d="M-6 0V-62" style="stroke:var(--pl)" stroke-width="4"/><path d="M-2-60C22-50 34-28 36-8H-2z" style="fill:var(--wh)"/></g></g><path class="wv w1" d="M-120 400V338q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0V400z" style="fill:var(--w2)"/><path class="wv w2" d="M-120 400V358q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0q40.0 -16 80.0 0t80.0 0V400z" style="fill:var(--w3)"/><path class="wv w3x" d="M-120 400V382q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0q30.0 -14 60.0 0t60.0 0V400z" style="fill:var(--w4)"/></g>
+<g class="sc" data-s="colombo"><path d="M0 340v-56h53v56zM64 340v-84h59v84zM139 340v-93h34v93zM187 340v-55h58v55zM246 340v-50h62v50zM311 340v-70h45v70zM363 340v-74h46v74zM412 340v-55h52v55zM464 340v-53h57v53zM534 340v-51h42v51zM588 340v-88h39v88zM629 340v-79h38v79zM681 340v-48h38v48zM719 340v-40h61v40zM786 340v-53h58v53zM849 340v-50h61v50zM919 340v-52h44v52zM969 340v-84h39v84zM1014 340v-64h62v64zM1085 340v-63h34v63zM1132 340v-49h39v49zM1179 340v-61h36v61z" style="fill:var(--bf)"/><path d="M348 344v-92h44v92zM398 344v-124h36v124zM440 344v-74h46v74zM602 344v-96h40v96zM790 344v-108h52v108zM848 344v-82h40v82zM300 344v-110h40v110zM240 344v-80h50v80zM180 344v-130h44v130zM120 344v-90h50v90zM60 344v-112h46v112zM6 344v-76h44v76zM900 344v-126h46v126zM954 344v-88h40v88zM1000 344v-112h52v112zM1060 344v-78h44v78zM1112 344v-118h40v118zM1158 344v-92h42v92z" style="fill:var(--bl)"/><path class="lt" d="M367 277h6v8h-6zM379 277h6v8h-6zM355 292h6v8h-6zM379 292h6v8h-6zM355 307h6v8h-6zM367 307h6v8h-6zM379 307h6v8h-6zM379 322h6v8h-6zM405 230h6v8h-6zM417 230h6v8h-6zM405 245h6v8h-6zM417 245h6v8h-6zM417 260h6v8h-6zM417 290h6v8h-6zM405 305h6v8h-6zM405 320h6v8h-6zM417 320h6v8h-6zM459 280h6v8h-6zM471 280h6v8h-6zM471 295h6v8h-6zM447 310h6v8h-6zM459 310h6v8h-6zM447 325h6v8h-6zM459 325h6v8h-6zM471 325h6v8h-6zM609 258h6v8h-6zM621 258h6v8h-6zM621 273h6v8h-6zM621 288h6v8h-6zM621 318h6v8h-6zM797 246h6v8h-6zM821 246h6v8h-6zM821 261h6v8h-6zM809 276h6v8h-6zM821 276h6v8h-6zM809 291h6v8h-6zM821 306h6v8h-6zM797 321h6v8h-6zM855 272h6v8h-6zM855 287h6v8h-6zM867 287h6v8h-6zM855 302h6v8h-6zM867 302h6v8h-6zM855 317h6v8h-6zM867 317h6v8h-6zM307 259h6v8h-6zM319 259h6v8h-6zM307 289h6v8h-6zM319 289h6v8h-6zM307 304h6v8h-6zM307 319h6v8h-6zM247 274h6v8h-6zM259 274h6v8h-6zM259 289h6v8h-6zM271 289h6v8h-6zM247 304h6v8h-6zM259 304h6v8h-6zM271 304h6v8h-6zM247 319h6v8h-6zM271 319h6v8h-6zM199 224h6v8h-6zM211 224h6v8h-6zM187 254h6v8h-6zM199 269h6v8h-6zM211 269h6v8h-6zM199 284h6v8h-6zM187 299h6v8h-6zM199 299h6v8h-6zM211 299h6v8h-6zM187 314h6v8h-6zM211 314h6v8h-6zM187 329h6v8h-6zM199 329h6v8h-6zM127 264h6v8h-6zM151 264h6v8h-6zM139 279h6v8h-6zM151 279h6v8h-6zM127 294h6v8h-6zM139 294h6v8h-6zM127 309h6v8h-6zM139 309h6v8h-6zM127 324h6v8h-6zM139 324h6v8h-6zM67 242h6v8h-6zM67 257h6v8h-6zM91 257h6v8h-6zM91 272h6v8h-6zM79 287h6v8h-6zM79 302h6v8h-6zM67 317h6v8h-6zM25 278h6v8h-6zM13 293h6v8h-6zM37 293h6v8h-6zM13 308h6v8h-6zM25 308h6v8h-6zM37 308h6v8h-6zM25 323h6v8h-6zM37 323h6v8h-6zM919 228h6v8h-6zM931 228h6v8h-6zM919 258h6v8h-6zM907 273h6v8h-6zM919 273h6v8h-6zM931 273h6v8h-6zM907 288h6v8h-6zM931 288h6v8h-6zM907 303h6v8h-6zM919 303h6v8h-6zM931 303h6v8h-6zM919 318h6v8h-6zM931 318h6v8h-6zM961 266h6v8h-6zM973 266h6v8h-6zM961 281h6v8h-6zM973 281h6v8h-6zM961 296h6v8h-6zM973 296h6v8h-6zM961 326h6v8h-6zM973 326h6v8h-6zM1019 242h6v8h-6zM1031 242h6v8h-6zM1031 257h6v8h-6zM1019 272h6v8h-6zM1031 272h6v8h-6zM1019 287h6v8h-6zM1007 302h6v8h-6zM1007 317h6v8h-6zM1019 317h6v8h-6zM1031 317h6v8h-6zM1079 276h6v8h-6zM1067 291h6v8h-6zM1079 291h6v8h-6zM1079 306h6v8h-6zM1091 306h6v8h-6zM1067 321h6v8h-6zM1079 321h6v8h-6zM1091 321h6v8h-6zM1131 236h6v8h-6zM1119 251h6v8h-6zM1131 251h6v8h-6zM1119 266h6v8h-6zM1131 281h6v8h-6zM1119 296h6v8h-6zM1119 311h6v8h-6zM1165 262h6v8h-6zM1177 262h6v8h-6zM1189 262h6v8h-6zM1165 292h6v8h-6zM1177 292h6v8h-6zM1177 307h6v8h-6zM1189 307h6v8h-6zM1189 322h6v8h-6z"/><path d="M536 344 548 232h16l12 112z" style="fill:var(--lg)"/><path d="M552 344 554 232h4l2 112z" style="fill:var(--f2)"/><path d="M530 206C534 226 544 238 556 238 568 238 578 226 582 206 572 212 566 212 556 204 546 212 540 212 530 206z" style="fill:var(--lg)"/><path d="M530 207C530 190 544 186 556 176 568 186 582 190 582 207 572 214 566 212 556 204 546 212 540 214 530 207z" style="fill:var(--lp)"/><path d="M540 209C540 194 550 188 556 178 562 188 572 194 572 209 566 211 562 209 556 204 550 209 546 211 540 209z" fill="#fff" opacity=".22"/><path d="M556 178v-24" style="stroke:var(--lp)" stroke-width="3" stroke-linecap="round"/><circle class="lt fl2" cx="556" cy="153" r="4"/><g transform="translate(652 0)"><path d="M0 286h118v58H0z" style="fill:var(--rc)"/><g style="fill:var(--wh)"><path d="M0 292h118v5H0z"/><path d="M0 304h118v5H0z"/><path d="M0 316h118v5H0z"/><path d="M0 328h118v5H0z"/><path d="M0 340h118v5H0z"/></g><path d="M8 250h20v36H8zM90 250h20v36H90zM46 262h26v24H46z" style="fill:var(--rc)"/><g style="fill:var(--wh)"><path d="M8 258h20v5H8zM8 272h20v5H8zM90 258h20v5H90zM90 272h20v5H90zM46 270h26v5H46z"/></g><g transform="translate(18 250) scale(0.8)"><path d="M-15 0C-21-10-15-25 0-27 15-25 21-10 15 0z" style="fill:var(--rc)"/><path d="M-5-26 0-38 5-26z" style="fill:var(--rc)"/></g><g transform="translate(100 250) scale(0.8)"><path d="M-15 0C-21-10-15-25 0-27 15-25 21-10 15 0z" style="fill:var(--rc)"/><path d="M-5-26 0-38 5-26z" style="fill:var(--rc)"/></g><g transform="translate(59 262) scale(1.05)"><path d="M-15 0C-21-10-15-25 0-27 15-25 21-10 15 0z" style="fill:var(--rc)"/><path d="M-5-26 0-38 5-26z" style="fill:var(--rc)"/></g><g style="fill:var(--wd)"><path d="M12 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M36 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M60 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M84 344v-28a7.5 7.5 0 0 1 15 0v28z"/></g><g class="lt"><path d="M12 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M36 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M60 344v-28a7.5 7.5 0 0 1 15 0v28z"/><path d="M84 344v-28a7.5 7.5 0 0 1 15 0v28z"/></g></g><path d="M300 400V344q8 -24 17 0q10 -22 20 0q10 -13 21 0q10 -14 21 0q12 -16 24 0q10 -13 21 0q9 -16 18 0q12 -26 24 0q2 -26 4 0V400z" style="fill:var(--tr)"/><path d="M776 400V344q10 -18 19 0q10 -19 21 0q12 -24 24 0q8 -13 17 0q10 -21 20 0q14 -13 27 0q16 -21 32 0q8 -26 17 0q10 -26 21 0q8 -24 17 0q12 -19 23 0q12 -24 23 0q10 -21 19 0q10 -13 20 0q10 -16 20 0q16 -13 31 0q15 -13 30 0q9 -26 18 0q12 -18 25 0V400z" style="fill:var(--tr)"/><path d="M0 400V344q11 -18 22 0q12 -24 25 0q11 -26 22 0q14 -26 27 0q16 -24 32 0q13 -14 26 0q13 -22 26 0q13 -26 26 0q16 -13 32 0q1 -19 2 0V400z" style="fill:var(--tr)"/><path d="M0 342h1200v30H0z" style="fill:var(--f3)"/><path d="M0 366h1200v34H0z" style="fill:var(--rd)"/><path d="M0 366h1200v4H0z" style="fill:var(--br)"/><path d="M20 390H1200" style="stroke:var(--wh)" stroke-width="3" stroke-dasharray="26 24" opacity=".6"/><g class="tk"><g transform="translate(470 352)"><path d="M4 26V14C6 2 14-8 26-8H70c7 0 9 5 9 11v23z" fill="#d8343f"/><path d="M12 12C14 3 19-1 26-1h9v13zM41-1h25v13H41z" fill="#ffe6a0"/><path d="M20-14H74q6 0 6 6H16z" fill="#2b1a1c"/><path d="M4 18H79v3H4z" fill="#f6c765"/><g fill="#2b1a1c"><circle cx="18" cy="27" r="8"/><circle cx="66" cy="27" r="8"/></g><g fill="#c9bfb8"><circle cx="18" cy="27" r="3"/><circle cx="66" cy="27" r="3"/></g><path class="lt" d="M4 16-40 12V28L4 21z" opacity=".5"/></g></g><g class="sw" style="--d:0.0s"><use href="#palm" transform="translate(826 370) scale(-0.6 0.6)"/></g><g class="sw" style="--d:0.5s"><use href="#palm" transform="translate(372 370) scale(0.6 0.6)"/></g></g>
+<path class="dim" d="M0 0h1200v400H0z"/>
 </svg>
 <div class="wrap"><div><h1>Sri Lanka</h1><p id="when"></p><span class="pill" id="count"></span> <span class="pill" id="off" hidden></span></div>
 <div class="ctl"><div class="seg" role="group" aria-label="Język / Language"><button data-lang="pl" lang="pl" aria-label="PL, polski"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 0h16v5H0z" fill="#fff"/><path d="M0 5h16v5H0z" fill="#dc143c"/></svg>PL</button><button data-lang="en" lang="en" aria-label="EN, English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>EN</button></div>
@@ -188,6 +234,7 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 <main class="wrap" id="pane" tabindex="-1"></main><p class="sr" role="status" id="say"></p>
 <footer class="wrap"><div class="fm"><div id="fm"></div><p class="ay si" lang="si">ආයුබෝවන්</p><p id="ayo"></p></div><p id="foot"></p><p id="attr"></p></footer>
 <dialog id="card" aria-labelledby="ct"></dialog>
+<dialog id="info" aria-labelledby="it"></dialog>
 <div class="upd" id="upd" role="status" hidden><span id="updt"></span><button id="updb"></button></div>
 <script src="sri-lanka-html/maps.js"></script>
 <script>
@@ -2645,7 +2692,7 @@ const UI={pl:{
  when:'21 stycznia – 3 lutego 2027',theme:'Motyw',light:'Jasny',dark:'Ciemny',nav:'Zakładki',
  foot:'Sprawdzone w internecie 27 grudnia 2026. Rozkłady, ceny i godziny otwarcia się zmieniają, więc potwierdźcie je dzień wcześniej. Czasy przejazdów to szacunki. Odhaczenia zapisują się tylko na tym urządzeniu.',attr:'Mapy: © OpenStreetMap contributors, Overture Maps Foundation.',
  sec:{trasa:'Trasa',kierowca:'Dla kierowcy',rozmowki:'Rozmówki',numery:'Numery',pakowanie:'Pakowanie',jedzenie:'Jedzenie',polecane:'Polecane',pogoda:'Pogoda',ciekawostki:'Ciekawostki',praktyczne:'Praktyczne'},mon:['','stycznia','lutego'],ms:['','sty','lut'],wd:['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],
- count:n=>n>1?`Za ${n} dni`:'Już jutro',dayOf:n=>`Dzień ${n} z 14`,over:'Do następnego razu',day:'Dzień',of:'z',done:'zrobione',Done:'Zrobione',reset:'Wyczyść',
+ count:n=>n>1?`Za ${n} dni`:'Już jutro',there:t=>`· tam ${t}`,info:'Ciekawostki',dayOf:n=>`Dzień ${n} z 14`,over:'Do następnego razu',day:'Dzień',of:'z',done:'zrobione',Done:'Zrobione',reset:'Wyczyść',
  gm:'Otwórz w Mapach Google',gr:'Trasa w Mapach Google',nomap:'Mapa się nie wczytała. Odświeżcie stronę.',mapOf:'Mapa',mapAll:'Mapa całej trasy',airport:'Lotnisko',mapNo:'Numer na mapie',hotel:'Hotel',map:'Mapa',prop:'propozycja',
  view:{},fits:(n,d)=>`Pasuje do dnia ${n}, ${d}`,capL:'Linia ciągła: przejazd drogą, orientacyjnie. ',capR:'Kropki: pociąg. ',capN:'Dotknięcie numeru pokazuje punkt planu, H to hotel.',
  opt:'Opcjonalnie',stay:'Nocleg',recd:'Polecane na ten dzień',pdf:'Co było w pierwotnym PDF',capAll:'Linie ciągłe: przejazdy między noclegami. Przerywane: wycieczki. Kropki: pociąg. Dotknięcie miejsca otwiera jego dzień.',
@@ -2665,7 +2712,7 @@ en:{
  when:'21 January – 3 February 2027',theme:'Theme',light:'Light',dark:'Dark',nav:'Tabs',
  foot:'Checked online on 27 December 2026. Timetables, prices and opening hours change, so confirm them the day before. Travel times are estimates. Ticks are saved on this device only.',attr:'Maps: © OpenStreetMap contributors, Overture Maps Foundation.',
  sec:{trasa:'Route',kierowca:'For the driver',rozmowki:'Phrases',numery:'Numbers',pakowanie:'Packing',jedzenie:'Food',polecane:'Extras',pogoda:'Weather',ciekawostki:'Trivia',praktyczne:'Tips'},mon:['','January','February'],ms:['','Jan','Feb'],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
- count:n=>n>1?`${n} days to go`:'Tomorrow!',dayOf:n=>`Day ${n} of 14`,over:'Until next time',day:'Day',of:'of',done:'done',Done:'Done',reset:'Clear',
+ count:n=>n>1?`In ${n} days`:'Tomorrow!',there:t=>`· ${t} there`,info:'Fun facts',dayOf:n=>`Day ${n} of 14`,over:'Until next time',day:'Day',of:'of',done:'done',Done:'Done',reset:'Clear',
  gm:'Open in Google Maps',gr:'Route in Google Maps',nomap:'The map did not load. Please refresh the page.',mapOf:'Map',mapAll:'Map of the whole route',airport:'Airport',mapNo:'Number on the map',hotel:'Hotel',map:'Map',prop:'suggestion',
  view:{'Cały dzień':'Whole day','Trzy Świątynie':'Three Temples','Trasa pociągu':'Train route','Ella z bliska':'Ella close-up','Fort Galle':'Galle Fort'},fits:(n,d)=>`Fits day ${n}, ${d}`,capL:'Solid line: approximate road route. ',capR:'Dots: train. ',capN:'Tap a number to see its stop in the plan; H is the hotel.',
  opt:'Optional',stay:'Where we stay',recd:'Extras for this day',pdf:'What the original PDF said',capAll:'Solid lines: transfers between hotels. Dashed: day trips. Dots: train. Tap a place to open its day.',
@@ -2681,7 +2728,590 @@ en:{
  rL:'The spellings come from online phrasebooks, not from a native speaker. An approximate pronunciation is underneath. Sinhala is useful along the whole route, Tamil mostly in the hills among plantation workers.',siL:'Sinhala',taL:'Tamil',
  nL:'Tap a number to call. If nothing happens, dial it by hand.',unc:'not confirmed',pL:'Ticks are saved on this device.',
  offT:'Without internet',offP:['Open this page in Safari on iPhone or Chrome on Android.','iPhone: Share, then “Add to Home Screen”. Android: menu, then “Add to Home screen” or “Install”.','Open it once from the new icon while online and wait for the “Works offline” label.'],offN:'The plan, maps, cards and phrases then work without a connection. The weather shows the last fetched data. Google Maps and Booking still need a connection. Ticks in the icon version and in the browser are saved separately.',offA:'This copy on claude.ai needs internet. The GitHub Pages version works offline.',offOk:'Works offline',upd:'There is a new version of this page.',ref:'Refresh'}};
-const X={
+const CI={
+"miejsca": {
+"cmb": [
+{
+"pl": "Lotnisko zaczynało w 1944 roku jako wojenna baza brytyjskiego lotnictwa, RAF Negombo.",
+"en": "The airport began in 1944 as a wartime British air base, RAF Negombo.",
+"zrodlo": "https://en.wikipedia.org/wiki/Bandaranaike_International_Airport"
+},
+{
+"pl": "Nosi imię premiera S. W. R. D. Bandaranaikego. Jego żona Sirimavo została w 1960 roku pierwszą na świecie kobietą wybraną na premiera.",
+"en": "It is named after prime minister S. W. R. D. Bandaranaike. In 1960 his wife Sirimavo became the first woman in the world to be elected prime minister.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sirimavo_Bandaranaike"
+}
+],
+"gadaladeniya": [
+{
+"pl": "Świątynię zbudowano w 1344 roku prawie w całości z rzeźbionego granitu. Zaprojektował ją architekt z południowych Indii, stąd hinduski styl buddyjskiej świątyni.",
+"en": "The temple was built in 1344, almost entirely of carved granite. Its architect came from South India, which is why a Buddhist temple looks Hindu.",
+"zrodlo": "https://en.wikipedia.org/wiki/Gadaladeniya_Vihara"
+},
+{
+"pl": "W środku siedzi Budda wysoki na prawie 2,5 metra, a tuż obok jest kaplica hinduskiego boga Wisznu.",
+"en": "Inside sits a Buddha almost 2.5 metres tall, and right beside it is a shrine to the Hindu god Vishnu.",
+"zrodlo": "https://en.wikipedia.org/wiki/Gadaladeniya_Vihara"
+}
+],
+"lankathilaka": [
+{
+"pl": "Świątynia miała kiedyś cztery piętra i ok. 24 metry wysokości. Do dziś zostały trzy.",
+"en": "The temple once had four storeys and stood about 24 metres high. Three storeys remain today.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara"
+},
+{
+"pl": "Według historyka K. Indrapali jest tu najdłuższa tamilska inskrypcja na Sri Lance.",
+"en": "According to historian K. Indrapala, it holds the longest Tamil inscription in Sri Lanka.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara"
+},
+{
+"pl": "Przyjrzyjcie się balustradzie przy wejściu: stwór ma trąbę słonia, łapy lwa, szczękę krokodyla, uszy dzika, ciało ryby i pióra pawia.",
+"en": "Look closely at the balustrade by the entrance: the creature has an elephant’s trunk, a lion’s paws, a crocodile’s jaw, a boar’s ears, a fish’s body and peacock feathers.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara"
+}
+],
+"embekke": [
+{
+"pl": "Na drewnianych kolumnach i belkach naliczono 514 różnych wzorów. Same kolumny sali bębniarzy mają 128 rzeźbionych pól.",
+"en": "The wooden pillars and beams carry 514 different designs. The pillars of the drummers’ hall alone have 128 carved panels.",
+"zrodlo": "https://en.wikipedia.org/wiki/Embekka_Devalaya"
+},
+{
+"pl": "Spójrzcie w górę: jeden drewniany kołek, Madol Kurupawa, spina 26 belek dachu.",
+"en": "Look up: a single wooden pin, the Madol Kurupawa, holds 26 roof beams together.",
+"zrodlo": "https://en.wikipedia.org/wiki/Embekka_Devalaya"
+}
+],
+"sigiriya": [
+{
+"pl": "Lustrzana Ściana była tak wypolerowana, że król widział w niej swoje odbicie.",
+"en": "The Mirror Wall was once so polished that the king could see his reflection in it.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sigiriya"
+},
+{
+"pl": "Dawni goście zostawili na niej ponad 1500 wierszy, głównie o kobietach z fresków. Jeden z autorów napisał mniej więcej: „Wszyscy piszą wiersze, więc ja nie napisałem”.",
+"en": "Ancient visitors left more than 1,500 poems on it, mostly about the women in the frescoes. One of them reads roughly: “Since all the others wrote poems, I did not”.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sigiriya"
+},
+{
+"pl": "Wejście na szczyt prowadziło przez paszczę ogromnego lwa. Głowa dawno runęła, zostały same łapy.",
+"en": "The way to the top led through the mouth of an enormous lion. The head collapsed long ago and only the paws remain.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sigiriya"
+},
+{
+"pl": "Fontanny w ogrodach u stóp skały wciąż potrafią działać, zwłaszcza w porze deszczowej. Mają ok. 1500 lat.",
+"en": "The fountains in the gardens below the rock can still work, especially in the rainy season. They are about 1,500 years old.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sigiriya"
+}
+],
+"polonnaruwa_kasa": [
+{
+"pl": "Jezioro obok ruin, „Morze Parakramy”, to zbiornik wykopany w XII wieku. Przyświecała mu zasada: ani kropla deszczu nie może trafić do morza bez pożytku.",
+"en": "The lake by the ruins, the “Sea of Parakrama”, is a reservoir built in the 12th century. Its guiding idea was that not a drop of rain should reach the sea unused.",
+"zrodlo": "https://wikiwand.com/en/Parakrama_Samudra"
+},
+{
+"pl": "W ruinach od wieków mieszkają makaki rozczochrane, które żyją tylko na Sri Lance. Jedzenie chowają w policzkach, więc pilnujcie przekąsek.",
+"en": "Toque macaques, found only in Sri Lanka, have lived in the ruins for centuries. They stuff food in their cheek pouches, so watch your snacks.",
+"zrodlo": "https://en.wikipedia.org/wiki/Toque_macaque"
+},
+{
+"pl": "Zespół Duran Duran nakręcił tu w 1982 roku teledysk do „Save a Prayer”.",
+"en": "Duran Duran filmed the video for “Save a Prayer” here in 1982.",
+"zrodlo": "https://en.wikipedia.org/wiki/Polonnaruwa"
+}
+],
+"gal_vihara": [
+{
+"pl": "Leżący Budda ma ponad 14 metrów długości. Wszystkie posągi wykuto w jednej granitowej skale w XII wieku.",
+"en": "The reclining Buddha is more than 14 metres long. All the statues were cut from a single granite rock in the 12th century.",
+"zrodlo": "https://en.wikipedia.org/wiki/Gal_Vihara"
+},
+{
+"pl": "Historycy wciąż spierają się o stojącą postać ze skrzyżowanymi ramionami: to Budda czy jego uczeń Ananda?",
+"en": "Historians still argue about the standing figure with crossed arms: is it the Buddha or his disciple Ananda?",
+"zrodlo": "https://en.wikipedia.org/wiki/Gal_Vihara"
+},
+{
+"pl": "Posągi były kiedyś prawdopodobnie pokryte złotem.",
+"en": "The statues were probably once covered in gold.",
+"zrodlo": "https://en.wikipedia.org/wiki/Gal_Vihara"
+}
+],
+"dambulla": [
+{
+"pl": "W jaskiniach są 153 posągi Buddy, a malowidła zajmują ok. 2100 m², czyli mniej więcej osiem kortów tenisowych.",
+"en": "The caves hold 153 Buddha statues, and the murals cover about 2,100 m², roughly eight tennis courts.",
+"zrodlo": "https://en.wikipedia.org/wiki/Dambulla_cave_temple"
+},
+{
+"pl": "Król Walagamba ukrywał się tu przed najeźdźcami z południowych Indii przez kilkanaście lat.",
+"en": "King Valagamba hid here from South Indian invaders for well over a decade.",
+"zrodlo": "https://en.wikipedia.org/wiki/Dambulla_cave_temple"
+}
+],
+"pidurangala": [
+{
+"pl": "Gdy król Kaśjapa zajął Sigiriyę, medytujący tam mnisi musieli się przenieść właśnie na Pidurangalę.",
+"en": "When King Kashyapa took over Sigiriya, the monks who meditated there had to move here, to Pidurangala.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pidurangala_Vihara"
+},
+{
+"pl": "Tuż przed szczytem leży wielki Budda zbudowany z cegły.",
+"en": "Just below the top lies a huge Buddha built of brick.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pidurangala_Rock"
+}
+],
+"ogrod": [
+{
+"pl": "Drzewo kuliste (Couroupita) posadzili tu w 1901 roku przyszły król Jerzy V z żoną Marią. Jego owoce wyglądają jak kule armatnie.",
+"en": "The cannonball tree was planted in 1901 by the future King George V and Queen Mary. Its fruit really does look like cannonballs.",
+"zrodlo": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya"
+},
+{
+"pl": "W czasie II wojny światowej ogród zajmował lord Mountbatten, a w 1957 roku pojawił się w filmie „Most na rzece Kwai”.",
+"en": "Lord Mountbatten used the garden during the Second World War, and it appears in the 1957 film The Bridge on the River Kwai.",
+"zrodlo": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya"
+},
+{
+"pl": "Spójrzcie w korony drzew: mieszkają tu tysiące nietoperzy owocożernych.",
+"en": "Look up into the trees: thousands of fruit bats live here.",
+"zrodlo": "https://www.lonelyplanet.com/points-of-interest/peradeniya-botanic-gardens/1395190"
+}
+],
+"jezioro_kandy": [
+{
+"pl": "Jezioro nazywa się też Kiri Muhuda, czyli Morze Mleka. Wcześniej były tu pola ryżowe.",
+"en": "The lake is also called Kiri Muhuda, the Sea of Milk. It used to be rice fields.",
+"zrodlo": "https://en.wikipedia.org/wiki/Kandy_Lake"
+},
+{
+"pl": "Na wysepce stał letni domek królowej. Brytyjczycy zrobili z niego skład amunicji.",
+"en": "The little island had a summer house for the queen. The British turned it into an ammunition store.",
+"zrodlo": "https://en.wikipedia.org/wiki/Kandy_Lake"
+},
+{
+"pl": "W trójkątnych otworach muru nad wodą palono w święta lampki oliwne. Muru nigdy nie dokończono, bo król stracił miasto.",
+"en": "Oil lamps were lit on festival days in the triangular holes of the lakeside wall. The wall was never finished, because the king lost the city.",
+"zrodlo": "https://en.wikipedia.org/wiki/Kandy_Lake"
+}
+],
+"zab": [
+{
+"pl": "Według legendy ząb Buddy przywiozła na wyspę księżniczka Hemamali, ukryty we włosach.",
+"en": "Legend says Princess Hemamali brought the Buddha’s tooth to the island hidden in her hair.",
+"zrodlo": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth"
+},
+{
+"pl": "Kto miał ząb, ten miał prawo rządzić krajem. Dlatego królowie trzymali go przy pałacu.",
+"en": "Whoever held the tooth had the right to rule the country, so kings kept it beside their palace.",
+"zrodlo": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth"
+},
+{
+"pl": "Samego zęba nie zobaczycie: leży w siedmiu złotych szkatułkach wysadzanych klejnotami.",
+"en": "You will not see the tooth itself: it lies inside seven golden caskets set with gems.",
+"zrodlo": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth"
+}
+],
+"pinnawala": [
+{
+"pl": "Sierociniec zaczynał z pięcioma słoniątkami. W 2023 roku mieszkało tu 71 słoni z trzech pokoleń.",
+"en": "The orphanage started with five baby elephants. In 2023 it had 71 elephants from three generations.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage"
+},
+{
+"pl": "W 2021 roku urodziły się tu bliźnięta, pierwsze słonie bliźniaki na Sri Lance od 80 lat.",
+"en": "Twins were born here in 2021, the first twin elephants in Sri Lanka in 80 years.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage"
+},
+{
+"pl": "Dorosły słoń dostaje tu dziennie ok. 250 kg zieleniny.",
+"en": "Each adult elephant here is given about 250 kg of greenery a day.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage"
+}
+],
+"gregory": [
+{
+"pl": "Jezioro jest sztuczne: powstało w 1873 roku, gdy gubernator William Gregory kazał zatamować strumień.",
+"en": "The lake is man-made: Governor William Gregory had a stream dammed in 1873.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lake_Gregory_(Nuwara_Eliya)"
+},
+{
+"pl": "Nuwara Eliya to „Mała Anglia”, najchłodniejsze miasto wyspy. Średnia roczna to 16°C, a zimą nocą bywa przymrozek.",
+"en": "Nuwara Eliya is “Little England”, the coolest town on the island. The yearly average is 16°C, and winter nights can bring frost.",
+"zrodlo": "https://en.wikipedia.org/wiki/Nuwara_Eliya"
+}
+],
+"nanuoya": [
+{
+"pl": "Stacja działa od 1885 roku. Kiedyś wąskotorówka jechała stąd przez Nuwara Eliya aż do Ragali, ale w 1948 roku postanowiono ją zamknąć.",
+"en": "The station opened in 1885. A narrow-gauge line once ran from here through Nuwara Eliya to Ragala, but in 1948 it was decided to close it.",
+"zrodlo": "https://en.wikipedia.org/wiki/Nanu_Oya_railway_station"
+},
+{
+"pl": "Tor na tej linii ma 1676 mm szerokości, o 24 cm więcej niż w Polsce.",
+"en": "The track here is 1,676 mm wide, about 24 cm wider than in most of Europe.",
+"zrodlo": "https://en.wikipedia.org/wiki/Main_Line_(Sri_Lanka)"
+}
+],
+"ella_st": [
+{
+"pl": "Ella znaczy po syngalesku „wodospad”.",
+"en": "Ella means “waterfall” in Sinhala.",
+"zrodlo": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka"
+},
+{
+"pl": "Pociąg dotarł tu w 1918 roku, a do końca linii, do Badulli, dopiero w 1924.",
+"en": "The railway reached Ella in 1918, and the end of the line at Badulla only in 1924.",
+"zrodlo": "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka"
+}
+],
+"demodara": [
+{
+"pl": "Stacja Demodara stoi dokładnie nad tunelem: pociąg zatacza pętlę i przejeżdża pod peronem, z którego odjechał.",
+"en": "Demodara station stands right above a tunnel: the train loops round and passes under the platform it has just left.",
+"zrodlo": "https://en.wikipedia.org/wiki/Demodara_railway_station"
+},
+{
+"pl": "Legenda mówi, że pomysł na pętlę podsunął inżynierom człowiek, który zawijał turban.",
+"en": "Legend says the engineers got the idea for the loop from a man tying his turban.",
+"zrodlo": "https://www.ft.lk/FT-Lite/demodara-looping-the-loop-marvel/6-267798"
+}
+],
+"lipton": [
+{
+"pl": "Przy dobrej pogodzie widać stąd aż pięć prowincji Sri Lanki.",
+"en": "On a clear day you can see five of Sri Lanka’s provinces from here.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lipton%27s_Seat"
+},
+{
+"pl": "Thomas Lipton był też zapalonym żeglarzem. W latach 1899–1930 pięć razy walczył o Puchar Ameryki, zawsze na jachcie o nazwie Shamrock.",
+"en": "Thomas Lipton was also a keen sailor. Between 1899 and 1930 he challenged for the America’s Cup five times, always with a yacht called Shamrock.",
+"zrodlo": "https://en.wikipedia.org/wiki/Thomas_Lipton"
+}
+],
+"dambatenne": [
+{
+"pl": "Fabrykę zbudował w 1890 roku Thomas Lipton. Lokalna prasa nazywa ją najdłuższą fabryką herbaty na Sri Lance.",
+"en": "Thomas Lipton built the factory in 1890. The local press calls it the longest tea factory in Sri Lanka.",
+"zrodlo": "https://www.ft.lk/Business/A-sip-of-history-The-enduring-legacy-of-Dambatenne-Estate/34-770215"
+},
+{
+"pl": "Plantacja daje 700 tysięcy do miliona kilogramów herbaty rocznie.",
+"en": "The estate produces 700,000 to a million kilograms of tea a year.",
+"zrodlo": "https://www.ft.lk/Business/A-sip-of-history-The-enduring-legacy-of-Dambatenne-Estate/34-770215"
+}
+],
+"adisham": [
+{
+"pl": "Thomas Villiers przyjechał na Cejlon z 10 funtami w kieszeni. Dom nazwał Adisham, jak wieś w Kencie, w której się urodził.",
+"en": "Thomas Villiers came to Ceylon with £10 in his pocket. He named the house Adisham after the Kent village where he was born.",
+"zrodlo": "https://www.sundayobserver.lk/2025/07/27/spectrum/57903/adisham-the-grandeur-of-colonial-era-bungalow"
+},
+{
+"pl": "Wzorem był zamek Leeds w Anglii, a dziś mieszkają tu benedyktyni.",
+"en": "It was modelled on Leeds Castle in England, and today it is home to Benedictine monks.",
+"zrodlo": "https://www.sundayobserver.lk/2025/07/27/spectrum/57903/adisham-the-grandeur-of-colonial-era-bungalow"
+}
+],
+"nine_arch": [
+{
+"pl": "Most ma 91 metrów długości i 24 metry wysokości, a dziewięć łuków wznieśli miejscowi robotnicy.",
+"en": "The bridge is 91 metres long and 24 metres high, and its nine arches were built by local workers.",
+"zrodlo": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge"
+},
+{
+"pl": "Legenda głosi, że stal na most zabrano na I wojnę światową, więc zbudowano go bez niej. Dokumentów na to nie ma.",
+"en": "Legend says the steel for the bridge was taken for the First World War, so it was built without any. There are no documents to prove it.",
+"zrodlo": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge"
+}
+],
+"little_adam": [
+{
+"pl": "Nazwa wzięła się z podobieństwa do Szczytu Adama, świętej góry pielgrzymów. Po syngalesku to Punchi Sri Pada, „mały Sri Pada”.",
+"en": "It is named after Adam’s Peak, the sacred pilgrims’ mountain it resembles. In Sinhala it is Punchi Sri Pada, “little Sri Pada”.",
+"zrodlo": "https://lakpura.com/pages/little-adams-peak"
+},
+{
+"pl": "Szczyt ma 1141 m n.p.m., ale sama Ella leży na wysokości ok. 1040 m, więc podejście to zaledwie ok. 100 metrów.",
+"en": "The top is 1,141 m above sea level, but Ella itself lies at about 1,040 m, so the climb is only about 100 metres.",
+"zrodlo": "https://lakpura.com/pages/little-adams-peak"
+}
+],
+"ravana": [
+{
+"pl": "Według legendy demon Rawana, król Lanki, ukrył w jaskini za wodospadem porwaną księżniczkę Sitę.",
+"en": "Legend says Ravana, the demon king of Lanka, hid the kidnapped princess Sita in the cave behind the waterfall.",
+"zrodlo": "https://en.wikipedia.org/wiki/Ravana_Falls"
+},
+{
+"pl": "W jaskini znaleziono ślady ludzi sprzed ok. 25 tysięcy lat.",
+"en": "Traces of people from about 25,000 years ago were found in the cave.",
+"zrodlo": "https://en.wikipedia.org/wiki/Ravana_Falls"
+}
+],
+"eth": [
+{
+"pl": "Od 1995 roku trafiły tu 442 osierocone słoniątka. Do 2025 roku 186 z nich wróciło na wolność.",
+"en": "Since 1995, 442 orphaned calves have been brought here. By 2025, 186 of them had returned to the wild.",
+"zrodlo": "https://www.wnpssl.org/news/udawalawetransit.html"
+},
+{
+"pl": "Samo mleko dla słoniątek kosztuje ok. 200 tysięcy rupii dziennie.",
+"en": "The calves’ milk formula alone costs about 200,000 rupees a day.",
+"zrodlo": "https://www.wnpssl.org/news/udawalawetransit.html"
+}
+],
+"udawalawe": [
+{
+"pl": "Na stałe mieszka tu ok. 250 słoni. Przyciąga je wielki zbiornik wodny w środku parku.",
+"en": "About 250 elephants live here all year round. The big reservoir in the middle of the park draws them in.",
+"zrodlo": "https://en.wikipedia.org/wiki/Udawalawe_National_Park"
+},
+{
+"pl": "Szukajcie kłów: na Sri Lance ma je tylko ok. 7% samców.",
+"en": "Look out for tusks: only about 7% of male elephants in Sri Lanka have them.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sri_Lankan_elephant"
+},
+{
+"pl": "Słoń lankijski to największy podgatunek słonia azjatyckiego, do 3,5 metra w kłębie.",
+"en": "The Sri Lankan elephant is the largest subspecies of Asian elephant, up to 3.5 metres at the shoulder.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sri_Lankan_elephant"
+}
+],
+"plaza_mirissa": [
+{
+"pl": "Pierwszy nocleg dla turystów powstał tu dopiero w 1980 roku.",
+"en": "The first place for tourists to stay was built only in 1980.",
+"zrodlo": "https://en.wikipedia.org/wiki/Mirissa"
+},
+{
+"pl": "Mirissa to też największy port rybacki na południowym wybrzeżu, znany z tuńczyka.",
+"en": "Mirissa also has the biggest fishing port on the south coast, known for its tuna.",
+"zrodlo": "https://en.wikipedia.org/wiki/Mirissa"
+}
+],
+"coconut": [
+{
+"pl": "Czerwone klify o zachodzie słońca opisał już w 1881 roku niemiecki przyrodnik Ernst Haeckel.",
+"en": "The German naturalist Ernst Haeckel described these red cliffs at sunset back in 1881.",
+"zrodlo": "https://en.wikipedia.org/wiki/Coconut_Tree_Hill"
+},
+{
+"pl": "Wzgórze jest prywatne. W 2021 roku właściciel je ogrodził, ale po burzy w internecie znów je otwarto.",
+"en": "The hill is private. In 2021 the owner fenced it off, but after an outcry online it was opened again.",
+"zrodlo": "https://en.wikipedia.org/wiki/Coconut_Tree_Hill"
+}
+],
+"port_mirissa": [
+{
+"pl": "Tutejsze płetwale błękitne są wyjątkowe: przypuszcza się, że zostają na tych wodach cały rok, zamiast wędrować na żer do zimnych mórz.",
+"en": "The blue whales here are special: they are believed to stay in these waters all year instead of travelling to cold seas to feed.",
+"zrodlo": "https://www.ifaw.org/journal/blue-whales-future-sri-lanka"
+},
+{
+"pl": "Płetwal błękitny to największe zwierzę, jakie kiedykolwiek żyło na Ziemi, większe od dinozaurów.",
+"en": "The blue whale is the largest animal ever to have lived on Earth, bigger than any dinosaur.",
+"zrodlo": "https://www.ifaw.org/journal/blue-whales-future-sri-lanka"
+},
+{
+"pl": "Tuż obok biegnie szlak ponad 200 statków dziennie. Przesunięcie go o 15 mil morskich na południe zmniejszyłoby ryzyko zderzeń z wielorybami o 95%.",
+"en": "More than 200 ships a day pass close by. Moving the lane 15 nautical miles south would cut the risk of hitting whales by 95%.",
+"zrodlo": "https://www.ifaw.org/journal/blue-whales-future-sri-lanka"
+}
+],
+"fort_galle": [
+{
+"pl": "Holendrzy zbudowali tu kanalizację, którą płukał przypływ. Żyjące w niej piżmowe szczury łapano dla olejku.",
+"en": "The Dutch built sewers here that were flushed by the high tide. They even caught the musk rats living in them for their oil.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Fort"
+},
+{
+"pl": "Mury z koralowca i granitu wytrzymały tsunami z 2004 roku, które zniszczyło część miasta obok.",
+"en": "The walls of coral and granite withstood the 2004 tsunami, which damaged part of the town outside.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Fort"
+},
+{
+"pl": "Według jednej z teorii nazwa Galle pochodzi od portugalskiego „galo”, czyli kogut.",
+"en": "One theory says the name Galle comes from the Portuguese word for rooster.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Fort"
+}
+],
+"latarnia_galle": [
+{
+"pl": "To najstarsza stacja latarniana na Sri Lance, od 1848 roku. Pierwszą wieżę z żeliwnych płyt przywieziono z Anglii.",
+"en": "This is Sri Lanka’s oldest light station, dating from 1848. The first tower was made of cast-iron plates brought from England.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Lighthouse"
+},
+{
+"pl": "Pierwsza latarnia spłonęła w latach trzydziestych. Obecna, wysoka na 26,5 metra, stoi od 1939 roku ok. 100 metrów dalej.",
+"en": "The first lighthouse burned down in the 1930s. Today’s 26.5-metre tower has stood about 100 metres away since 1939.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Lighthouse"
+}
+],
+"jungle_beach": [
+{
+"pl": "Według legendy wzgórze Rumassala to kawałek Himalajów. Upuścił go małpi bóg Hanuman, gdy niósł całą górę leczniczych ziół.",
+"en": "Legend says Rumassala hill is a piece of the Himalayas. The monkey god Hanuman dropped it while carrying a whole mountain of healing herbs.",
+"zrodlo": "https://en.wikipedia.org/wiki/Unawatuna"
+},
+{
+"pl": "Nazwa pobliskiej Unawatuny ma pochodzić od słów „spadło tutaj”.",
+"en": "The name of nearby Unawatuna is said to mean “it fell down”.",
+"zrodlo": "https://en.wikipedia.org/wiki/Unawatuna"
+}
+],
+"handunugoda": [
+{
+"pl": "Białą herbatę Virgin White zbiera się w rękawiczkach i małymi nożyczkami, żeby nie dotknęła jej ludzka skóra.",
+"en": "Virgin White tea is picked with gloves and tiny scissors, so that no human skin touches it.",
+"zrodlo": "https://www.teaandcoffee.net/blog/38938/sri-lankan-coastal-tea-where-ancient-meets-modern/"
+},
+{
+"pl": "Suszarnie zbudowano w Belfaście w latach osiemdziesiątych XIX wieku i działają do dziś.",
+"en": "The drying machines were made in Belfast in the 1880s and are still in use.",
+"zrodlo": "https://www.teaandcoffee.net/blog/38938/sri-lankan-coastal-tea-where-ancient-meets-modern/"
+}
+],
+"galle_st": [
+{
+"pl": "Stacja jest końcowa, choć linia biegnie dalej. Pociągi jadące dalej muszą wycofać i zmienić kierunek.",
+"en": "The station is a dead end although the line goes on, so trains continuing further have to back out and change direction.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_railway_station"
+}
+],
+"fort_st": [
+{
+"pl": "Dworzec wzorowano na stacji Victoria w Manchesterze.",
+"en": "The station was modelled on Manchester Victoria.",
+"zrodlo": "https://en.wikipedia.org/wiki/Colombo_Fort_railway_station"
+},
+{
+"pl": "Pierwszy pociąg na wyspie ruszył 27 grudnia 1864 roku. O kolej zabiegali plantatorzy, ale nie herbaty, tylko kawy.",
+"en": "The first train on the island ran on 27 December 1864. Planters had pushed for a railway, but for coffee, not tea.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sri_Lanka_Railways"
+}
+],
+"meczet": [
+{
+"pl": "Kopuły mają kształt owocu granatu, a biało-czerwone cegły mają przypominać jego wnętrze.",
+"en": "The domes are shaped like pomegranates, and the red and white bricks are meant to match the fruit.",
+"zrodlo": "https://atlasobscura.com/places/jami-ulalfar-masjid-red-mosque"
+},
+{
+"pl": "Projektant, Habibu Lebbe Saibu Lebbe, nie miał wykształcenia. Pracował na podstawie obrazków budowli z Indii.",
+"en": "The designer, Habibu Lebbe Saibu Lebbe, had no formal training. He worked from pictures of buildings in India.",
+"zrodlo": "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque"
+},
+{
+"pl": "Nazwa Pettah pochodzi od tamilskiego słowa na przedmieście za murami fortu.",
+"en": "The name Pettah comes from a Tamil word for a suburb outside a fort.",
+"zrodlo": "https://en.wikipedia.org/wiki/Pettah,_Sri_Lanka"
+}
+],
+"gangaramaya": [
+{
+"pl": "Świątynię na wodzie, Seema Malaka, zaprojektował Geoffrey Bawa, a pieniądze dał muzułmanin.",
+"en": "The temple on the water, Seema Malaka, was designed by Geoffrey Bawa and paid for by a Muslim donor.",
+"zrodlo": "https://en.wikipedia.org/wiki/Gangaramaya_Temple"
+},
+{
+"pl": "Poprzedni budynek na jeziorze powoli zatonął w latach siedemdziesiątych. Obecny stoi na trzech platformach.",
+"en": "The earlier building on the lake slowly sank in the 1970s. Today’s stands on three platforms.",
+"zrodlo": "https://en.wikipedia.org/wiki/Seema_Malaka"
+}
+],
+"muzeum": [
+{
+"pl": "Zobaczycie tu tron ostatniego króla Kandy, który Brytyjczycy oddali Sri Lance.",
+"en": "You can see the throne of the last king of Kandy, which the British returned to Sri Lanka.",
+"zrodlo": "https://en.wikipedia.org/wiki/National_Museum_of_Colombo"
+},
+{
+"pl": "Od 1885 roku do biblioteki muzeum musi trafić egzemplarz każdego druku wydanego w kraju.",
+"en": "Since 1885 a copy of everything printed in the country has had to go to the museum library.",
+"zrodlo": "https://en.wikipedia.org/wiki/National_Museum_of_Colombo"
+}
+],
+"galle_face": [
+{
+"pl": "Holendrzy zostawili tu pusty teren, żeby ich armaty miały czyste pole ostrzału.",
+"en": "The Dutch kept this ground open so that their cannons had a clear line of fire.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Face_Green"
+},
+{
+"pl": "Później ścigały się tu konie na torze długości ok. 2,4 km. Zielony plac był wtedy dużo większy.",
+"en": "Later, horses raced here on a course about 2.4 km long. The green was much bigger then.",
+"zrodlo": "https://en.wikipedia.org/wiki/Galle_Face_Green"
+}
+],
+"lotus": [
+{
+"pl": "Wieża ma 351,5 metra i jest najwyższą wolno stojącą budowlą w Azji Południowej. Jest wyższa od Wieży Eiffla.",
+"en": "At 351.5 metres it is the tallest self-supporting structure in South Asia, and taller than the Eiffel Tower.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lotus_Tower"
+},
+{
+"pl": "Ma kształt pąka lotosu: sześć pięter jest w podstawie, a siedem w „kwiecie”.",
+"en": "It is shaped like a lotus bud: six floors are in the base and seven in the “flower”.",
+"zrodlo": "https://en.wikipedia.org/wiki/Lotus_Tower"
+}
+]
+},
+"ogolne": [
+{
+"pl": "Angielskie słowo „serendipity”, czyli szczęśliwy traf, pochodzi od Serendip, dawnej perskiej nazwy Sri Lanki. Wymyślił je w 1754 roku Horace Walpole.",
+"en": "The word “serendipity” comes from Serendip, an old Persian name for Sri Lanka. Horace Walpole coined it in 1754.",
+"zrodlo": "https://en.wikipedia.org/wiki/Serendipity"
+},
+{
+"pl": "Święte drzewo bo w Anuradhapurze ma ponad 2300 lat. To najstarsze żyjące drzewo posadzone przez człowieka, którego datę posadzenia znamy.",
+"en": "The sacred bo tree in Anuradhapura is more than 2,300 years old. It is the oldest living tree planted by people with a known planting date.",
+"zrodlo": "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi"
+},
+{
+"pl": "Prawdziwy cynamon pochodzi ze Sri Lanki. Wyspa daje 80–90% jego światowej produkcji.",
+"en": "True cinnamon comes from Sri Lanka. The island produces 80–90% of the world’s supply.",
+"zrodlo": "https://en.wikipedia.org/wiki/Cinnamomum_verum"
+},
+{
+"pl": "Syngaleskie litery są okrągłe, bo pisano na liściach palmowych. Proste kreski rozrywały liść.",
+"en": "Sinhala letters are round because people wrote on palm leaves. Straight lines would split the leaf.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sinhala_script"
+},
+{
+"pl": "Cejlon był najpierw wyspą kawy. W 1869 roku plantacje zniszczył grzyb i dopiero wtedy zaczęła się kariera herbaty.",
+"en": "Ceylon was first a coffee island. A fungus destroyed the plantations from 1869, and only then did tea take off.",
+"zrodlo": "https://en.wikipedia.org/wiki/Tea_production_in_Sri_Lanka"
+},
+{
+"pl": "Gdy usłyszycie „Dla Elizy” Beethovena z ulicy, nadjeżdża choon paan: tuk-tuk ze świeżym pieczywem.",
+"en": "If you hear Beethoven’s “Für Elise” in the street, a choon paan is coming: a tuk-tuk selling fresh bread.",
+"zrodlo": "https://en.wikipedia.org/wiki/Choon_Paan"
+},
+{
+"pl": "Łowienie ryb na palach nie jest starożytne. Zaczęło się około II wojny światowej, a dziś rybacy często zarabiają na pozowaniu do zdjęć.",
+"en": "Stilt fishing is not ancient. It began around the Second World War, and today fishermen often earn money by posing for photos.",
+"zrodlo": "https://thediplomat.com/2018/06/in-sri-lanka-a-dying-livelihood-a-tourist-attraction"
+},
+{
+"pl": "Lew na fladze oznacza Syngalezów, pomarańczowy pas Tamilów, a zielony muzułmańskich Maurów. Cztery liście bo to życzliwość, współczucie, radość i spokój ducha.",
+"en": "The lion on the flag stands for the Sinhalese, the orange stripe for the Tamils and the green one for the Moors. The four bo leaves are kindness, compassion, joy and equanimity.",
+"zrodlo": "https://en.wikipedia.org/wiki/Flag_of_Sri_Lanka"
+},
+{
+"pl": "Lankijczycy oddają oczy światu: tutejsze stowarzyszenie przekazało ok. 60 tysięcy rogówek pacjentom w 57 krajach.",
+"en": "Sri Lankans give their eyes to the world: the local society has provided about 60,000 corneas to patients in 57 countries.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sri_Lanka_Eye_Donation_Society"
+},
+{
+"pl": "Starożytni Grecy nazywali wyspę Taprobane, a Portugalczycy Ceilão. Stąd wziął się Cejlon.",
+"en": "The ancient Greeks called the island Taprobane, and the Portuguese called it Ceilão. That is where Ceylon comes from.",
+"zrodlo": "https://en.wikipedia.org/wiki/Sri_Lanka"
+}
+]
+},X={
 "prosba_kierowca": {
 "pl": "Proszę mnie zawieźć w to miejsce",
 "en": "Please take me to this place",
@@ -3980,7 +4610,7 @@ const BASE={h_kandy:'kandy',h_ella:'ella',h_mirissa:'mirissa',h_colombo:'colombo
 const mkDays=()=>D.dni.map(d=>({...d,key:'dzien-'+d.nr,base:BASE[d.nocleg]||'colombo',wd:new Date(d.data+'T12:00Z').getUTCDay(),dd:+d.data.slice(8),mm:+d.data.slice(5,7)}));
 const SEC=['trasa','kierowca','rozmowki','numery','pakowanie','jedzenie','polecane','pogoda','ciekawostki','praktyczne'],ALL=[...SEC,...DATA.pl.dni.map(d=>'dzien-'+d.nr)];
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const TICK=get('sl-ticks',{});let cur='trasa',view=0,tf=Math.floor(Math.random()*DATA.pl.ciekawostki.length);
+const TICK=get('sl-ticks',{});let cur='trasa',view=0,tf=Math.floor(Math.random()*(DATA.pl.ciekawostki.length+CI.ogolne.length));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const day=k=>DAYS.find(d=>d.key===k),byDate=x=>DAYS.find(d=>d.data===x),short=d=>`${d.dd} ${U.ms[d.mm]}`;
 // Hotele po nazwie, reszta po współrzędnych
@@ -4019,8 +4649,9 @@ const OV=[['h_kandy','Kandy',1,0,-34,'middle',1],['h_ella','Ella',5,32,4,'start'
 function overMap(){const M=window.MAPS;if(!M)return'<p class="note">'+U.nomap+'</p>';const m=M.all[0];
  return `<svg viewBox="0 0 1000 ${m.h}" role="group" aria-label="${U.mapAll}">${base(m,'var(--accent)')}${OV.map(([k,t,n,x,y,a,b])=>{const c=b?`var(--${BASE[k]})`:'var(--ink)',q=m.pt[k];return `<g class="mk" transform="translate(${q})" data-tab="dzien-${n}" tabindex="0" role="button" aria-label="${t||U.airport}, ${U.day} ${n}"><circle r="55" fill="transparent"/><circle r="${b?21:12}" fill="${c}" stroke="var(--card)" stroke-width="6"/><text class="lb${b?'':' s'}" x="${x}" y="${y}" style="text-anchor:${a}">${t||U.airport}</text></g>`}).join('')}</svg>`}
 const NUMc=(s,N)=>`<span class="num${N.o[s.miejsce]?' o':''}"><span class="sr">${U.mapNo}: </span>${N.n[s.miejsce]}</span>`;
-const stop=(s,N)=>`<li class="stop${TICK[s.id]?' done':''}" data-p="${s.miejsce}"><label class="cb"><input type="checkbox" id="t-${s.id}" data-id="${s.id}" ${TICK[s.id]?'checked':''} aria-label="${U.Done}: ${esc(nm(s.miejsce))}"></label><time>${s.godzina||'–'}</time><div><h3 class="t">${esc(nm(s.miejsce))}${s.status==='rekomendacja'?' <span class="tag">'+U.prop+'</span>':''}</h3><p>${esc(s.opis)}</p>${s.uwaga?`<p class="al">${esc(s.uwaga)}</p>`:''}<div class="act">${A(G(s.miejsce),U.map,'',nm(s.miejsce))}${KC[s.miejsce]?`<button class="lnk" data-card="${s.miejsce}">${U.card}<span class="sr">: ${esc(nm(s.miejsce))}</span></button>`:''}</div></div>${NUMc(s,N)}</li>`;
-const rec=r=>{const d=byDate(r.dzien);const h=cur==='polecane'?'h3':'h4';return `<li><${h} class="t">${esc(r.tytul)}</${h}><p>${esc(r.opis)}</p><div class="lk">${A(G(r.miejsce),U.map,'',r.tytul)}${d&&d.key!==cur?`<a href="#${d.key}">${U.fits(d.nr,short(d))}</a>`:''}</div></li>`};
+const inf=k=>CI.miejsca[k]?`<button class="inf" data-info="${k}"><span class="sr">${U.info}: ${esc(nm(k))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 11v6.5"/><path d="M12 6.7v.1"/></svg></button>`:'';
+const stop=(s,N)=>`<li class="stop${TICK[s.id]?' done':''}" data-p="${s.miejsce}"><label class="cb"><input type="checkbox" id="t-${s.id}" data-id="${s.id}" ${TICK[s.id]?'checked':''} aria-label="${U.Done}: ${esc(nm(s.miejsce))}"></label><time>${s.godzina||'–'}</time><div><div class="tt"><h3 class="t">${esc(nm(s.miejsce))}${s.status==='rekomendacja'?' <span class="tag">'+U.prop+'</span>':''}</h3>${inf(s.miejsce)}</div><p>${esc(s.opis)}</p>${s.uwaga?`<p class="al">${esc(s.uwaga)}</p>`:''}<div class="act">${A(G(s.miejsce),U.map,'',nm(s.miejsce))}${KC[s.miejsce]?`<button class="lnk" data-card="${s.miejsce}">${U.card}<span class="sr">: ${esc(nm(s.miejsce))}</span></button>`:''}</div></div>${NUMc(s,N)}</li>`;
+const rec=r=>{const d=byDate(r.dzien);const h=cur==='polecane'?'h3':'h4';return `<li><div class="tt"><${h} class="t">${esc(r.tytul)}</${h}>${inf(r.miejsce)}</div><p>${esc(r.opis)}</p><div class="lk">${A(G(r.miejsce),U.map,'',r.tytul)}${d&&d.key!==cur?`<a href="#${d.key}">${U.fits(d.nr,short(d))}</a>`:''}</div></li>`};
 const cnt=d=>[d.punkty.filter(s=>TICK[s.id]).length,d.punkty.length];
 function dayPane(d){const N=NUMS(d),mn=d.punkty.filter(s=>!s.opcjonalne),op=d.punkty.filter(s=>s.opcjonalne),rc=D.polecane.filter(r=>r.dzien===d.data),[a,b]=cnt(d),ms=(window.MAPS||{})[d.dd]||[],i=DAYS.indexOf(d),pv=DAYS[i-1],nx=DAYS[i+1];
  return `${HD(d.tytul,`${U.day} ${d.nr} · ${d.dzien_tygodnia}, ${d.dd} ${U.mon[d.mm]}`,CN2(a,b,' '+U.done))}
@@ -4037,6 +4668,11 @@ const tick=(i,html)=>`<li${TICK[i]?' class="done"':''}><label><input type="check
 function showCard(m){const k=KC[m],q=X.prosba_kierowca,d=$('card');
  d.innerHTML=`<div class="dk"><button class="x" data-close>${U.close}</button><p class="ask si"><span lang="si">${q.si}</span><span lang="ta">${q.ta}</span></p>${k.nazwa_si?`<p class="n1 si" lang="si">${k.nazwa_si}</p>`:''}<h2 class="n2" id="ct" lang="en">${esc(k.nazwa)}</h2>${k.miasto?`<p class="n3 si"><span lang="si">${k.miasto_si}</span> · ${esc(k.miasto)}</p>`:''}${k.adres?`<p class="n4">${esc(k.adres)}</p>`:''}${k.telefony.map(x=>`<a class="tel" href="tel:${x}"><span class="sr">${U.call}</span>${x}</a>`).join('')}</div>`;
  d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
+const srcN=u=>{const h=new URL(u).hostname.replace(/^www\./,'');return h==='en.wikipedia.org'?'Wikipedia: '+decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g,' '):h};
+function showInfo(k){const d=$('info'),f=CI.miejsca[k],b=KCOL[P[k].miasto]||day(cur)?.base||'';d.dataset.b=b;
+ d.innerHTML=`<div class="ish"><div class="strip" aria-hidden="true"></div><div class="ihd">${MS}<p>${U.did}</p><h2 id="it">${esc(nm(k))}</h2></div><ul role="list">${f.map(x=>`<li>${LEAF}<p>${esc(x[L])}</p></li>`).join('')}</ul><details><summary>${U.src}</summary>${[...new Set(f.map(x=>x.zrodlo))].map(u=>A(u,srcN(u))).join('')}</details><button class="btn" data-close>${U.close}</button></div>`;
+ d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
+const LEAF='<svg viewBox="-12 -34 24 38" aria-hidden="true"><path d="M0 0C-10-11-9-25 0-33 9-25 10-11 0 0z"/></svg>';
 const offBox=()=>`<div class="box" style="margin-bottom:14px"><h3>${U.offT}</h3>${IN_APP?`<p>${U.offA}</p>`:`<ol style="margin:0;padding-left:20px">${U.offP.map(x=>`<li>${x}</li>`).join('')}</ol><p class="sub">${U.offN}</p>`}</div>`;
 const PANE={
  kierowca:()=>`${HD(U.sec.kierowca)}<p class="lead">${U.kL}</p>${['hotel','jazda','miejsca','jedzenie'].map(g=>`<h3 class="oh">${U.kg[g]}</h3><div class="cards">${X.karty_kierowcy.filter(k=>(KG[k.typ]||'miejsca')===g).map(k=>`<button class="kc" data-card="${k.miejsce}" style="--c:var(--${KCOL[k.miasto]||'colombo'})"><b>${esc(k.nazwa)}</b>${k.nazwa_si?`<span class="si" lang="si">${k.nazwa_si}</span>`:k.miasto_si?`<span class="si"><span lang="si">${k.miasto_si}</span> · ${esc(k.miasto)}</span>`:''}</button>`).join('')}</div>`).join('')}`,
@@ -4082,7 +4718,12 @@ function tabs(){const l=(k,x,t)=>`<li><a id="tab-${k}" data-tab="${k}" href="#${
 function markDay(d){const t=$('tab-'+d.key),[a,b]=cnt(d);t.classList.toggle('full',a===b);t.querySelector('.sr').textContent=dayLab(d)}
 function mark(){ALL.forEach(k=>{const t=$('tab-'+k);k===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
  const b=$('tab-'+cur),r=b.closest('.row'),q=b.getBoundingClientRect(),z=r.getBoundingClientRect();if(q.left<z.left||q.right>z.right)r.scrollLeft+=q.left-z.left-z.width/2+30}
-function render(){mark();const d=day(cur);document.documentElement.dataset.b=d?d.base:'';document.title=(d?`${U.day} ${d.nr}: ${d.tytul}`:U.sec[cur])+' – Sri Lanka 2027';$('pane').innerHTML=d?dayPane(d):PANE[cur]()}
+// Scena w nagłówku: region z planu, a w wybrane dni konkretne miejsce. Dotknięcie obrazka pokazuje kolejną porę dnia.
+const SCN={2:'sigiriya',6:'uda',8:'galle'},PDS=['swit','dzien','zach','noc'];let pdo=0;
+function sky(){const r=document.documentElement;r.dataset.pd=pdo||PD();$('tc').content=getComputedStyle(document.querySelector('.hero')).getPropertyValue('--s1').trim()}
+function scene(){const d=day(cur),k=d?SCN[d.nr]||d.base:'all';document.querySelectorAll('.sc').forEach(g=>g.classList.toggle('on',g.dataset.s===k));if(pdo){pdo=0;sky()}}
+function clock(){if($('there'))$('there').textContent=U.there(new Intl.DateTimeFormat('pl',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'}).format(new Date()))}
+function render(){mark();scene();const d=day(cur);document.documentElement.dataset.b=d?d.base:'';document.title=(d?`${U.day} ${d.nr}: ${d.tytul}`:U.sec[cur])+' – Sri Lanka 2027';$('pane').innerHTML=d?dayPane(d):PANE[cur]()}
 // Przejścia ruszają tylko treścią pod zakładkami. Bez View Transitions, bo w Safari przyklejony pasek zakładek przy nich znikał.
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;let vtN=0,vtA=null;
 function vt(f,dir=0){const p=$('pane');if(calm()||document.hidden||!p.animate){vtA?.cancel();vtA=null;f();return Promise.resolve()}
@@ -4091,11 +4732,11 @@ function vt(f,dir=0){const p=$('pane');if(calm()||document.hidden||!p.animate){v
 function go(k,push){if(!ALL.includes(k))k='trasa';const ch=k!==cur,dir=Math.sign(ALL.indexOf(k)-ALL.indexOf(cur));if(push)try{history.replaceState(null,'','#'+L+'-'+k)}catch(e){}
  if(!ch){const y=$('nav').offsetTop;if(push&&scrollY>y)scrollTo({top:y,behavior:calm()?'auto':'smooth'});return}
  cur=k;view=0;mark();const q=k;return vt(()=>{if(q!==cur)return;render();const y=document.querySelector('.strip').offsetTop+32;if(scrollY>y)scrollTo(0,y)},dir).catch(()=>{})}
-document.addEventListener('click',e=>{let t=e.target.closest('[data-card],[data-close],[data-tab],[data-view],[data-go],[data-th],[data-lang],a[href^="#"],#next,#reset,#wxr');
+document.addEventListener('click',e=>{let t=e.target.closest('[data-card],[data-info],[data-close],[data-tab],[data-view],[data-go],[data-th],[data-lang],a[href^="#"],#next,#reset,#wxr');
  // Dotknięcie obok znacznika na mapie wybiera najbliższy, do 26 px
  if(!t&&e.target.closest('.map svg')){let m=26;for(const k of e.target.closest('svg').querySelectorAll('.mk')){const b=(k.querySelector('circle[stroke]')||k).getBoundingClientRect(),q=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)-0;if(q<m){m=q;t=k}}}
  if(!t||e.metaKey||e.ctrlKey)return;if(t.id==='skip'){e.preventDefault();$('pane').scrollIntoView();return $('ph').focus({preventScroll:true})}if(t.dataset.tab)e.preventDefault();
- if(t.dataset.card)showCard(t.dataset.card);else if('close' in t.dataset)$('card').close();else if(t.dataset.tab)go(t.dataset.tab,1);else if(t.dataset.view){view=+t.dataset.view;vt(()=>{render();document.querySelector(`[data-view="${view}"]`)?.focus({preventScroll:true})})}else if(t.dataset.th)theme(t.dataset.th);else if(t.dataset.lang)vt(()=>{lang(t.dataset.lang);render();try{history.replaceState(null,'','#'+L+'-'+cur)}catch(e){}});
+ if(t.dataset.card)showCard(t.dataset.card);else if(t.dataset.info)showInfo(t.dataset.info);else if('close' in t.dataset)t.closest('dialog').close();else if(t.dataset.tab)go(t.dataset.tab,1);else if(t.dataset.view){view=+t.dataset.view;vt(()=>{render();document.querySelector(`[data-view="${view}"]`)?.focus({preventScroll:true})})}else if(t.dataset.th)theme(t.dataset.th);else if(t.dataset.lang)vt(()=>{lang(t.dataset.lang);render();try{history.replaceState(null,'','#'+L+'-'+cur)}catch(e){}});
  else if(t.dataset.go){const l=document.querySelector(`.stop[data-p="${t.dataset.go}"]`)||document.querySelector(`.box[data-p="${t.dataset.go}"]`);if(l){l.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit')}}
  else if(t.id==='wxr')wxGet(1);else if(t.id==='next'){tf=(tf+1)%D.ciekawostki.length;$('fact').textContent=D.ciekawostki[tf]}else if(t.id==='reset'){(cur==='pakowanie'?X.pakowanie.flatMap(g=>g.pozycje):day(cur).punkty).forEach(s=>delete TICK[s.id]);set('sl-ticks',TICK);$('pane').querySelectorAll('input:checked').forEach(i=>{i.checked=false;i.closest('li').classList.remove('done')});prog()}
  else{e.preventDefault();go(t.getAttribute('href').slice(1),1)}});
@@ -4108,16 +4749,18 @@ $('pane').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return
 // #en-dzien-4 otwiera od razu po angielsku; samo #dzien-4 też działa
 const parse=()=>{const m=location.hash.slice(1).match(/^(?:(pl|en)-)?(.+)$/);return{l:m?.[1],k:m?.[2]}};
 addEventListener('hashchange',()=>{const h=parse();if(h.l&&h.l!==L){lang(h.l);render()}go(h.k)});
-function lang(l,save=1){L=l;U=UI[l];D=DATA[l];P=Object.fromEntries(D.miejsca.map(p=>[p.id,p]));DAYS=mkDays();document.documentElement.lang=l;tabs();
+function lang(l,save=1){L=l;U=UI[l];D={...DATA[l],ciekawostki:[...DATA[l].ciekawostki,...CI.ogolne.map(x=>x[l])]};P=Object.fromEntries(D.miejsca.map(p=>[p.id,p]));DAYS=mkDays();document.documentElement.lang=l;tabs();
  for(const [i,k] of [['when','when'],['foot','foot'],['attr','attr'],['thL','light'],['thD','dark'],['skip','skip'],['ayo','ayo']])$(i).textContent=U[k];$('thG').setAttribute('aria-label',U.theme);$('nav').setAttribute('aria-label',U.nav);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- const n=Math.round((Date.parse('2027-01-21')-Date.parse(today))/864e5),d=byDate(today);$('count').textContent=n>0?U.count(n):d?U.dayOf(d.nr):U.over;$('off').textContent=U.offOk;$('updt').textContent=U.upd;$('updb').textContent=U.ref;if(save)set('sl-lang',l)}
+ const n=Math.round((Date.parse('2027-01-21')-Date.parse(today))/864e5),d=byDate(today);$('count').innerHTML=esc(n>0?U.count(n):d?U.dayOf(d.nr):U.over)+(new Date().getTimezoneOffset()===-330?'':' <span id="there"></span>');clock();$('off').textContent=U.offOk;$('updt').textContent=U.upd;$('updb').textContent=U.ref;if(save)set('sl-lang',l)}
 function theme(t,save=1){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));if(save)set('sl-theme',t)}
 theme(get('sl-theme',0)||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),0);
-$('tr').innerHTML=[470,548,626].map(x=>`<g transform="translate(${x} 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/>${[8,24,40,56].map(w=>`<rect x="${w}" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/>`).join('')}</g>`).join('');
 {const h=parse(),s=get('sl-lang',0);lang(h.l||(UI[s]?s:(navigator.language||'').startsWith('pl')?'pl':'en'),0);cur=ALL.includes(h.k)?h.k:byDate(today)?.key||'trasa'}
-$('fm').innerHTML=MS;render();new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',(getComputedStyle($('nav')).position==='sticky'?$('nav').offsetHeight:0)+'px')).observe($('nav'));
-wxGet();addEventListener('online',()=>{wxTry=0;wxGet()});addEventListener('offline',wxPaint);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxGet()});setInterval(()=>{if(!document.hidden)wxGet()},3e5);
+$('info').addEventListener('click',e=>{if(e.target===e.currentTarget)e.target.close()});$('fm').innerHTML=MS;render();new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',(getComputedStyle($('nav')).position==='sticky'?$('nav').offsetHeight:0)+'px')).observe($('nav'));
+sky();document.querySelector('.hero').addEventListener('click',e=>{if(e.target.closest('button'))return;pdo=PDS[(PDS.indexOf(pdo||PD())+1)%4];sky()});
+new IntersectionObserver(e=>document.querySelector('.hero').classList.toggle('off',!e.at(-1).isIntersecting)).observe(document.querySelector('.hero'));
+setInterval(()=>{if(!document.hidden){clock();if(!pdo)sky()}},2e4);
+wxGet();addEventListener('online',()=>{wxTry=0;wxGet()});addEventListener('offline',wxPaint);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();sky();wxGet()}});setInterval(()=>{if(!document.hidden)wxGet()},3e5);
 // Zakres ./sri-lanka obejmuje tylko tę stronę, więc nie rusza sw.js strony krakow.html.
 // Offline: sri-lanka-sw.js zapisuje wszystkie pliki strony. Na claude.ai przeglądarka tego nie pozwala.
 if(!IN_APP){const had=!!navigator.serviceWorker.controller;$('updb').addEventListener('click',()=>location.reload());

@@ -2,7 +2,7 @@
 // VERSION zmienia się przy każdej zmianie plików: wgrywajcie zawsze komplet razem z sri-lanka-sw.js.
 // Musi leżeć obok sri-lanka.html, bo z folderu sri-lanka-html nie mógłby jej obsłużyć.
 // OLD to nazwy z wcześniejszej wersji. Pamięci innych stron pod tym adresem zostają nietknięte.
-const PREFIX = 'sri-lanka-html-', OLD = 'sri-lanka-2027-', VERSION = PREFIX + 'a75d702f02';
+const PREFIX = 'sri-lanka-html-', OLD = 'sri-lanka-2027-', VERSION = PREFIX + '363d440780';
 const FILES = [
   "sri-lanka.html",
   "sri-lanka-html/maps.js",
