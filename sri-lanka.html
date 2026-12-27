@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9525b">
 <title>Sri Lanka 2027</title>
-<meta name="claude:search" content="Po polsku i po angielsku. Plan wyprawy na Sri Lankę, 21 stycznia – 3 lutego 2027, dzień po dniu. Każdy dzień ma mapę, godziny i punkty do odhaczania; osobno są mapa całej trasy, noclegi, loty, jedzenie, polecane miejsca, pogoda, ciekawostki i lista spraw. Kolorowy nagłówek z zachodem słońca, Lwią Skałą i pociągiem na moście. Trip itinerary, travel planner, przewodnik.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="claude:search" content="Po polsku i po angielsku, z kartami dla kierowcy, rozmówkami, numerami alarmowymi i listą pakowania. Plan wyprawy na Sri Lankę, 21 stycznia – 3 lutego 2027, dzień po dniu. Każdy dzień ma mapę, godziny i punkty do odhaczania; osobno są mapa całej trasy, noclegi, loty, jedzenie, polecane miejsca, pogoda, ciekawostki i lista spraw. Kolorowy nagłówek z zachodem słońca, Lwią Skałą i pociągiem na moście. Trip itinerary, travel planner, przewodnik.">
+<link rel="manifest" href="sri-lanka-html/manifest.webmanifest">
+<link rel="icon" href="sri-lanka-html/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="sri-lanka-html/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Sri Lanka">
 <style>
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(sri-lanka-html/fonts/baloo-2-latin-ext.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+251, U+259, U+261, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9-20AB, U+20AD-20AE, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113}
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(sri-lanka-html/fonts/baloo-2-latin.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url(sri-lanka-html/fonts/figtree-latin-ext.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-113, U+116-127, U+12A-12B, U+12E-130, U+132-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url(sri-lanka-html/fonts/figtree-latin.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
 /* Układ jak w "Dublinie": nagłówek, przyklejone zakładki, dzień z odhaczaniem. Kolory i obrazek z aplikacji na iPhone'a. */
 :root{color-scheme:light;--bg:#fff8ec;--card:#fff;--ink:#2b1a1c;--muted:#6f5a58;--line:#eeddc6;--accent:#c2363f;--on:#fff;
  --kandy:#9a3540;--ella:#1c7259;--mirissa:#1c5cb8;--colombo:#a4530d;
@@ -31,6 +36,7 @@ p{margin:0}a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointe
 .hero .wrap{position:relative;display:flex;justify-content:space-between;align-items:start;gap:12px;padding-top:22px;color:#fff}
 .hero h1,.hero p{white-space:nowrap}.hero h1{font-size:clamp(42px,7vw,64px);line-height:1;text-shadow:0 2px 10px #7a1f3a66}
 .hero p{font-weight:600;font-size:17px;text-shadow:0 1px 6px #7a1f3a99}
+[hidden]{display:none!important}
 .pill{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;background:#5a1b2bd9;font-weight:600;font-size:15px}
 .ctl{display:flex;gap:8px;flex:none}.flag{width:21px;height:14px;border-radius:2px;margin-right:7px;flex:none}.seg button{display:inline-flex;align-items:center}
 .seg{display:inline-flex;background:#5a1b2bd9;border-radius:99px;padding:3px;flex:none}
@@ -99,6 +105,24 @@ svg .mk:focus-visible{outline:none}svg .mk:focus-visible circle{stroke:var(--ink
  svg .tw{font-size:35px;stroke-width:8px}svg .mk .z{transform:scale(1.05)}svg .lb{font-size:41px}svg .lb.s{font-size:35px}
  .hero h1{font-size:40px}.hero p{font-size:16px}.hero .wrap{padding-top:16px}.ctl{position:absolute;right:16px;top:12px;flex-direction:column;align-items:end;gap:6px}.seg button{padding:0 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.stop .act{display:flex;flex-wrap:wrap;gap:0 16px}.lnk{border:0;background:none;padding:6px 0;color:var(--accent);text-decoration:underline;font-size:15px;min-height:36px}
+.box h3{margin:0 0 4px}.oh:first-child{margin-top:0}
+.si{font-family:Figtree,"Sinhala Sangam MN","Noto Sans Sinhala","Nirmala UI","Iskoola Pota","Tamil Sangam MN","Noto Sans Tamil",system-ui,sans-serif;line-height:1.45}
+.kc{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:12px 14px;display:grid;gap:2px;min-height:76px;align-content:center;font-size:16px}.kc b{font-weight:600}.kc .si{color:var(--muted);font-size:17px}
+.ph{list-style:none;margin:0;padding:0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}.ph li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.ph li:last-child{border:0}.ph .say{font-weight:600}.ph .si{font-size:19px;display:block}.ph small{font-size:14px;color:var(--muted)}
+.nr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}.nr li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:4px;align-content:start}.nr a.tel{font:700 26px/1.2 "Baloo 2",Figtree,sans-serif;text-decoration:none;padding:6px 0;width:fit-content;white-space:nowrap}.nr .hot a.tel{font-size:42px}.nr .sub{overflow-wrap:anywhere;font-size:15px}
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#fff;color:#111}dialog::backdrop{background:#000a}
+.dk{min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));max-width:760px;margin:0 auto;gap:14px}
+.dk .x{align-self:flex-end;border:2px solid #111;background:#fff;border-radius:12px;min-height:48px;padding:0 18px;font-weight:600}
+.dk .ask{background:#fff3d2;border-radius:14px;padding:12px 16px;font-size:20px;font-weight:600}.dk .ask span{display:block}.dk .n1{font-size:clamp(38px,11vw,68px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}.dk .n2{font:700 clamp(28px,8vw,44px)/1.15 "Baloo 2",Figtree,sans-serif;overflow-wrap:anywhere}.dk .n3{font-size:24px}.dk .n4{font-size:20px}.dk .tel{font-size:24px;font-weight:700;color:#111}
+.upd{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:460px;z-index:9;background:#5a1b2b;color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.upd[hidden]{display:none}.upd button{border:0;background:#fff3d2;color:#5a1b2b;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+@media(max-width:640px){.ph li{grid-template-columns:minmax(0,1fr)}}
+.cards .todo li{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;box-shadow:none}.cards .todo li:first-child{border:0}
+@media(max-width:640px){#off:not([hidden]){display:table}}
+.wxs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px}.wxs p{margin:0;color:var(--muted);font-size:15px}
+.now{display:flex;align-items:center;gap:12px}.now svg{width:52px;height:52px;flex:none}.fc{list-style:none!important;padding:0!important;margin:6px 0 0!important;gap:0!important}
+.fc li{display:grid;grid-template-columns:62px 26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.fc svg{width:26px;height:26px}.fc b{font-variant-numeric:tabular-nums}
+.dwx{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px}.dwx svg{width:36px;height:36px;flex:none}.dwx p{margin:0}.dwx small{display:block;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -115,14 +139,16 @@ svg .mk:focus-visible{outline:none}svg .mk:focus-visible circle{stroke:var(--ink
 <path d="M0 400V372Q40 340 80 372 120 338 160 372 200 342 240 372 280 338 320 372 360 342 400 372 440 338 480 372 520 342 560 372 600 338 640 372 680 342 720 372 760 338 800 372 840 342 880 372 920 338 960 372 1000 342 1040 372 1080 338 1120 372 1160 342 1200 372V400z" fill="#14513f"/>
 <use href="#palm" x="395" y="398"/><use href="#palm" transform="translate(815 398) scale(-.85 .85)"/><use href="#palm" transform="translate(120 398) scale(1.1)"/><use href="#palm" transform="translate(1090 398) scale(-1.1 1.1)"/>
 </svg>
-<div class="wrap"><div><h1>Sri Lanka</h1><p id="when"></p><span class="pill" id="count"></span></div>
+<div class="wrap"><div><h1>Sri Lanka</h1><p id="when"></p><span class="pill" id="count"></span> <span class="pill" id="off" hidden></span></div>
 <div class="ctl"><div class="seg" role="group" aria-label="Język / Language"><button data-lang="pl" lang="pl" aria-label="Polski"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 0h16v5H0z" fill="#fff"/><path d="M0 5h16v5H0z" fill="#dc143c"/></svg>PL</button><button data-lang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>EN</button></div>
 <div class="seg" role="group" id="thG"><button data-th="light" id="thL"></button><button data-th="dark" id="thD"></button></div></div></div>
 </header>
 <nav class="nav" id="nav"><div class="wrap" role="tablist" id="tabs"><div class="row sec" id="secs"></div><div class="row dn" id="days"></div></div></nav>
 <main class="wrap" id="pane" role="tabpanel"></main>
 <footer class="wrap"><p id="foot"></p><p id="attr"></p></footer>
-<script src="maps.js"></script>
+<dialog id="card" aria-labelledby="ct"></dialog>
+<div class="upd" id="upd" role="status" hidden><span id="updt"></span><button id="updb"></button></div>
+<script src="sri-lanka-html/maps.js"></script>
 <script>
 {
 const DATA={pl:{
@@ -2573,36 +2599,1343 @@ en:{
 }
 ]
 }};
+const IN_APP=!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname)||window.top!==window;
 const UI={pl:{
  when:'21 stycznia – 3 lutego 2027',theme:'Motyw',light:'Jasny',dark:'Ciemny',nav:'Zakładki',
  foot:'Sprawdzone w internecie 27 grudnia 2026. Rozkłady, ceny i godziny otwarcia się zmieniają, więc potwierdźcie je dzień wcześniej. Czasy przejazdów to szacunki. Odhaczenia zapisują się tylko na tym urządzeniu.',attr:'Mapy: © OpenStreetMap contributors, Overture Maps Foundation.',
- sec:['Trasa','Jedzenie','Polecane','Pogoda','Ciekawostki','Praktyczne'],mon:['','stycznia','lutego'],ms:['','sty','lut'],wd:['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],
+ sec:{trasa:'Trasa',kierowca:'Dla kierowcy',rozmowki:'Rozmówki',numery:'Numery',pakowanie:'Pakowanie',jedzenie:'Jedzenie',polecane:'Polecane',pogoda:'Pogoda',ciekawostki:'Ciekawostki',praktyczne:'Praktyczne'},mon:['','stycznia','lutego'],ms:['','sty','lut'],wd:['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],
  count:n=>n>1?`Za ${n} dni`:'Już jutro',dayOf:n=>`Dzień ${n} z 14`,over:'Do następnego razu',day:'Dzień',of:'z',done:'zrobione',Done:'Zrobione',reset:'Wyczyść',
  gm:'Otwórz w Mapach Google',gr:'Trasa w Mapach Google',nomap:'Mapa się nie wczytała. Odświeżcie stronę.',mapOf:'Mapa',mapAll:'Mapa całej trasy',airport:'Lotnisko',mapNo:'Numer na mapie',hotel:'Hotel',map:'Mapa',prop:'propozycja',
  view:{},fits:(n,d)=>`Pasuje do dnia ${n}, ${d}`,capL:'Linia ciągła: przejazd drogą, orientacyjnie. ',capR:'Kropki: pociąg. ',capN:'Dotknięcie numeru pokazuje punkt planu, H to hotel.',
  opt:'Opcjonalnie',stay:'Nocleg',recd:'Polecane na ten dzień',pdf:'Co było w pierwotnym PDF',capAll:'Linie ciągłe: przejazdy między noclegami. Przerywane: wycieczki. Kropki: pociąg. Dotknięcie miejsca otwiera jego dzień.',
  bases:'Cztery bazy, 13 nocy',noc:n=>n+(n<5?' noce':' nocy'),inout:(a,b)=>`od ${a}, do ${b}`,tel:'tel.',fl:'Loty',dep:'wylot',arr:'przylot',local:'Godziny lokalne.',
  foodL:'Miejsca po drodze, wybrane z przewodników. Przy starszych źródłach sprawdźcie, czy lokal nadal działa.',old:y=>`źródło z ${y} r., sprawdźcie`,recL:'Dodatki na wolny czas. Żaden nie jest obowiązkowy.',
- wxL:'Typowy przełom stycznia i lutego, a nie prognoza. Słońce zachodzi ok. 18:10–18:20.',wday:'w dzień',wnight:'w nocy',rain:'Dni z deszczem w miesiącu',mm:n=>`Opad: ok. ${n} mm w miesiącu`,sea:'Woda w oceanie',wq:'pogoda',fc:'Aktualna prognoza',warn:'Ostrzeżenia przed ulewami i osuwiskami:',and:'i',
- did:'Czy wiecie, że…',next:'Kolejna ciekawostka',todo:'Do załatwienia',know:'Dobrze wiedzieć',src:'Źródła'},
+ wxL:'Typowy przełom stycznia i lutego. Słońce zachodzi ok. 18:10–18:20.',wday:'w dzień',wnight:'w nocy',rain:'Dni z deszczem w miesiącu',mm:n=>`Opad: ok. ${n} mm w miesiącu`,sea:'Woda w oceanie',wq:'pogoda',fc:'Aktualna prognoza',warn:'Ostrzeżenia przed ulewami i osuwiskami:',and:'i',
+ wT:'Teraz i najbliższe dni',wTyp:'Zwykle o tej porze roku',wUp:t=>`Pobrano ${t}.`,wOff:t=>`Brak połączenia. Ostatnia pogoda, pobrana ${t}.`,wNone:'Brak połączenia. Poniżej typowa pogoda.',wLoad:'Pobieram pogodę…',wRef:'Odśwież pogodę',wA:'Ta kopia na claude.ai nie pobiera pogody. Bieżącą pokazuje wersja z GitHub Pages.',
+ wErr:t=>`Nie udało się pobrać pogody.${t?` Ostatnia jest pobrana ${t}.`:' Poniżej typowa.'}`,wAt:t=>`Stan na ${t} czasu lankijskiego`,wFeel:n=>`Odczuwalna ${n}°C`,wP:n=>`deszcz ${n}%`,wFrom:'Prognoza sięga 16 dni. Pierwszy dzień wyprawy pojawi się w niej 6 stycznia.',wDay:(c,h,l)=>`${c}: ${h}°C w dzień, ${l}°C w nocy`,wTypD:(c,h)=>`${c}: zwykle ok. ${h}°C w dzień`,wTypN:'Typowa pogoda, nie prognoza',wFc:t=>`Prognoza pobrana ${t}`,wTd:'dziś',
+ wmo:{sun:'Bezchmurnie',part:'Częściowe zachmurzenie',cloud:'Pochmurno',fog:'Mgła',driz:'Mżawka',rain:'Deszcz',heavy:'Ulewa',storm:'Burza'},wSrc:'Dane pogodowe:',
+ did:'Czy wiecie, że…',next:'Kolejna ciekawostka',todo:'Do załatwienia',know:'Dobrze wiedzieć',src:'Źródła',
+ card:'Karta dla kierowcy',close:'Zamknij',kL:'Dotknij miejsca i pokaż ekran kierowcy. Gdy nie ma nazwy po syngalesku, nie znaleźliśmy pewnej pisowni: jest wtedy nazwa łacińska i miejscowość.',kg:{hotel:'Hotele',jazda:'Lotnisko i stacje',miejsca:'Miejsca',jedzenie:'Jedzenie'},
+ rL:'Zapis pochodzi z rozmówek w internecie, a nie od rodzimego użytkownika języka. Pod spodem jest przybliżona wymowa. Syngaleski przyda się na całej trasie, tamilski głównie w górach wśród pracowników plantacji.',siL:'Syngaleski',taL:'Tamilski',
+ nL:'Dotknięcie numeru dzwoni. Jeśli nic się nie dzieje, wybierz go ręcznie.',unc:'niepotwierdzony',pL:'Odhaczenia zapisują się na tym urządzeniu.',
+ offT:'Bez internetu',offP:['Otwórz tę stronę w Safari na iPhonie albo w Chrome na Androidzie.','iPhone: Udostępnij, potem „Do ekranu początkowego”. Android: menu, potem „Dodaj do ekranu głównego” lub „Zainstaluj”.','Otwórz ją raz z nowej ikony, mając internet, i poczekaj na napis „Działa offline”.'],offN:'Plan, mapy, karty i rozmówki działają wtedy bez sieci. Pogoda pokazuje ostatnie pobrane dane. Mapy Google i Booking nadal potrzebują internetu. Odhaczenia w ikonie i w przeglądarce zapisują się osobno.',offA:'Ta kopia na claude.ai wymaga internetu. Offline działa wersja z GitHub Pages.',offOk:'Działa offline',upd:'Jest nowa wersja strony.',ref:'Odśwież'},
 en:{
  when:'21 January – 3 February 2027',theme:'Theme',light:'Light',dark:'Dark',nav:'Tabs',
  foot:'Checked online on 27 December 2026. Timetables, prices and opening hours change, so confirm them the day before. Travel times are estimates. Ticks are saved on this device only.',attr:'Maps: © OpenStreetMap contributors, Overture Maps Foundation.',
- sec:['Route','Food','Extras','Weather','Trivia','Tips'],mon:['','January','February'],ms:['','Jan','Feb'],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+ sec:{trasa:'Route',kierowca:'For the driver',rozmowki:'Phrases',numery:'Numbers',pakowanie:'Packing',jedzenie:'Food',polecane:'Extras',pogoda:'Weather',ciekawostki:'Trivia',praktyczne:'Tips'},mon:['','January','February'],ms:['','Jan','Feb'],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
  count:n=>n>1?`${n} days to go`:'Tomorrow!',dayOf:n=>`Day ${n} of 14`,over:'Until next time',day:'Day',of:'of',done:'done',Done:'Done',reset:'Clear',
  gm:'Open in Google Maps',gr:'Route in Google Maps',nomap:'The map did not load. Please refresh the page.',mapOf:'Map',mapAll:'Map of the whole route',airport:'Airport',mapNo:'Number on the map',hotel:'Hotel',map:'Map',prop:'suggestion',
  view:{'Cały dzień':'Whole day','Trzy Świątynie':'Three Temples','Trasa pociągu':'Train route','Ella z bliska':'Ella close-up','Fort Galle':'Galle Fort'},fits:(n,d)=>`Fits day ${n}, ${d}`,capL:'Solid line: approximate road route. ',capR:'Dots: train. ',capN:'Tap a number to see its stop in the plan; H is the hotel.',
  opt:'Optional',stay:'Where we stay',recd:'Extras for this day',pdf:'What the original PDF said',capAll:'Solid lines: transfers between hotels. Dashed: day trips. Dots: train. Tap a place to open its day.',
  bases:'Four bases, 13 nights',noc:n=>n+' nights',inout:(a,b)=>`check-in from ${a}, check-out by ${b}`,tel:'tel.',fl:'Flights',dep:'departs',arr:'arrives',local:'Local times.',
  foodL:'Places along the way, picked from travel guides. Where the source is older, check that the place is still open.',old:y=>`source from ${y}, please check`,recL:'Ideas for free time. None of them are required.',
- wxL:'Typical for late January and early February, not a forecast. Sunset is at about 18:10–18:20.',wday:'by day',wnight:'at night',rain:'Rainy days in the month',mm:n=>`Rainfall: about ${n} mm in the month`,sea:'Sea temperature',wq:'weather',fc:'Current forecast',warn:'Heavy rain and landslide warnings:',and:'and',
- did:'Did you know…',next:'Another fact',todo:'To do',know:'Good to know',src:'Sources'}};
+ wxL:'Typical for late January and early February. Sunset is at about 18:10–18:20.',wday:'by day',wnight:'at night',rain:'Rainy days in the month',mm:n=>`Rainfall: about ${n} mm in the month`,sea:'Sea temperature',wq:'weather',fc:'Current forecast',warn:'Heavy rain and landslide warnings:',and:'and',
+ wT:'Now and the next few days',wTyp:'Usual for this time of year',wUp:t=>`Fetched ${t}.`,wOff:t=>`No connection. Last weather, fetched ${t}.`,wNone:'No connection. Typical weather is below.',wLoad:'Fetching the weather…',wRef:'Refresh weather',wA:'This copy on claude.ai does not fetch weather. The GitHub Pages version shows it live.',
+ wErr:t=>`Could not fetch the weather.${t?` The last one was fetched ${t}.`:' Typical weather is below.'}`,wAt:t=>`As of ${t} Sri Lanka time`,wFeel:n=>`Feels like ${n}°C`,wP:n=>`rain ${n}%`,wFrom:'The forecast covers 16 days. The first day of the trip will appear on 6 January.',wDay:(c,h,l)=>`${c}: ${h}°C by day, ${l}°C at night`,wTypD:(c,h)=>`${c}: usually about ${h}°C by day`,wTypN:'Typical weather, not a forecast',wFc:t=>`Forecast fetched ${t}`,wTd:'today',
+ wmo:{sun:'Clear',part:'Partly cloudy',cloud:'Cloudy',fog:'Fog',driz:'Drizzle',rain:'Rain',heavy:'Heavy rain',storm:'Thunderstorm'},wSrc:'Weather data:',
+ did:'Did you know…',next:'Another fact',todo:'To do',know:'Good to know',src:'Sources',
+ card:'Card for the driver',close:'Close',kL:'Tap a place and show the screen to the driver. Where there is no Sinhala name, we found no reliable spelling, so the card shows the Latin name and the town.',kg:{hotel:'Hotels',jazda:'Airport and stations',miejsca:'Places',jedzenie:'Food'},
+ rL:'The spellings come from online phrasebooks, not from a native speaker. An approximate pronunciation is underneath. Sinhala is useful along the whole route, Tamil mostly in the hills among plantation workers.',siL:'Sinhala',taL:'Tamil',
+ nL:'Tap a number to call. If nothing happens, dial it by hand.',unc:'not confirmed',pL:'Ticks are saved on this device.',
+ offT:'Without internet',offP:['Open this page in Safari on iPhone or Chrome on Android.','iPhone: Share, then “Add to Home Screen”. Android: menu, then “Add to Home screen” or “Install”.','Open it once from the new icon while online and wait for the “Works offline” label.'],offN:'The plan, maps, cards and phrases then work without a connection. The weather shows the last fetched data. Google Maps and Booking still need a connection. Ticks in the icon version and in the browser are saved separately.',offA:'This copy on claude.ai needs internet. The GitHub Pages version works offline.',offOk:'Works offline',upd:'There is a new version of this page.',ref:'Refresh'}};
+const X={
+"prosba_kierowca": {
+"pl": "Proszę mnie zawieźć w to miejsce",
+"en": "Please take me to this place",
+"si": "මාව මෙතනට ගෙනියනවද?",
+"ta": "இந்த முகவரிக்கு கூட்டிட்டு போங்க"
+},
+"karty_kierowcy": [
+{
+"miejsce": "cmb",
+"typ": "lotnisko",
+"nazwa": "Bandaranaike Airport (CMB)",
+"nazwa_si": "බණ්ඩාරනායක ජාත්‍යන්තර ගුවන්තොටුපළ",
+"miasto": null,
+"miasto_si": null,
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "h_kandy",
+"typ": "hotel",
+"nazwa": "The Grand Hills Hotel",
+"nazwa_si": null,
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": "No. A240/169 Spring Hill Estate, Bowalawatta Rd, Kandy",
+"telefony": [
+"+94715623715",
+"+94766250115"
+]
+},
+{
+"miejsce": "h_ella",
+"typ": "hotel",
+"nazwa": "Solitary Resort Ella",
+"nazwa_si": null,
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": "Sooriyagahawaththa, Kithal Ella, Ella 90090",
+"telefony": [
+"+94719383422"
+]
+},
+{
+"miejsce": "h_mirissa",
+"typ": "hotel",
+"nazwa": "BeachMirissa Hotel",
+"nazwa_si": null,
+"miasto": "Mirissa",
+"miasto_si": "මිරිස්ස",
+"adres": "Galle Road, Paluwatta, Bandaramulla, Mirissa",
+"telefony": [
+"+94779332175",
+"+94766696105"
+]
+},
+{
+"miejsce": "h_colombo",
+"typ": "hotel",
+"nazwa": "Marino Beach Colombo",
+"nazwa_si": null,
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": "No. 590 Marine Drive, Colombo 03",
+"telefony": [
+"+94112375375"
+]
+},
+{
+"miejsce": "gadaladeniya",
+"typ": "zabytek",
+"nazwa": "Gadaladeniya Temple",
+"nazwa_si": "ගඩලාදෙණිය රජමහා විහාරය",
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "lankathilaka",
+"typ": "zabytek",
+"nazwa": "Lankathilaka Temple",
+"nazwa_si": "ලංකාතිලක රජමහා විහාරය",
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "embekke",
+"typ": "zabytek",
+"nazwa": "Embekke Devalaya",
+"nazwa_si": "ඇම්බැක්ක දේවාලය",
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "sigiriya",
+"typ": "zabytek",
+"nazwa": "Sigiriya, Lion Rock",
+"nazwa_si": "සීගිරිය",
+"miasto": "Sigiriya",
+"miasto_si": "සීගිරිය",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "polonnaruwa_kasa",
+"typ": "zabytek",
+"nazwa": "Polonnaruwa Museum (ticket office)",
+"nazwa_si": null,
+"miasto": "Polonnaruwa",
+"miasto_si": "පොළොන්නරුව",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "gal_vihara",
+"typ": "zabytek",
+"nazwa": "Gal Vihara, Polonnaruwa",
+"nazwa_si": "ගල් විහාරය",
+"miasto": "Polonnaruwa",
+"miasto_si": "පොළොන්නරුව",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "dambulla",
+"typ": "zabytek",
+"nazwa": "Dambulla Cave Temple",
+"nazwa_si": "රංගිරි දඹුළු රජමහ විහාරය",
+"miasto": "Dambulla",
+"miasto_si": "දඹුල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "ogrod",
+"typ": "przyroda",
+"nazwa": "Royal Botanic Gardens, Peradeniya",
+"nazwa_si": "රාජකීය උද්භිද උද්‍යානය",
+"miasto": "Peradeniya",
+"miasto_si": "පේරාදෙණිය",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "jezioro_kandy",
+"typ": "przyroda",
+"nazwa": "Kandy Lake",
+"nazwa_si": "නුවර වැව",
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "zab",
+"typ": "zabytek",
+"nazwa": "Temple of the Tooth",
+"nazwa_si": "ශ්‍රී දළදා මාළිගාව",
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "pinnawala",
+"typ": "przyroda",
+"nazwa": "Pinnawala Elephant Orphanage",
+"nazwa_si": "පින්නවල අලි අනාථාගාරය",
+"miasto": null,
+"miasto_si": null,
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "nanuoya",
+"typ": "stacja",
+"nazwa": "Nanu Oya Railway Station",
+"nazwa_si": "නානුඔය දුම්රිය ස්ථානය",
+"miasto": "Nanu Oya",
+"miasto_si": "නානුඔය",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "gregory",
+"typ": "przyroda",
+"nazwa": "Nuwara Eliya, Gregory Lake Park",
+"nazwa_si": null,
+"miasto": "Nuwara Eliya",
+"miasto_si": "නුවරඑළිය",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "ella_st",
+"typ": "stacja",
+"nazwa": "Ella Railway Station",
+"nazwa_si": "ඇල්ල දුම්රිය ස්ථානය",
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "nine_arch",
+"typ": "zabytek",
+"nazwa": "Nine Arch Bridge",
+"nazwa_si": "ආරුක්කු නමයේ පාලම",
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "little_adam",
+"typ": "przyroda",
+"nazwa": "Little Adam's Peak",
+"nazwa_si": "ලිට්ල් ඇඩම්ස් පීක්",
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "lipton",
+"typ": "przyroda",
+"nazwa": "Lipton's Seat",
+"nazwa_si": "ලිප්ටන් අසුන",
+"miasto": "Haputale",
+"miasto_si": "හපුතලේ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "dambatenne",
+"typ": "zabytek",
+"nazwa": "Dambatenne Tea Factory (Lipton)",
+"nazwa_si": null,
+"miasto": "Haputale",
+"miasto_si": "හපුතලේ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "eth",
+"typ": "przyroda",
+"nazwa": "Elephant Transit Home",
+"nazwa_si": "ඇත් අතුරු සෙවන",
+"miasto": "Udawalawe",
+"miasto_si": "උඩවලව",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "udawalawe",
+"typ": "przyroda",
+"nazwa": "Udawalawe National Park, entrance",
+"nazwa_si": "උඩවලව ජාතික වනෝද්‍යානය",
+"miasto": "Udawalawe",
+"miasto_si": "උඩවලව",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "plaza_mirissa",
+"typ": "plaza",
+"nazwa": "Mirissa Beach",
+"nazwa_si": null,
+"miasto": "Mirissa",
+"miasto_si": "මිරිස්ස",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "coconut",
+"typ": "przyroda",
+"nazwa": "Coconut Tree Hill",
+"nazwa_si": null,
+"miasto": "Mirissa",
+"miasto_si": "මිරිස්ස",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "port_mirissa",
+"typ": "port",
+"nazwa": "Mirissa Fisheries Harbour",
+"nazwa_si": null,
+"miasto": "Mirissa",
+"miasto_si": "මිරිස්ස",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "fort_galle",
+"typ": "zabytek",
+"nazwa": "Galle Fort",
+"nazwa_si": "ගාලු කොටුව",
+"miasto": "Galle",
+"miasto_si": "ගාල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "latarnia_galle",
+"typ": "zabytek",
+"nazwa": "Lighthouse, Galle Fort",
+"nazwa_si": null,
+"miasto": "Galle",
+"miasto_si": "ගාල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "galle_st",
+"typ": "stacja",
+"nazwa": "Galle Railway Station",
+"nazwa_si": "ගාල්ල දුම්රිය ස්ථානය",
+"miasto": "Galle",
+"miasto_si": "ගාල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "fort_st",
+"typ": "stacja",
+"nazwa": "Colombo Fort Railway Station",
+"nazwa_si": "කොළඹ කොටුව දුම්රිය ස්ථානය",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "gangaramaya",
+"typ": "zabytek",
+"nazwa": "Gangaramaya Temple",
+"nazwa_si": "ශ්‍රී ගංගාරාම මහාවිහාරය",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "muzeum",
+"typ": "zabytek",
+"nazwa": "National Museum, Colombo",
+"nazwa_si": "කොළඹ ජාතික කෞතුකාගාරය",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "galle_face",
+"typ": "przyroda",
+"nazwa": "Galle Face Green",
+"nazwa_si": "ගාලු මුවදොර",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "lotus",
+"typ": "zabytek",
+"nazwa": "Lotus Tower",
+"nazwa_si": "නෙළුම් කුළුණ",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "meczet",
+"typ": "zabytek",
+"nazwa": "Red Mosque (Jami Ul-Alfar), Pettah",
+"nazwa_si": "රතු පල්ලිය",
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "pidurangala",
+"typ": "przyroda",
+"nazwa": "Pidurangala",
+"nazwa_si": "පිදුරංගල විහාරය",
+"miasto": "Sigiriya",
+"miasto_si": "සීගිරිය",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "demodara",
+"typ": "stacja",
+"nazwa": "Demodara Railway Station",
+"nazwa_si": "දෙමෝදර දුම්රිය ස්ථානය",
+"miasto": "Demodara",
+"miasto_si": "දෙමෝදර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "ravana",
+"typ": "przyroda",
+"nazwa": "Ravana Falls",
+"nazwa_si": "රාවණා ඇල්ල",
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "adisham",
+"typ": "zabytek",
+"nazwa": "Adisham Bungalow, Haputale",
+"nazwa_si": null,
+"miasto": "Haputale",
+"miasto_si": "හපුතලේ",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "handunugoda",
+"typ": "zabytek",
+"nazwa": "Handunugoda Tea Estate",
+"nazwa_si": null,
+"miasto": null,
+"miasto_si": null,
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "jungle_beach",
+"typ": "plaza",
+"nazwa": "Jungle Beach, Unawatuna",
+"nazwa_si": null,
+"miasto": "Galle",
+"miasto_si": "ගාල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "balaji",
+"typ": "jedzenie",
+"nazwa": "Balaji Dosai, Kandy",
+"nazwa_si": null,
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "empire",
+"typ": "jedzenie",
+"nazwa": "The Empire Cafe, Kandy",
+"nazwa_si": null,
+"miasto": "Kandy",
+"miasto_si": "මහනුවර",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "matey",
+"typ": "jedzenie",
+"nazwa": "Matey Hut, Ella",
+"nazwa_si": null,
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "chill",
+"typ": "jedzenie",
+"nazwa": "Cafe Chill, Ella",
+"nazwa_si": null,
+"miasto": "Ella",
+"miasto_si": "ඇල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "dewmini",
+"typ": "jedzenie",
+"nazwa": "No. 1 Dewmini Roti Shop, Mirissa",
+"nazwa_si": null,
+"miasto": "Mirissa",
+"miasto_si": "මිරිස්ස",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "church",
+"typ": "jedzenie",
+"nazwa": "Church Street Social, Galle",
+"nazwa_si": null,
+"miasto": "Galle",
+"miasto_si": "ගාල්ල",
+"adres": null,
+"telefony": []
+},
+{
+"miejsce": "crab",
+"typ": "jedzenie",
+"nazwa": "Ministry of Crab, Colombo",
+"nazwa_si": null,
+"miasto": "Colombo",
+"miasto_si": "කොළඹ",
+"adres": null,
+"telefony": []
+}
+],
+"kategorie_rozmowek": [
+{
+"id": "podstawy",
+"pl": "Podstawy",
+"en": "Basics"
+},
+{
+"id": "tuktuk",
+"pl": "W tuk-tuku",
+"en": "In a tuk-tuk"
+},
+{
+"id": "zakupy",
+"pl": "Zakupy",
+"en": "Shopping"
+},
+{
+"id": "jedzenie",
+"pl": "Jedzenie i toaleta",
+"en": "Food and toilet"
+},
+{
+"id": "nagle",
+"pl": "Nagłe sytuacje",
+"en": "Emergencies"
+}
+],
+"rozmowki": [
+{
+"id": "czesc",
+"kategoria": "podstawy",
+"pl": "Dzień dobry",
+"en": "Hello",
+"si": {
+"tekst": "ආයුබෝවන්",
+"wymowa_pl": "ajubowan",
+"wymowa_en": "ayubowan"
+},
+"ta": {
+"tekst": "வணக்கம்",
+"wymowa_pl": "wanakkam",
+"wymowa_en": "vanakkam"
+}
+},
+{
+"id": "dziekuje",
+"kategoria": "podstawy",
+"pl": "Dziękuję",
+"en": "Thank you",
+"si": {
+"tekst": "ස්තූතියි",
+"wymowa_pl": "stuutiji",
+"wymowa_en": "sthoothiyi"
+},
+"ta": {
+"tekst": "நன்றி",
+"wymowa_pl": "nandri",
+"wymowa_en": "nandri"
+}
+},
+{
+"id": "tak",
+"kategoria": "podstawy",
+"pl": "Tak",
+"en": "Yes",
+"si": {
+"tekst": "ඔව්",
+"wymowa_pl": "ou",
+"wymowa_en": "ow (as in “oh” + “w”)"
+},
+"ta": {
+"tekst": "ஆமா",
+"wymowa_pl": "aamaa",
+"wymowa_en": "aamaa"
+}
+},
+{
+"id": "nie",
+"kategoria": "podstawy",
+"pl": "Nie",
+"en": "No",
+"si": {
+"tekst": "නැහැ",
+"wymowa_pl": "nahe",
+"wymowa_en": "naeh-hae"
+},
+"ta": {
+"tekst": "இல்லை",
+"wymowa_pl": "illai",
+"wymowa_en": "illai"
+}
+},
+{
+"id": "przepraszam",
+"kategoria": "podstawy",
+"pl": "Przepraszam",
+"en": "Sorry / Excuse me",
+"si": {
+"tekst": "සමාවෙන්න",
+"wymowa_pl": "samaawenna",
+"wymowa_en": "samaavenna"
+},
+"ta": {
+"tekst": "மன்னிக்கவும்",
+"wymowa_pl": "mannikkawum",
+"wymowa_en": "mannikkavum"
+}
+},
+{
+"id": "nie_rozumiem",
+"kategoria": "podstawy",
+"pl": "Nie rozumiem",
+"en": "I don’t understand",
+"si": {
+"tekst": "මට තේරෙන්නේ නෑ",
+"wymowa_pl": "mata teerennee nee",
+"wymowa_en": "mata theerennay nae"
+},
+"ta": {
+"tekst": "எனக்குப் புரியவில்லை",
+"wymowa_pl": "enakku purijawillai",
+"wymowa_en": "enakku puriyavillai"
+}
+},
+{
+"id": "angielski",
+"kategoria": "podstawy",
+"pl": "Czy mówi Pan/Pani po angielsku?",
+"en": "Do you speak English?",
+"si": {
+"tekst": "ඔයා ඉංග්‍රීසි කතා කරනවද?",
+"wymowa_pl": "oja ingriisi kataa karanawada?",
+"wymowa_en": "oya ingreesi kathaa karanavada?"
+},
+"ta": {
+"tekst": "நீங்க இங்கிலீஷ் பேசுவீங்களா?",
+"wymowa_pl": "niinga inglisz peesuwiingalaa?",
+"wymowa_en": "neenga English pesuveengalaa?"
+}
+},
+{
+"id": "prosto",
+"kategoria": "tuktuk",
+"pl": "Prosto",
+"en": "Go straight",
+"si": {
+"tekst": "කෙළින්ම යන්න",
+"wymowa_pl": "kelinma janna",
+"wymowa_en": "kelinma yanna"
+},
+"ta": {
+"tekst": "நேரா போங்க",
+"wymowa_pl": "neeraa poonga",
+"wymowa_en": "neraa ponga"
+}
+},
+{
+"id": "lewo",
+"kategoria": "tuktuk",
+"pl": "W lewo",
+"en": "Turn left",
+"si": {
+"tekst": "වමට හැරෙන්න",
+"wymowa_pl": "wamata herenna",
+"wymowa_en": "vamata haerenna"
+},
+"ta": {
+"tekst": "இடது பக்கம் திரும்புங்கள்",
+"wymowa_pl": "idadu pakkam tirumbungal",
+"wymowa_en": "idadhu pakkam thirumbungal"
+}
+},
+{
+"id": "prawo",
+"kategoria": "tuktuk",
+"pl": "W prawo",
+"en": "Turn right",
+"si": {
+"tekst": "දකුණට හැරෙන්න",
+"wymowa_pl": "dakunata herenna",
+"wymowa_en": "dakunata haerenna"
+},
+"ta": {
+"tekst": "வலது பக்கம் திரும்புங்கள்",
+"wymowa_pl": "waladu pakkam tirumbungal",
+"wymowa_en": "valadhu pakkam thirumbungal"
+}
+},
+{
+"id": "stop",
+"kategoria": "tuktuk",
+"pl": "Proszę się tu zatrzymać",
+"en": "Stop here, please",
+"si": {
+"tekst": "මෙතන නවත්තන්න",
+"wymowa_pl": "metana nawattanna",
+"wymowa_en": "methana navaththanna"
+},
+"ta": {
+"tekst": "நிறுத்துங்கள்",
+"wymowa_pl": "niruttungal",
+"wymowa_en": "niruththungal"
+}
+},
+{
+"id": "ile",
+"kategoria": "zakupy",
+"pl": "Ile to kosztuje?",
+"en": "How much is this?",
+"si": {
+"tekst": "මේක කීයද?",
+"wymowa_pl": "meeka kiijada?",
+"wymowa_en": "meka keeyada?"
+},
+"ta": {
+"tekst": "இது எவ்வளவு?",
+"wymowa_pl": "idu ewwalawu?",
+"wymowa_en": "idhu evvalavu?"
+}
+},
+{
+"id": "drogo",
+"kategoria": "zakupy",
+"pl": "Za drogo, proszę taniej",
+"en": "Too expensive, please lower the price",
+"si": {
+"tekst": "ගණන් වැඩියි",
+"wymowa_pl": "ganan wedii",
+"wymowa_en": "ganan vaediyi"
+},
+"ta": {
+"tekst": "கொஞ்சம் குறைச்சு சொல்லுங்க",
+"wymowa_pl": "kondżam kuraićću sollunga",
+"wymowa_en": "konjam kuraichu sollunga"
+}
+},
+{
+"id": "woda",
+"kategoria": "jedzenie",
+"pl": "Poproszę wodę",
+"en": "Water, please",
+"si": {
+"tekst": "වතුර දෙන්න",
+"wymowa_pl": "watura denna",
+"wymowa_en": "vathura denna"
+},
+"ta": {
+"tekst": "தண்ணீர்",
+"wymowa_pl": "tanniir",
+"wymowa_en": "thanneer"
+}
+},
+{
+"id": "ostre",
+"kategoria": "jedzenie",
+"pl": "Nie za ostre, proszę",
+"en": "Not too spicy, please",
+"si": {
+"tekst": "මේක සැර අඩුවට හදන්න පුළුවන්ද?",
+"wymowa_pl": "meeka sera aduwata hadanna puluwanda?",
+"wymowa_en": "meka saera aduvata hadanna puluvanda?"
+},
+"ta": {
+"tekst": "காரம் இல்லாம",
+"wymowa_pl": "kaaram illaama",
+"wymowa_en": "kaaram illaama"
+}
+},
+{
+"id": "mieso",
+"kategoria": "jedzenie",
+"pl": "Nie jem mięsa ani ryb",
+"en": "I don’t eat meat or fish",
+"si": {
+"tekst": "මම මස් මාළු කන්නෙ නෑ",
+"wymowa_pl": "mama mas maalu kanne nee",
+"wymowa_en": "mama mas maalu kanne nae"
+},
+"ta": null
+},
+{
+"id": "rachunek",
+"kategoria": "jedzenie",
+"pl": "Poproszę rachunek",
+"en": "The bill, please",
+"si": {
+"tekst": "බිල ගේනවද?",
+"wymowa_pl": "bila geenawada?",
+"wymowa_en": "bila genavada?"
+},
+"ta": {
+"tekst": "பில் கொடுங்க",
+"wymowa_pl": "bil kodunga",
+"wymowa_en": "bill kodunga"
+}
+},
+{
+"id": "toaleta",
+"kategoria": "jedzenie",
+"pl": "Gdzie jest toaleta?",
+"en": "Where is the toilet?",
+"si": {
+"tekst": "ටොයිලට් එක කොහෙද?",
+"wymowa_pl": "toilet eka koheda?",
+"wymowa_en": "toilet eka koheda?"
+},
+"ta": {
+"tekst": "கழிவறை எங்கே இருக்கு?",
+"wymowa_pl": "kaliwarai engee irukku?",
+"wymowa_en": "kazhivarai engae irukku?"
+}
+},
+{
+"id": "pomocy",
+"kategoria": "nagle",
+"pl": "Pomocy!",
+"en": "Help!",
+"si": {
+"tekst": "උදව් කරන්න!",
+"wymowa_pl": "udau karanna!",
+"wymowa_en": "udav karanna!"
+},
+"ta": {
+"tekst": "உதவி!",
+"wymowa_pl": "udawi!",
+"wymowa_en": "udhavi!"
+}
+},
+{
+"id": "lekarz",
+"kategoria": "nagle",
+"pl": "Potrzebuję lekarza",
+"en": "I need a doctor",
+"si": {
+"tekst": "මට ඩොක්ටර් කෙනෙක් ඕනෙ",
+"wymowa_pl": "mata doktor kenek oone",
+"wymowa_en": "mata doctor kenek ohnay"
+},
+"ta": {
+"tekst": "எனக்கு டாக்டர் வேணும்",
+"wymowa_pl": "enakku daktar weenum",
+"wymowa_en": "enakku doctor venum"
+}
+},
+{
+"id": "szpital",
+"kategoria": "nagle",
+"pl": "Gdzie jest szpital?",
+"en": "Where is the hospital?",
+"si": {
+"tekst": "ඉස්පිරිතාලේ කොහෙද?",
+"wymowa_pl": "ispiritaalee koheda?",
+"wymowa_en": "ispirithaalay koheda?"
+},
+"ta": {
+"tekst": "மருத்துவமனை எங்கே?",
+"wymowa_pl": "maruttuwamanai engee?",
+"wymowa_en": "maruthuvamanai engae?"
+}
+},
+{
+"id": "policja",
+"kategoria": "nagle",
+"pl": "Proszę wezwać policję",
+"en": "Call the police",
+"si": {
+"tekst": "පොලීසියට කතා කරන්න",
+"wymowa_pl": "poliisijata kataa karanna",
+"wymowa_en": "poleesiyata kathaa karanna"
+},
+"ta": {
+"tekst": "போலீஸ் கூப்பிடுங்க",
+"wymowa_pl": "poliis kuuppidunga",
+"wymowa_en": "police kooppidunga"
+}
+}
+],
+"grupy_numerow": [
+{
+"id": "nagle",
+"pl": "Nagłe sytuacje",
+"en": "Emergencies"
+},
+{
+"id": "pomoc",
+"pl": "Pomoc dla turystów",
+"en": "Help for visitors"
+},
+{
+"id": "hotele",
+"pl": "Hotele",
+"en": "Hotels"
+}
+],
+"numery": [
+{
+"id": "policja",
+"grupa": "nagle",
+"numer": "119",
+"tel": "119",
+"nazwa": {
+"pl": "Policja",
+"en": "Police"
+},
+"opis": {
+"pl": "Działa też 118.",
+"en": "118 also works."
+},
+"potwierdzony": true
+},
+{
+"id": "pogotowie",
+"grupa": "nagle",
+"numer": "1990",
+"tel": "1990",
+"nazwa": {
+"pl": "Pogotowie Suwa Seriya",
+"en": "Suwa Seriya ambulance"
+},
+"opis": {
+"pl": "Bezpłatne, całą dobę, w całym kraju.",
+"en": "Free, 24 hours, nationwide."
+},
+"potwierdzony": true
+},
+{
+"id": "straz",
+"grupa": "nagle",
+"numer": "110",
+"tel": "110",
+"nazwa": {
+"pl": "Straż pożarna",
+"en": "Fire and rescue"
+},
+"opis": {
+"pl": "Brytyjski MSZ podaje 111. W Colombo także +94 11 242 2222.",
+"en": "The UK government lists 111 instead. In Colombo also +94 11 242 2222."
+},
+"potwierdzony": true
+},
+{
+"id": "turystyka",
+"grupa": "pomoc",
+"numer": "1912",
+"tel": "1912",
+"nazwa": {
+"pl": "Infolinia dla turystów",
+"en": "Tourist hotline"
+},
+"opis": {
+"pl": "Sri Lanka Tourism; łączy też z policją turystyczną.",
+"en": "Sri Lanka Tourism; also connects you to the tourist police."
+},
+"potwierdzony": true
+},
+{
+"id": "policja_tur",
+"grupa": "pomoc",
+"numer": "+94 11 242 1052",
+"tel": "+94112421052",
+"nazwa": {
+"pl": "Policja turystyczna, Colombo",
+"en": "Tourist police, Colombo"
+},
+"opis": {
+"pl": "",
+"en": ""
+},
+"potwierdzony": true
+},
+{
+"id": "konsul",
+"grupa": "pomoc",
+"numer": "+91 99109 99477",
+"tel": "+919910999477",
+"nazwa": {
+"pl": "Dyżurny konsul RP",
+"en": "Polish consul on duty"
+},
+"opis": {
+"pl": "Ambasada RP w Nowym Delhi obejmuje też Sri Lankę. Tylko w nagłych sprawach obywateli polskich. E-mail: newdelhi.wk.dyzurny@msz.gov.pl",
+"en": "The Polish Embassy in New Delhi also covers Sri Lanka. For urgent cases involving Polish citizens only. Email: newdelhi.wk.dyzurny@msz.gov.pl"
+},
+"potwierdzony": true
+},
+{
+"id": "pociagi",
+"grupa": "pomoc",
+"numer": "1971",
+"tel": "1971",
+"nazwa": {
+"pl": "Informacja kolejowa",
+"en": "Railway information"
+},
+"opis": {
+"pl": "Z planu wyprawy.",
+"en": "From the trip plan."
+},
+"potwierdzony": true
+},
+{
+"id": "hotel_kandy",
+"grupa": "hotele",
+"numer": "+94 71 562 3715",
+"tel": "+94715623715",
+"nazwa": {
+"pl": "The Grand Hills, Kandy",
+"en": "The Grand Hills, Kandy"
+},
+"opis": {
+"pl": "Drugi numer: +94 76 625 0115. Sprawdźcie w potwierdzeniu, że to ten hotel: obok jest podobny.",
+"en": "Second number: +94 76 625 0115. Check your confirmation that this is the right hotel: there is a similar one nearby."
+},
+"potwierdzony": true
+},
+{
+"id": "hotel_ella",
+"grupa": "hotele",
+"numer": "+94 71 938 3422",
+"tel": "+94719383422",
+"nazwa": {
+"pl": "Solitary Resort, Ella",
+"en": "Solitary Resort, Ella"
+},
+"opis": {
+"pl": "Numer z serwisu Wanderlog, niepotwierdzony na stronie hotelu.",
+"en": "Number from Wanderlog, not confirmed on a hotel website."
+},
+"potwierdzony": false
+},
+{
+"id": "hotel_mirissa",
+"grupa": "hotele",
+"numer": "+94 77 933 2175",
+"tel": "+94779332175",
+"nazwa": {
+"pl": "BeachMirissa, Mirissa",
+"en": "BeachMirissa, Mirissa"
+},
+"opis": {
+"pl": "Drugi numer: +94 76 669 6105.",
+"en": "Second number: +94 76 669 6105."
+},
+"potwierdzony": true
+},
+{
+"id": "hotel_colombo",
+"grupa": "hotele",
+"numer": "+94 11 237 5375",
+"tel": "+94112375375",
+"nazwa": {
+"pl": "Marino Beach, Colombo",
+"en": "Marino Beach, Colombo"
+},
+"opis": {
+"pl": "Dyżurny hotelu: +94 76 466 3493.",
+"en": "Hotel duty officer: +94 76 466 3493."
+},
+"potwierdzony": true
+}
+],
+"pakowanie": [
+{
+"id": "dokumenty",
+"nazwa": {
+"pl": "Dokumenty i pieniądze",
+"en": "Documents and money"
+},
+"pozycje": [
+{
+"id": "p_paszport",
+"pl": "Paszport i jego kopia",
+"en": "Passport and a copy of it"
+},
+{
+"id": "p_eta",
+"pl": "Wydrukowana ETA i karta przyjazdu",
+"en": "Printed ETA and arrival card"
+},
+{
+"id": "p_polisa",
+"pl": "Polisa turystyczna z numerem alarmowym",
+"en": "Travel insurance with its emergency number"
+},
+{
+"id": "p_bilety",
+"pl": "Bilety lotnicze i potwierdzenia hoteli",
+"en": "Flight tickets and hotel confirmations"
+},
+{
+"id": "p_karty",
+"pl": "Karta płatnicza i zapasowa, trzymane osobno",
+"en": "Bank card and a spare, kept separately"
+},
+{
+"id": "p_gotowka",
+"pl": "Gotówka w USD lub EUR do wymiany na rupie",
+"en": "Cash in USD or EUR to exchange for rupees"
+}
+]
+},
+{
+"id": "swiatynie",
+"nazwa": {
+"pl": "Do świątyń",
+"en": "For temples"
+},
+"pozycje": [
+{
+"id": "p_chusta",
+"pl": "Chusta lub sarong na ramiona i kolana",
+"en": "Scarf or sarong for shoulders and knees"
+},
+{
+"id": "p_dlugie",
+"pl": "Lekkie długie spodnie lub spódnica",
+"en": "Light long trousers or skirt"
+},
+{
+"id": "p_skarpety",
+"pl": "Skarpetki na gorące kamienie, bo buty zostają przed wejściem",
+"en": "Socks for hot stone floors, as shoes stay outside"
+},
+{
+"id": "p_sandaly",
+"pl": "Buty łatwe do zdejmowania",
+"en": "Shoes that slip off easily"
+}
+]
+},
+{
+"id": "gory",
+"nazwa": {
+"pl": "W góry: Kandy, Ella, Lipton’s Seat",
+"en": "For the hills: Kandy, Ella, Lipton’s Seat"
+},
+"pozycje": [
+{
+"id": "p_bluza",
+"pl": "Ciepła bluza na noc i świt",
+"en": "Warm layer for nights and dawn"
+},
+{
+"id": "p_kurtka",
+"pl": "Lekka kurtka przeciwdeszczowa",
+"en": "Light rain jacket"
+},
+{
+"id": "p_buty",
+"pl": "Wygodne buty na Sigiriyę i szlaki",
+"en": "Comfortable shoes for Sigiriya and the trails"
+},
+{
+"id": "p_czolowka",
+"pl": "Latarka lub czołówka na wyjazdy przed świtem",
+"en": "Torch or headlamp for pre-dawn starts"
+}
+]
+},
+{
+"id": "plaza",
+"nazwa": {
+"pl": "Na plażę i safari",
+"en": "For the beach and safari"
+},
+"pozycje": [
+{
+"id": "p_stroj",
+"pl": "Strój kąpielowy",
+"en": "Swimwear"
+},
+{
+"id": "p_krem",
+"pl": "Krem z filtrem SPF 50",
+"en": "SPF 50 sunscreen"
+},
+{
+"id": "p_kapelusz",
+"pl": "Kapelusz i okulary przeciwsłoneczne",
+"en": "Hat and sunglasses"
+},
+{
+"id": "p_klapki",
+"pl": "Klapki",
+"en": "Flip-flops"
+},
+{
+"id": "p_worek",
+"pl": "Wodoodporny worek na telefon",
+"en": "Waterproof phone pouch"
+},
+{
+"id": "p_lornetka",
+"pl": "Lornetka na Udawalawe",
+"en": "Binoculars for Udawalawe"
+}
+]
+},
+{
+"id": "apteczka",
+"nazwa": {
+"pl": "Apteczka",
+"en": "First aid"
+},
+"pozycje": [
+{
+"id": "p_repelent",
+"pl": "Repelent na komary (denga)",
+"en": "Mosquito repellent (dengue)"
+},
+{
+"id": "p_leki",
+"pl": "Leki przyjmowane na stałe, w bagażu podręcznym",
+"en": "Regular medication, in hand luggage"
+},
+{
+"id": "p_zoladek",
+"pl": "Elektrolity i leki na biegunkę",
+"en": "Rehydration salts and diarrhoea medicine"
+},
+{
+"id": "p_chorobalok",
+"pl": "Leki na chorobę lokomocyjną: górskie drogi i rejs",
+"en": "Motion sickness tablets: mountain roads and the boat"
+},
+{
+"id": "p_plastry",
+"pl": "Plastry i środek do odkażania",
+"en": "Plasters and antiseptic"
+},
+{
+"id": "p_zel",
+"pl": "Żel do rąk i chusteczki",
+"en": "Hand gel and tissues"
+}
+]
+},
+{
+"id": "elektronika",
+"nazwa": {
+"pl": "Elektronika",
+"en": "Electronics"
+},
+"pozycje": [
+{
+"id": "p_adapter",
+"pl": "Adapter do gniazdek: na Sri Lance jest typ G (brytyjski), 230 V",
+"en": "Plug adapter: Sri Lanka uses type G (British), 230 V"
+},
+{
+"id": "p_powerbank",
+"pl": "Powerbank (tylko w bagażu podręcznym)",
+"en": "Power bank (hand luggage only)"
+},
+{
+"id": "p_ladowarka",
+"pl": "Ładowarka i kable",
+"en": "Charger and cables"
+},
+{
+"id": "p_esim",
+"pl": "eSIM lub karta SIM na miejscu",
+"en": "eSIM or a local SIM card"
+},
+{
+"id": "p_offline",
+"pl": "Aplikacja lub ta strona otwarta raz przed wyjazdem, żeby działała offline",
+"en": "The app or this page opened once before you leave, so that it works offline"
+}
+]
+}
+]
+},KC=Object.fromEntries(X.karty_kierowcy.map(k=>[k.miejsce,k]));
 let L,U,D,P,DAYS;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nm=k=>P[k].nazwa.replace(/ \((w|in the) PDF.*?\)/,'');
 const BASE={h_kandy:'kandy',h_ella:'ella',h_mirissa:'mirissa',h_colombo:'colombo'},CN={kandy:'Kandy',ella:'Ella',mirissa:'Mirissa',colombo:'Colombo'};
 const mkDays=()=>D.dni.map(d=>({...d,key:'dzien-'+d.nr,base:BASE[d.nocleg]||'colombo',wd:new Date(d.data+'T12:00Z').getUTCDay(),dd:+d.data.slice(8),mm:+d.data.slice(5,7)}));
-const SEC=['trasa','jedzenie','polecane','pogoda','ciekawostki','praktyczne'],ALL=[...SEC,...DATA.pl.dni.map(d=>'dzien-'+d.nr)];
+const SEC=['trasa','kierowca','rozmowki','numery','pakowanie','jedzenie','polecane','pogoda','ciekawostki','praktyczne'],ALL=[...SEC,...DATA.pl.dni.map(d=>'dzien-'+d.nr)];
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const TICK=get('sl-ticks',{});let cur='trasa',view=0,tf=Math.floor(Math.random()*DATA.pl.ciekawostki.length);
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -2637,39 +3970,74 @@ const OV=[['h_kandy','Kandy',1,0,-34,'middle',1],['h_ella','Ella',5,32,4,'start'
 function overMap(){const M=window.MAPS;if(!M)return'<p class="note">'+U.nomap+'</p>';const m=M.all[0];
  return `<svg viewBox="0 0 1000 ${m.h}" role="group" aria-label="${U.mapAll}">${base(m,'var(--accent)')}${OV.map(([k,t,n,x,y,a,b])=>{const c=b?`var(--${BASE[k]})`:'var(--ink)',q=m.pt[k];return `<g class="mk" transform="translate(${q})" data-tab="dzien-${n}" tabindex="0" role="button" aria-label="${t||U.airport}, ${U.day} ${n}"><circle r="55" fill="transparent"/><circle r="${b?21:12}" fill="${c}" stroke="var(--card)" stroke-width="6"/><text class="lb${b?'':' s'}" x="${x}" y="${y}" style="text-anchor:${a}">${t||U.airport}</text></g>`}).join('')}</svg>`}
 const NUMc=(s,N)=>`<span class="num${N.o[s.miejsce]?' o':''}" aria-label="${U.mapNo}: ${N.n[s.miejsce]}">${N.n[s.miejsce]}</span>`;
-const stop=(s,N)=>`<li class="stop${TICK[s.id]?' done':''}" data-p="${s.miejsce}"><label class="cb"><input type="checkbox" id="t-${s.id}" data-id="${s.id}" ${TICK[s.id]?'checked':''} aria-label="${U.Done}: ${esc(nm(s.miejsce))}"></label><time>${s.godzina||'–'}</time><div><h4>${esc(nm(s.miejsce))}${s.status==='rekomendacja'?' <span class="tag">'+U.prop+'</span>':''}</h4><p>${esc(s.opis)}</p>${s.uwaga?`<p class="al">${esc(s.uwaga)}</p>`:''}${A(G(s.miejsce),U.map)}</div>${NUMc(s,N)}</li>`;
+const stop=(s,N)=>`<li class="stop${TICK[s.id]?' done':''}" data-p="${s.miejsce}"><label class="cb"><input type="checkbox" id="t-${s.id}" data-id="${s.id}" ${TICK[s.id]?'checked':''} aria-label="${U.Done}: ${esc(nm(s.miejsce))}"></label><time>${s.godzina||'–'}</time><div><h4>${esc(nm(s.miejsce))}${s.status==='rekomendacja'?' <span class="tag">'+U.prop+'</span>':''}</h4><p>${esc(s.opis)}</p>${s.uwaga?`<p class="al">${esc(s.uwaga)}</p>`:''}<div class="act">${A(G(s.miejsce),U.map)}${KC[s.miejsce]?`<button class="lnk" data-card="${s.miejsce}">${U.card}</button>`:''}</div></div>${NUMc(s,N)}</li>`;
 const rec=r=>{const d=byDate(r.dzien);return `<li><h4>${esc(r.tytul)}</h4><p>${esc(r.opis)}</p><div class="lk">${A(G(r.miejsce),U.map)}${d&&d.key!==cur?`<a href="#${d.key}">${U.fits(d.nr,short(d))}</a>`:''}</div></li>`};
 const cnt=d=>[d.punkty.filter(s=>TICK[s.id]).length,d.punkty.length];
 function dayPane(d){const N=NUMS(d),mn=d.punkty.filter(s=>!s.opcjonalne),op=d.punkty.filter(s=>s.opcjonalne),rc=D.polecane.filter(r=>r.dzien===d.data),[a,b]=cnt(d),ms=(window.MAPS||{})[d.dd]||[],i=DAYS.indexOf(d),pv=DAYS[i-1],nx=DAYS[i+1];
  return `<div class="head"><div><p class="sub">${U.day} ${d.nr} · ${d.dzien_tygodnia}, ${d.dd} ${U.mon[d.mm]}</p><h2>${esc(d.tytul)}</h2></div><div class="cnt">${a} ${U.of} ${b} ${U.done} &nbsp;<button class="txt" id="reset">${U.reset}</button></div></div>
  <div class="cols" style="--c:var(--${d.base})"><div class="stick"><div class="map">${dayMap(d)}</div><div class="mbar">${ms.length>1?ms.map((m,j)=>`<button class="btn" data-view="${j}" aria-pressed="${j===view}">${esc(U.view[m.n]||m.n)}</button>`).join(''):''}${dirs(d)}</div><p class="cap">${(ms[view]?.rt.length?U.capL:'')+(ms[view]?.rt.some(r=>r[0]==='r')?U.capR:'')+U.capN}</p></div>
- <div>${d.uwagi.map(u=>`<p class="note">${esc(u)}</p>`).join('')}<ol class="stops">${mn.map(s=>stop(s,N)).join('')}</ol>${op.length?`<h3 class="oh">${U.opt}</h3><ol class="stops">${op.map(s=>stop(s,N)).join('')}</ol>`:''}
- ${d.nocleg?`<h3 class="oh">${U.stay}</h3><div class="box" data-p="${d.nocleg}"><h4>${esc(nm(d.nocleg))}</h4><p class="sub">${esc(P[d.nocleg].adres)}</p><div class="lk">${A(G(d.nocleg),U.map)}${A(P[d.nocleg].link,'Booking')}</div></div>`:''}
+ <div><div class="dwx" id="dwx">${wxDay(d)}</div>${d.uwagi.map(u=>`<p class="note">${esc(u)}</p>`).join('')}<ol class="stops">${mn.map(s=>stop(s,N)).join('')}</ol>${op.length?`<h3 class="oh">${U.opt}</h3><ol class="stops">${op.map(s=>stop(s,N)).join('')}</ol>`:''}
+ ${d.nocleg?`<h3 class="oh">${U.stay}</h3><div class="box" data-p="${d.nocleg}"><h4>${esc(nm(d.nocleg))}</h4><p class="sub">${esc(P[d.nocleg].adres)}</p><div class="lk">${A(G(d.nocleg),U.map)}${A(P[d.nocleg].link,'Booking')}<button class="lnk" data-card="${d.nocleg}">${U.card}</button></div></div>`:''}
  ${rc.length?`<h3 class="oh">${U.recd}</h3><ul class="cards">${rc.map(rec).join('')}</ul>`:''}
  ${d.wersja_z_pdf?`<details><summary>${U.pdf}</summary><p class="sub">${esc(d.wersja_z_pdf)}</p></details>`:''}</div></div>
  <div class="pn">${pv?`<a class="btn" href="#${pv.key}">← ${U.wd[pv.wd]} ${short(pv)}</a>`:'<span></span>'}${nx?`<a class="btn" href="#${nx.key}">${U.wd[nx.wd]} ${short(nx)} →</a>`:''}</div>`}
 const STAY=[['h_kandy','21–24',[1],3],['h_ella','24–26',[1],2],['h_mirissa','26–1',[1,2],6],['h_colombo','1–3',[2],2]];
 const fd=s=>`${s.slice(8,10)}.${s.slice(5,7)}, ${s.slice(11,16)}`;
+const KG={hotel:'hotel',lotnisko:'jazda',stacja:'jazda',jedzenie:'jedzenie'},KCOL={Kandy:'kandy',Peradeniya:'kandy',Sigiriya:'kandy',Dambulla:'kandy',Polonnaruwa:'kandy',Ella:'ella',Demodara:'ella',Haputale:'ella','Nanu Oya':'ella','Nuwara Eliya':'ella',Colombo:'colombo',Mirissa:'mirissa',Galle:'mirissa',Udawalawe:'mirissa'};
+const tick=(i,html)=>`<li${TICK[i]?' class="done"':''}><label><input type="checkbox" id="t-${i}" data-id="${i}" ${TICK[i]?'checked':''}><span>${html}</span></label></li>`;
+function showCard(m){const k=KC[m],q=X.prosba_kierowca,d=$('card');
+ d.innerHTML=`<div class="dk"><button class="x" data-close>${U.close}</button><p class="ask si"><span lang="si">${q.si}</span><span lang="ta">${q.ta}</span></p>${k.nazwa_si?`<p class="n1 si" lang="si">${k.nazwa_si}</p>`:''}<p class="n2" id="ct" lang="en">${esc(k.nazwa)}</p>${k.miasto?`<p class="n3 si"><span lang="si">${k.miasto_si}</span> · ${esc(k.miasto)}</p>`:''}${k.adres?`<p class="n4">${esc(k.adres)}</p>`:''}${k.telefony.map(x=>`<a class="tel" href="tel:${x}">${x}</a>`).join('')}</div>`;
+ d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
+const offBox=()=>`<div class="box" style="margin-bottom:14px"><h3>${U.offT}</h3>${IN_APP?`<p>${U.offA}</p>`:`<ol style="margin:0;padding-left:20px">${U.offP.map(x=>`<li>${x}</li>`).join('')}</ol><p class="sub">${U.offN}</p>`}</div>`;
 const PANE={
+ kierowca:()=>`<h2>${U.sec.kierowca}</h2><p class="lead">${U.kL}</p>${['hotel','jazda','miejsca','jedzenie'].map(g=>`<h3 class="oh">${U.kg[g]}</h3><div class="cards">${X.karty_kierowcy.filter(k=>(KG[k.typ]||'miejsca')===g).map(k=>`<button class="kc" data-card="${k.miejsce}" style="--c:var(--${KCOL[k.miasto]||'colombo'})"><b>${esc(k.nazwa)}</b>${k.nazwa_si?`<span class="si" lang="si">${k.nazwa_si}</span>`:k.miasto_si?`<span class="si"><span lang="si">${k.miasto_si}</span> · ${esc(k.miasto)}</span>`:''}</button>`).join('')}</div>`).join('')}`,
+ rozmowki:()=>`<h2>${U.sec.rozmowki}</h2><p class="lead">${U.rL}</p>${X.kategorie_rozmowek.map(c=>`<h3 class="oh">${c[L]}</h3><ul class="ph">${X.rozmowki.filter(z=>z.kategoria===c.id).map(z=>`<li><span class="say">${esc(z[L])}</span>${['si','ta'].map(j=>z[j]?`<span><small>${U[j+'L']}</small><span class="si" lang="${j}">${z[j].tekst}</span><span>${esc(z[j]['wymowa_'+L])}</span></span>`:'').join('')}</li>`).join('')}</ul>`).join('')}`,
+ numery:()=>`<h2>${U.sec.numery}</h2><p class="lead">${U.nL}</p>${X.grupy_numerow.map(g=>`<h3 class="oh">${g[L]}</h3><ul class="nr">${X.numery.filter(n=>n.grupa===g.id).map(n=>`<li${g.id==='nagle'?' class="hot"':''}><h4>${esc(n.nazwa[L])}${n.potwierdzony?'':` <span class="tag w">${U.unc}</span>`}</h4><a class="tel" href="tel:${n.tel}">${n.numer}</a>${n.opis[L]?`<p class="sub">${esc(n.opis[L])}</p>`:''}</li>`).join('')}</ul>`).join('')}`,
+ pakowanie:()=>{const a=X.pakowanie.flatMap(g=>g.pozycje);return `<div class="head" style="margin-bottom:0"><h2>${U.sec.pakowanie}</h2><div class="cnt" style="white-space:nowrap">${a.filter(p=>TICK[p.id]).length} ${U.of} ${a.length} &nbsp;<button class="txt" id="reset">${U.reset}</button></div></div><p class="lead">${U.pL}</p><div class="cards">${X.pakowanie.map(g=>`<div class="box"><h3>${esc(g.nazwa[L])}</h3><ul class="todo">${g.pozycje.map(p=>tick(p.id,`<p>${esc(p[L])}</p>`)).join('')}</ul></div>`).join('')}</div>`},
  trasa:()=>`<div class="cols over"><div><div class="map">${overMap()}</div><p class="cap">${U.capAll}</p></div>
  <div><h2 style="margin-bottom:14px">${U.bases}</h2><ul class="stay">${STAY.map(([k,d,m,n])=>{const q=P[k];return `<li style="--c:var(--${BASE[k]})"><div class="dt"><b>${d}</b>${m.map(x=>U.ms[x]).join('/')}</div><div><h4>${CN[BASE[k]]}: ${esc(nm(k).replace(/, Kandy$/,''))}</h4><p class="sub">${U.noc(n)} · ${esc(q.adres)}${q.check_in?` · ${U.inout(q.check_in,q.check_out)}`:''}${q.telefon?` · ${U.tel} ${esc(q.telefon)}`:''}</p>${q.uwaga?`<p class="tag w" style="margin-top:6px;white-space:normal">${esc(q.uwaga)}</p>`:''}<div class="lk">${A(G(k),U.map)}${A(q.link,'Booking')}</div></div></li>`}).join('')}</ul>
  <h3 class="oh">${U.fl}</h3><div class="fl">${D.loty.map(f=>`<div><b>${f.z} → ${f.do}<br>${f.nr}</b><span>${U.dep} ${fd(f.wylot)}<br>${U.arr} ${fd(f.przylot)}</span></div>`).join('')}</div><p class="cap">${U.local}</p></div></div>`,
- jedzenie:()=>`<h2>${U.sec[1]}</h2><p class="lead">${U.foodL}</p><ul class="cards">${D.jedzenie.map(f=>`<li><h4>${esc(nm(f.miejsce))}</h4><p>${esc(f.opis)}</p>${f.zrodlo_rok<2025?`<div><span class="tag w">${U.old(f.zrodlo_rok)}</span></div>`:''}${A(G(f.miejsce),U.map)}</li>`).join('')}</ul>`,
- polecane:()=>`<h2>${U.sec[2]}</h2><p class="lead">${U.recL}</p><ul class="cards">${D.polecane.map(rec).join('')}</ul>`,
- pogoda:()=>`<h2>${U.sec[3]}</h2><p class="lead">${U.wxL}</p><div class="wx">${D.klimat_styczen.map(k=>`<div class="box" style="--c:var(--${k.miejsce.toLowerCase()})"><h4>${k.miejsce}</h4><div class="big">${k.max_c}°C</div><p class="sub">${U.wday}${k.min_c?`, ${k.min_c}°C ${U.wnight}`:''}</p>${k.dni_z_deszczem?`<p>${U.rain}: ${k.dni_z_deszczem}</p>`:''}${k.opad_mm?`<p>${U.mm(k.opad_mm)}</p>`:''}${k.morze_c?`<p>${U.sea}: ${k.morze_c}°C</p>`:''}${k.uwaga?`<p class="sub">${esc(k.uwaga)}</p>`:''}${A('https://www.google.com/search?q='+encodeURIComponent(U.wq+' '+k.miejsce+' Sri Lanka'),U.fc)}</div>`).join('')}</div><p class="lead" style="margin-top:16px">${U.warn} ${A('https://meteo.gov.lk','meteo.gov.lk')} ${U.and} ${A('https://nbro.gov.lk','nbro.gov.lk')}.</p>`,
+ jedzenie:()=>`<h2>${U.sec.jedzenie}</h2><p class="lead">${U.foodL}</p><ul class="cards">${D.jedzenie.map(f=>`<li><h4>${esc(nm(f.miejsce))}</h4><p>${esc(f.opis)}</p>${f.zrodlo_rok<2025?`<div><span class="tag w">${U.old(f.zrodlo_rok)}</span></div>`:''}${A(G(f.miejsce),U.map)}</li>`).join('')}</ul>`,
+ polecane:()=>`<h2>${U.sec.polecane}</h2><p class="lead">${U.recL}</p><ul class="cards">${D.polecane.map(rec).join('')}</ul>`,
+ pogoda:()=>`<h2>${U.sec.pogoda}</h2>${wxHead()}<div id="wx">${wxPlaces()}</div><h3 style="margin:22px 0 4px">${U.wTyp}</h3><p class="lead">${U.wxL}</p><div class="wx">${D.klimat_styczen.map(k=>`<div class="box" style="--c:var(--${k.miejsce.toLowerCase()})"><h4>${k.miejsce}</h4><div class="big">${k.max_c}°C</div><p class="sub">${U.wday}${k.min_c?`, ${k.min_c}°C ${U.wnight}`:''}</p>${k.dni_z_deszczem?`<p>${U.rain}: ${k.dni_z_deszczem}</p>`:''}${k.opad_mm?`<p>${U.mm(k.opad_mm)}</p>`:''}${k.morze_c?`<p>${U.sea}: ${k.morze_c}°C</p>`:''}${k.uwaga?`<p class="sub">${esc(k.uwaga)}</p>`:''}${A('https://www.google.com/search?q='+encodeURIComponent(U.wq+' '+k.miejsce+' Sri Lanka'),U.fc)}</div>`).join('')}</div><p class="lead" style="margin-top:16px">${U.warn} ${A('https://meteo.gov.lk','meteo.gov.lk')} ${U.and} ${A('https://nbro.gov.lk','nbro.gov.lk')}.<br>${U.wSrc} ${A('https://open-meteo.com/','Open-Meteo.com')} (CC BY 4.0).</p>`,
  ciekawostki:()=>`<div class="feat"><p>${U.did}</p><p class="big">${esc(D.ciekawostki[tf])}</p><button id="next">${U.next}</button></div><ul class="cards">${D.ciekawostki.map(x=>`<li><p>${esc(x)}</p></li>`).join('')}</ul>`,
- praktyczne:()=>`<h2 style="margin-bottom:16px">${U.sec[5]}</h2><div class="cols"><div class="box"><h3>${U.todo}</h3><ul class="todo">${D.zalatwic.map((z,i)=>`<li${TICK['z'+i]?' class="done"':''}><label><input type="checkbox" id="t-z${i}" data-id="z${i}" ${TICK['z'+i]?'checked':''}><span><span class="tag w">${esc(z.kiedy)}</span><p>${esc(z.co)}</p></span></label></li>`).join('')}</ul></div><div class="box"><h3>${U.know}</h3><ul>${D.praktyczne.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><details style="margin-top:14px"><summary>${U.src}</summary><ul class="cards">${D.zrodla.map(z=>`<li>${A(z.url,z.temat)}</li>`).join('')}</ul></details>`};
-function tabs(){$('secs').innerHTML=SEC.map((k,i)=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-controls="pane" aria-selected="${k===cur}">${U.sec[i]}</button>`).join('');
+ praktyczne:()=>`<h2 style="margin-bottom:16px">${U.sec.praktyczne}</h2>${offBox()}<div class="cols"><div class="box"><h3>${U.todo}</h3><ul class="todo">${D.zalatwic.map((z,i)=>`<li${TICK['z'+i]?' class="done"':''}><label><input type="checkbox" id="t-z${i}" data-id="z${i}" ${TICK['z'+i]?'checked':''}><span><span class="tag w">${esc(z.kiedy)}</span><p>${esc(z.co)}</p></span></label></li>`).join('')}</ul></div><div class="box"><h3>${U.know}</h3><ul>${D.praktyczne.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><details style="margin-top:14px"><summary>${U.src}</summary><ul class="cards">${D.zrodla.map(z=>`<li>${A(z.url,z.temat)}</li>`).join('')}</ul></details>`};
+// Pogoda na żywo z Open-Meteo (bez klucza). Ostatnie dane zostają w telefonie w sl-wx. Na claude.ai strona nie może niczego pobierać.
+const WXON=!/claude/.test(location.hostname)&&window.top===window,WXP={kandy:[7.29,80.63],ella:[6.87,81.05],mirissa:[5.95,80.46],colombo:[6.93,79.85]},WK=Object.keys(WXP);
+let WX=get('sl-wx',null),wxBusy=0,wxFail=0,wxTry=0;
+const slDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const wmo=c=>c<2?'sun':c<3?'part':c<45?'cloud':c<50?'fog':c<60?'driz':c===65||c===67||c===82?'heavy':c>=95?'storm':c<83?'rain':'cloud';
+const CLOUD='<path d="M15 38a9 9 0 0 1 1-18 13 13 0 0 1 25 3 8 8 0 0 1-1 15z" fill="#8fa3b5"/>',SUN=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#f5a623"/>`,DROP=n=>[17,26,35].slice(0,n).map(x=>`<path d="M${x} 41l-3 6" stroke="#2f7fd6" stroke-width="3" stroke-linecap="round"/>`).join('');
+const MOON=(x,y,q)=>`<path transform="translate(${x} ${y}) scale(${q/12})" d="M4-12a12 12 0 1 0 8 15A10 10 0 0 1 4-12z" fill="#d9a441"/>`;
+const wic=(k,n)=>`<svg viewBox="0 0 52 52" aria-hidden="true">${{sun:n?MOON(26,26,18):SUN(26,26,12)+[0,45,90,135,180,225,270,315].map(a=>`<path d="M26 5v5" transform="rotate(${a} 26 26)" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/>`).join(''),part:(n?MOON:SUN)(35,18,11)+CLOUD,cloud:CLOUD,fog:CLOUD+'<path d="M10 44h32" stroke="#8fa3b5" stroke-width="3" stroke-linecap="round"/>',driz:CLOUD+DROP(2),rain:CLOUD+DROP(3),heavy:CLOUD+DROP(3),storm:CLOUD+'<path d="M27 34l-7 9h6l-2 8 9-11h-6l3-6z" fill="#f5a623"/>'}[k]}</svg>`;
+const wxT=()=>{const t=new Date(WX.t),z=n=>String(n).padStart(2,'0'),h=z(t.getHours())+':'+z(t.getMinutes());return t.toDateString()===new Date().toDateString()?U.wTd+', '+h:`${z(t.getDate())}.${z(t.getMonth()+1)}, ${h}`};
+const wxMsg=()=>!WXON?U.wA:wxBusy?U.wLoad:wxFail&&navigator.onLine?U.wErr(WX&&wxT()):WX?(wxFail||!navigator.onLine?U.wOff:U.wUp)(wxT()):wxFail||!navigator.onLine?U.wNone:U.wLoad;
+const wxHead=()=>`<div class="wxs"><p id="wxm" role="status">${wxMsg()}</p>${WXON?`<button class="btn" id="wxr">${U.wRef}</button>`:''}</div>${slDay()<'2027-01-06'&&WXON?`<p class="lead">${U.wFrom}</p>`:''}`;
+const wxPlaces=()=>{if(!WXON||!WX)return'';const td=slDay();return `<h3 style="margin:0 0 10px">${U.wT}</h3><div class="wx">${WK.map(k=>{const w=WX.p[k],c=w.c,g=wmo(c.k),fresh=c.t.slice(0,10)===td;
+ return `<div class="box" style="--c:var(--${k})"><h4>${CN[k]}</h4><div class="now">${wic(g,c.n)}<div class="big">${c.v}°C</div></div><p>${U.wmo[g]}. ${U.wFeel(c.f)}.</p><p class="sub">${U.wAt((fresh?'':c.t.slice(8,10)+'.'+c.t.slice(5,7)+', ')+c.t.slice(11,16))}</p><ul class="fc">${w.d.filter(d=>d[0]>=td).slice(0,7).map(d=>{const q=new Date(d[0]+'T12:00Z'),m=wmo(d[1]);return `<li><span>${U.wd[q.getUTCDay()]} ${q.getUTCDate()}</span><span role="img" aria-label="${U.wmo[m]}">${wic(m)}</span><span class="sub">${d[4]==null?'':U.wP(d[4])}</span><b>${d[2]}° / ${d[3]}°</b></li>`}).join('')}</ul></div>`}).join('')}</div>`};
+const wxDay=d=>{const f=WXON&&WX&&d.data>=slDay()&&WX.p[d.base].d.find(x=>x[0]===d.data),c=CN[d.base];
+ if(f){const g=wmo(f[1]);return wic(g)+`<p>${U.wDay(c,f[2],f[3])}<small>${U.wmo[g]}${f[4]==null?'':', '+U.wP(f[4])}. ${U.wFc(wxT())}</small></p>`}
+ const k=D.klimat_styczen.find(k=>k.miejsce===c);return `<p>${U.wTypD(c,k.max_c)}<small>${U.wTypN}</small></p>`};
+function wxPaint(){const a=$('wxm'),b=$('wx'),c=$('dwx');if(a)a.textContent=wxMsg();if(b)b.innerHTML=wxPlaces();if(c)c.innerHTML=wxDay(day(cur))}
+async function wxGet(force){if(!WXON||wxBusy)return;const n=Date.now();if(!force&&(WX&&n-WX.t<9e5&&n>=WX.t||n-wxTry<6e4))return;
+ if(!navigator.onLine){wxFail=1;return wxPaint()}
+ wxBusy=1;wxTry=n;wxPaint();const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+ try{const q=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WK.map(k=>WXP[k][0])}&longitude=${WK.map(k=>WXP[k][1])}&current=temperature_2m,apparent_temperature,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FColombo&forecast_days=16`,{cache:'no-store',referrerPolicy:'no-referrer',signal:ac.signal});
+  if(!q.ok)throw Error(q.status);const j=await q.json(),R=x=>{if(typeof x!=='number'||!isFinite(x))throw Error('dane');return Math.round(x)},T=(x,m)=>{if(!m.test(x))throw Error('dane');return x},p={};
+  WK.forEach((k,i)=>{const o=j[i],y=o.daily;p[k]={c:{t:T(o.current.time,/^\d{4}-\d\d-\d\dT\d\d:\d\d$/),v:R(o.current.temperature_2m),f:R(o.current.apparent_temperature),k:R(o.current.weather_code),n:o.current.is_day===0},
+   d:y.time.flatMap((t,n)=>y.temperature_2m_max[n]==null||y.temperature_2m_min[n]==null||y.weather_code[n]==null?[]:[[T(t,/^\d{4}-\d\d-\d\d$/),R(y.weather_code[n]),R(y.temperature_2m_max[n]),R(y.temperature_2m_min[n]),y.precipitation_probability_max[n]==null?null:R(y.precipitation_probability_max[n])]])}});
+  WX={t:Date.now(),p};wxFail=0;set('sl-wx',WX)}catch(e){wxFail=1}finally{clearTimeout(to);wxBusy=0;wxPaint()}}
+function tabs(){$('secs').innerHTML=SEC.map(k=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-controls="pane" aria-selected="${k===cur}">${U.sec[k]}</button>`).join('');
  $('days').innerHTML=DAYS.map(d=>{const[a,b]=cnt(d);return `<button role="tab" id="tab-${d.key}" data-tab="${d.key}" aria-controls="pane" aria-selected="${d.key===cur}" class="${a===b?'full':''}" style="--c:var(--${d.base})" aria-label="${d.dzien_tygodnia}, ${d.dd} ${U.mon[d.mm]}: ${esc(d.tytul)}, ${a} ${U.of} ${b}"><small>${U.wd[d.wd]}</small><b>${d.dd}</b></button>`}).join('')}
 function render(){const x=[$('secs').scrollLeft,$('days').scrollLeft];tabs();$('secs').scrollLeft=x[0];$('days').scrollLeft=x[1];
  const b=$('tab-'+cur),r=b.parentElement;if(b.offsetLeft<r.scrollLeft+r.offsetLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.offsetLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-r.clientWidth/2+30;
  const d=day(cur);$('pane').setAttribute('aria-labelledby','tab-'+cur);$('pane').innerHTML=d?dayPane(d):PANE[cur]()}
 function go(k,push){if(!ALL.includes(k))k='trasa';const ch=k!==cur;cur=k;if(ch)view=0;render();if(push)try{history.replaceState(null,'','#'+L+'-'+k)}catch(e){location.hash=L+'-'+k}
  const n=document.querySelector('.nav'),y=n.previousElementSibling.offsetHeight;if(ch&&scrollY>y)scrollTo(0,y)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-view],[data-go],[data-th],[data-lang],a[href^="#"],#next,#reset');if(!t)return;
- if(t.dataset.tab)go(t.dataset.tab,1);else if(t.dataset.view){view=+t.dataset.view;render()}else if(t.dataset.th)theme(t.dataset.th);else if(t.dataset.lang){lang(t.dataset.lang);go(cur,1)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-card],[data-close],[data-tab],[data-view],[data-go],[data-th],[data-lang],a[href^="#"],#next,#reset,#wxr');if(!t)return;
+ if(t.dataset.card)showCard(t.dataset.card);else if('close' in t.dataset)$('card').close();else if(t.dataset.tab)go(t.dataset.tab,1);else if(t.dataset.view){view=+t.dataset.view;render()}else if(t.dataset.th)theme(t.dataset.th);else if(t.dataset.lang){lang(t.dataset.lang);go(cur,1)}
  else if(t.dataset.go){const l=document.querySelector(`.stop[data-p="${t.dataset.go}"]`)||document.querySelector(`.box[data-p="${t.dataset.go}"]`);if(l){l.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit')}}
- else if(t.id==='next'){tf=(tf+1)%D.ciekawostki.length;render();$('next').focus()}else if(t.id==='reset'){day(cur).punkty.forEach(s=>delete TICK[s.id]);set('sl-ticks',TICK);render()}
+ else if(t.id==='wxr')wxGet(1);else if(t.id==='next'){tf=(tf+1)%D.ciekawostki.length;render();$('next').focus()}else if(t.id==='reset'){(cur==='pakowanie'?X.pakowanie.flatMap(g=>g.pozycje):day(cur).punkty).forEach(s=>delete TICK[s.id]);set('sl-ticks',TICK);render()}
  else{e.preventDefault();go(t.getAttribute('href').slice(1),1);scrollTo(0,document.querySelector('.hero').offsetHeight)}});
 document.addEventListener('keydown',e=>{const m=e.target.closest?.('.mk');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
  if(e.target.role==='tab'||e.target.getAttribute?.('role')==='tab')if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go(ALL[(ALL.indexOf(cur)+(e.key==='ArrowRight'?1:ALL.length-1))%ALL.length],1);$('tab-'+cur).focus()}});
@@ -2680,12 +4048,18 @@ addEventListener('hashchange',()=>{const h=parse();if(h.l&&h.l!==L)lang(h.l);go(
 function lang(l,save=1){L=l;U=UI[l];D=DATA[l];P=Object.fromEntries(D.miejsca.map(p=>[p.id,p]));DAYS=mkDays();document.documentElement.lang=l;
  for(const [i,k] of [['when','when'],['foot','foot'],['attr','attr'],['thL','light'],['thD','dark']])$(i).textContent=U[k];$('thG').setAttribute('aria-label',U.theme);$('nav').setAttribute('aria-label',U.nav);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- const n=Math.round((Date.parse('2027-01-21')-Date.parse(today))/864e5),d=byDate(today);$('count').textContent=n>0?U.count(n):d?U.dayOf(d.nr):U.over;if(save)set('sl-lang',l)}
+ const n=Math.round((Date.parse('2027-01-21')-Date.parse(today))/864e5),d=byDate(today);$('count').textContent=n>0?U.count(n):d?U.dayOf(d.nr):U.over;$('off').textContent=U.offOk;$('updt').textContent=U.upd;$('updb').textContent=U.ref;if(save)set('sl-lang',l)}
 function theme(t,save=1){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));if(save)set('sl-theme',t)}
 theme(get('sl-theme',0)||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),0);
 $('tr').innerHTML=[470,548,626].map(x=>`<g transform="translate(${x} 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/>${[8,24,40,56].map(w=>`<rect x="${w}" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/>`).join('')}</g>`).join('');
 {const h=parse(),s=get('sl-lang',0);lang(h.l||(UI[s]?s:(navigator.language||'').startsWith('pl')?'pl':'en'),0);cur=ALL.includes(h.k)?h.k:byDate(today)?.key||'trasa'}
 render();
+wxGet();addEventListener('online',()=>{wxTry=0;wxGet()});addEventListener('offline',wxPaint);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxGet()});setInterval(()=>{if(!document.hidden)wxGet()},3e5);
+// Zakres ./sri-lanka obejmuje tylko tę stronę, więc nie rusza sw.js strony krakow.html.
+// Offline: sri-lanka-sw.js zapisuje wszystkie pliki strony. Na claude.ai przeglądarka tego nie pozwala.
+if(!IN_APP){const had=!!navigator.serviceWorker.controller;$('updb').addEventListener('click',()=>location.reload());
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('upd').hidden=false});
+ navigator.serviceWorker.register('sri-lanka-sw.js',{scope:'./sri-lanka'}).then(()=>navigator.serviceWorker.ready).then(()=>{$('off').hidden=false;navigator.storage?.persist?.().catch(()=>{})}).catch(()=>{})}
 }
 </script>
 </body>
