@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9525b">
+<title>Sri Lanka 2027</title>
+<meta name="claude:search" content="Po polsku i po angielsku. Plan wyprawy na Sri Lankę, 21 stycznia – 3 lutego 2027, dzień po dniu. Każdy dzień ma mapę, godziny i punkty do odhaczania; osobno są mapa całej trasy, noclegi, loty, jedzenie, polecane miejsca, pogoda, ciekawostki i lista spraw. Kolorowy nagłówek z zachodem słońca, Lwią Skałą i pociągiem na moście. Trip itinerary, travel planner, przewodnik.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Układ jak w "Dublinie": nagłówek, przyklejone zakładki, dzień z odhaczaniem. Kolory i obrazek z aplikacji na iPhone'a. */
+:root{color-scheme:light;--bg:#fff8ec;--card:#fff;--ink:#2b1a1c;--muted:#6f5a58;--line:#eeddc6;--accent:#c2363f;--on:#fff;
+ --kandy:#9a3540;--ella:#1c7259;--mirissa:#1c5cb8;--colombo:#a4530d;
+ --ok:#1c6b4f;--okbg:#dcf0e6;--warn:#8a5200;--warnbg:#fdebc8;
+ --sea:#bfe0ea;--land:#fbf1dc;--forest:#d9e8c4;--beach:#f6d98f;--water:#9fcfdf;--mroad:#e2a25a;--road:#e8c391;--road2:#e6d3b3;--rail:#8d7b78;--mt:#4d3a38}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1016;--card:#281a21;--ink:#fbeedd;--muted:#c0a8a2;--line:#45303a;--accent:#ff9a6b;--on:#1b1016;
+ --kandy:#f0919a;--ella:#74cfae;--mirissa:#8dbbff;--colombo:#f5b26e;
+ --ok:#8fdcb9;--okbg:#17382c;--warn:#f7c775;--warnbg:#432d10;
+ --sea:#143243;--land:#33262a;--forest:#2b3a2c;--beach:#6a5630;--water:#1f5066;--mroad:#a5703a;--road:#7a5a3e;--road2:#554036;--rail:#9c8a88;--mt:#ecd9cb}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Baloo 2",Figtree,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h4{font:600 17px/1.3 Figtree,system-ui,sans-serif;margin:0}
+p{margin:0}a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+.hero{position:relative;height:clamp(300px,38vw,400px);overflow:hidden;background:#f99f3f}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:flex;justify-content:space-between;align-items:start;gap:12px;padding-top:22px;color:#fff}
+.hero h1,.hero p{white-space:nowrap}.hero h1{font-size:clamp(42px,7vw,64px);line-height:1;text-shadow:0 2px 10px #7a1f3a66}
+.hero p{font-weight:600;font-size:17px;text-shadow:0 1px 6px #7a1f3a99}
+.pill{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;background:#5a1b2bd9;font-weight:600;font-size:15px}
+.ctl{display:flex;gap:8px;flex:none}.flag{width:21px;height:14px;border-radius:2px;margin-right:7px;flex:none}.seg button{display:inline-flex;align-items:center}
+.seg{display:inline-flex;background:#5a1b2bd9;border-radius:99px;padding:3px;flex:none}
+.seg button{border:0;background:none;color:#fff;min-height:40px;padding:0 13px;border-radius:99px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff3d2;color:#5a1b2b}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}.row::-webkit-scrollbar{display:none}
+.row button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:44px}
+.dn button{width:50px;padding:4px 0 5px;line-height:1.1;display:grid;justify-items:center;color:var(--c);position:relative}
+.dn small{font-size:13px;font-weight:500}.dn b{font:700 20px/1 "Baloo 2",Figtree,sans-serif}
+.dn .full::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:9px;background:currentColor}
+.sec{margin-top:4px}.sec button{padding:0 14px;font-weight:600;font-size:15px;border-radius:99px}
+.row button[aria-selected=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--bg)}
+main{padding-block:24px 40px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px;margin-bottom:16px}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px;margin:0 0 10px}
+.sub{color:var(--muted)}.cnt{color:var(--muted);font-size:15px;white-space:nowrap}
+.txt{border:0;background:none;text-decoration:underline;color:var(--muted);min-height:44px;padding:0;font-size:15px}
+.cols{display:grid;gap:22px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.stick{position:sticky;top:140px}.over{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.map{border-radius:16px;overflow:hidden;background:var(--sea);border:1px solid var(--line)}.map svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:500}
+.stops{list-style:none;margin:0;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stop{display:grid;grid-template-columns:44px 50px minmax(0,1fr) auto;gap:4px;padding:13px 0;border-bottom:1px solid var(--line);scroll-margin-top:150px}.stop:last-child{border:0}
+.cb{display:grid;place-items:start;min-height:44px;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--muted);border-radius:9px;background:var(--card);display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]::before{content:"";width:13px;height:7px;border:solid var(--card);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+input:checked{background:var(--c,var(--ok));border-color:var(--c,var(--ok))}input:checked::before{opacity:1}
+time{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums;padding-top:1px}
+.stop p{font-size:16px}.stop .al{font-size:15px;color:var(--muted);margin-top:3px}.stop a{font-size:15px;display:inline-block;padding-block:6px}
+.done h4,.done p{text-decoration:line-through;color:var(--muted)}
+.num{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--c);color:var(--bg);font-weight:700;font-size:14px}.num.o{background:none;color:var(--c);border:2px dashed var(--c)}
+.hit{animation:h 1.6s}@keyframes h{0%,60%{background:var(--warnbg)}}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--okbg);color:var(--ok);vertical-align:1px}
+.tag.w{background:var(--warnbg);color:var(--warn);margin:0}
+.oh{margin:22px 0 10px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.cards li,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:5px;align-content:start}
+.cards a,.box a{padding-block:4px;font-size:15px;width:fit-content}
+.lead{color:var(--muted);max-width:66ch;margin:8px 0 18px}
+.stay{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.stay li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dt{background:var(--c);color:var(--bg);border-radius:12px;display:grid;place-content:center;text-align:center;font-weight:600;font-size:14px;line-height:1.2;padding:6px 0}.dt b{font:700 21px/1.1 "Baloo 2",Figtree,sans-serif;display:block}
+.lk{display:flex;flex-wrap:wrap;gap:0 16px}.lk a{padding-block:8px;font-size:15px}
+.fl{display:grid;gap:10px;margin-top:10px}.fl div{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.fl span{color:var(--muted);font-size:15px;text-align:right}
+.feat{background:#8f2f45;color:#fff3d2;border-radius:20px;padding:26px;display:grid;gap:16px;margin-bottom:14px}.feat .big{font-size:clamp(22px,3vw,30px);line-height:1.25;max-width:34ch;min-height:4.9em}
+.feat button{justify-self:start;border:0;background:#fff3d2;color:#5a1b2b;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.wx .box{border-top:8px solid var(--c)}.wx .big{font-size:46px;color:var(--c)}
+.todo{list-style:none;margin:0;padding:0}.todo li{border-top:1px solid var(--line)}.todo li:first-child{border:0}
+.todo label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:11px 0;cursor:pointer}
+.box ul{margin:0;padding-left:20px;display:grid;gap:8px}.box .todo{padding:0;gap:0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+footer{border-top:1px solid var(--line);padding-block:20px 50px;color:var(--muted);font-size:14px}
+svg .wat{fill:var(--water)}svg .lin{fill:none;stroke-linejoin:round;stroke-linecap:round}
+svg .tw{font:500 25px Figtree,system-ui,sans-serif;fill:var(--mt);stroke:var(--land);stroke-width:6px;paint-order:stroke;opacity:.85}
+svg .mk{cursor:pointer}svg .mk .z{transform:scale(.8)}svg .mk text{font:700 40px Figtree,system-ui,sans-serif;text-anchor:middle}
+svg .lb{font:700 29px Figtree,system-ui,sans-serif;fill:var(--ink);stroke:var(--land);stroke-width:8px;paint-order:stroke}svg .lb.s{font-weight:600;font-size:25px}
+svg .mk:focus-visible{outline:none}svg .mk:focus-visible circle{stroke:var(--ink);stroke-width:9px}
+@media(max-width:640px){.stops{padding-inline:12px}.stop{grid-template-columns:36px 46px minmax(0,1fr) auto}
+ svg .tw{font-size:35px;stroke-width:8px}svg .mk .z{transform:scale(1.05)}svg .lb{font-size:41px}svg .lb.s{font-size:35px}
+ .hero h1{font-size:40px}.hero p{font-size:16px}.hero .wrap{padding-top:16px}.ctl{position:absolute;right:16px;top:12px;flex-direction:column;align-items:end;gap:6px}.seg button{padding:0 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e84f5f"/><stop offset=".62" stop-color="#f99f3f"/><stop offset="1" stop-color="#fdc468"/></linearGradient>
+<pattern id="arch" width="82" height="110" patternUnits="userSpaceOnUse" x="600" y="306"><path d="M0 0h82v110H0z" fill="#d9a273"/><path d="M11 110V44a30 30 0 0 1 60 0v66z" fill="#2f7f6b"/></pattern>
+<g id="palm" fill="none" stroke="#0f3f35" stroke-linecap="round"><path d="M0 0C4-70 14-120 32-160" stroke-width="9"/><g fill="#0f3f35" stroke="none" transform="translate(32 -160)"><path id="lf" d="M0 0C22-26 56-24 78 8 52-8 26-6 0 0z"/><use href="#lf" transform="rotate(38)"/><use href="#lf" transform="rotate(-42)"/><use href="#lf" transform="scale(-1 1)"/><use href="#lf" transform="scale(-1 1) rotate(38)"/><use href="#lf" transform="scale(-1 1) rotate(-42)"/></g></g></defs>
+<path fill="url(#sky)" d="M0 0h1200v400H0z"/><circle cx="700" cy="170" r="112" fill="#fff0cf" opacity=".18"/><circle cx="700" cy="170" r="88" fill="#fff0cf" opacity=".25"/><circle cx="700" cy="170" r="66" fill="#fff0cf"/>
+<path d="M0 300C90 230 200 235 300 300 420 220 520 250 600 300 720 225 840 230 930 300 1020 235 1130 235 1200 285V310H0z" fill="#c25a68"/>
+<path d="M452 300C486 250 486 168 520 158 552 150 604 160 634 164 664 170 664 230 704 300z" fill="#8f3844"/><path d="M604 160C640 162 652 168 660 190 670 230 680 262 704 300H638C628 250 614 200 604 160z" fill="#b2524d"/>
+<g id="tr"></g>
+<path d="M0 294h1200v14H0z" fill="#b97e53"/><path d="M0 306h1200v94H0z" fill="url(#arch)"/>
+<path d="M0 400V372Q40 340 80 372 120 338 160 372 200 342 240 372 280 338 320 372 360 342 400 372 440 338 480 372 520 342 560 372 600 338 640 372 680 342 720 372 760 338 800 372 840 342 880 372 920 338 960 372 1000 342 1040 372 1080 338 1120 372 1160 342 1200 372V400z" fill="#14513f"/>
+<use href="#palm" x="395" y="398"/><use href="#palm" transform="translate(815 398) scale(-.85 .85)"/><use href="#palm" transform="translate(120 398) scale(1.1)"/><use href="#palm" transform="translate(1090 398) scale(-1.1 1.1)"/>
+</svg>
+<div class="wrap"><div><h1>Sri Lanka</h1><p id="when"></p><span class="pill" id="count"></span></div>
+<div class="ctl"><div class="seg" role="group" aria-label="Język / Language"><button data-lang="pl" lang="pl" aria-label="Polski"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 0h16v5H0z" fill="#fff"/><path d="M0 5h16v5H0z" fill="#dc143c"/></svg>PL</button><button data-lang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>EN</button></div>
+<div class="seg" role="group" id="thG"><button data-th="light" id="thL"></button><button data-th="dark" id="thD"></button></div></div></div>
+</header>
+<nav class="nav" id="nav"><div class="wrap" role="tablist" id="tabs"><div class="row sec" id="secs"></div><div class="row dn" id="days"></div></div></nav>
+<main class="wrap" id="pane" role="tabpanel"></main>
+<footer class="wrap"><p id="foot"></p><p id="attr"></p></footer>
+<script src="maps.js"></script>
+<script>
+{
+const DATA={pl:{
+"miejsca": [
+{
+"id": "cmb",
+"nazwa": "Lotnisko Bandaranaike (CMB)",
+"typ": "lotnisko",
+"lat": 7.18016,
+"lon": 79.88426
+},
+{
+"id": "h_kandy",
+"nazwa": "Grand Hills, Kandy (w PDF: Gran Hills)",
+"typ": "hotel",
+"lat": 7.25814,
+"lon": 80.62008,
+"adres": "A240/169 Spring Hill Estate, Bowalawatta, Kandy",
+"link": "https://www.booking.com/Share-d741yS",
+"uwaga": "Na Booking są dwa bardzo podobne obiekty przy tej samej drodze (The Grand Hills oraz Grand Hills kandy, ok. 150 m od siebie). Adres sprawdzić w potwierdzeniu."
+},
+{
+"id": "gadaladeniya",
+"nazwa": "Świątynia Gadaladeniya",
+"typ": "zabytek",
+"lat": 7.25752,
+"lon": 80.556
+},
+{
+"id": "lankathilaka",
+"nazwa": "Świątynia Lankathilaka",
+"typ": "zabytek",
+"lat": 7.23388,
+"lon": 80.56473
+},
+{
+"id": "embekke",
+"nazwa": "Embekke Devalaya",
+"typ": "zabytek",
+"lat": 7.21796,
+"lon": 80.56773
+},
+{
+"id": "sigiriya",
+"nazwa": "Sigiriya, Lwia Skała",
+"typ": "zabytek",
+"lat": 7.957,
+"lon": 80.7603
+},
+{
+"id": "polonnaruwa_kasa",
+"nazwa": "Polonnaruwa, kasa i muzeum",
+"typ": "zabytek",
+"lat": 7.94186,
+"lon": 80.99856
+},
+{
+"id": "gal_vihara",
+"nazwa": "Gal Vihara, Polonnaruwa",
+"typ": "zabytek",
+"lat": 7.96607,
+"lon": 81.00501
+},
+{
+"id": "dambulla",
+"nazwa": "Świątynia jaskiniowa Dambulla",
+"typ": "zabytek",
+"lat": 7.85648,
+"lon": 80.64861
+},
+{
+"id": "ogrod",
+"nazwa": "Królewski Ogród Botaniczny, Peradeniya",
+"typ": "przyroda",
+"lat": 7.26818,
+"lon": 80.59663
+},
+{
+"id": "jezioro_kandy",
+"nazwa": "Jezioro w Kandy",
+"typ": "przyroda",
+"lat": 7.29109,
+"lon": 80.64208
+},
+{
+"id": "zab",
+"nazwa": "Świątynia Zęba Buddy",
+"typ": "zabytek",
+"lat": 7.29373,
+"lon": 80.6416
+},
+{
+"id": "pinnawala",
+"nazwa": "Pinnawala, sierociniec słoni",
+"typ": "przyroda",
+"lat": 7.30055,
+"lon": 80.3853
+},
+{
+"id": "nanuoya",
+"nazwa": "Stacja Nanu Oya",
+"typ": "stacja",
+"lat": 6.93639,
+"lon": 80.7439
+},
+{
+"id": "ambewela",
+"nazwa": "Stacja Ambewela",
+"typ": "stacja",
+"lat": 6.87737,
+"lon": 80.81442
+},
+{
+"id": "gregory",
+"nazwa": "Nuwara Eliya, park nad jeziorem Gregory",
+"typ": "przyroda",
+"lat": 6.95835,
+"lon": 80.77361
+},
+{
+"id": "ella_st",
+"nazwa": "Stacja Ella",
+"typ": "stacja",
+"lat": 6.87597,
+"lon": 81.04749
+},
+{
+"id": "h_ella",
+"nazwa": "Solitary Resort Ella",
+"typ": "hotel",
+"lat": 6.8664,
+"lon": 81.03802,
+"adres": "Sooriyagahawaththa, Kithal Ella, Ella 90090",
+"telefon": "+94 71 938 3422",
+"link": "https://www.booking.com/Share-vjtJJw"
+},
+{
+"id": "nine_arch",
+"nazwa": "Most Dziewięciu Łuków",
+"typ": "zabytek",
+"lat": 6.87749,
+"lon": 81.06016
+},
+{
+"id": "little_adam",
+"nazwa": "Little Adam's Peak",
+"typ": "przyroda",
+"lat": 6.86511,
+"lon": 81.06309
+},
+{
+"id": "lipton",
+"nazwa": "Lipton's Seat",
+"typ": "przyroda",
+"lat": 6.78074,
+"lon": 81.01555
+},
+{
+"id": "dambatenne",
+"nazwa": "Fabryka herbaty Dambatenne (Lipton)",
+"typ": "zabytek",
+"lat": 6.78333,
+"lon": 81.00341
+},
+{
+"id": "eth",
+"nazwa": "Elephant Transit Home",
+"typ": "przyroda",
+"lat": 6.42669,
+"lon": 80.81653
+},
+{
+"id": "udawalawe",
+"nazwa": "Park Narodowy Udawalawe, brama",
+"typ": "przyroda",
+"lat": 6.43843,
+"lon": 80.88873
+},
+{
+"id": "h_mirissa",
+"nazwa": "BeachMirissa Hotel",
+"typ": "hotel",
+"lat": 5.94187,
+"lon": 80.46548,
+"adres": "Galle Road, Paluwatta, Bandaramulla, Mirissa",
+"telefon": "+94 77 933 2175",
+"link": "https://www.booking.com/Share-XYmm2t",
+"check_in": "14:00",
+"check_out": "11:00"
+},
+{
+"id": "plaza_mirissa",
+"nazwa": "Plaża Mirissa",
+"typ": "plaza",
+"lat": 5.9451,
+"lon": 80.45886
+},
+{
+"id": "coconut",
+"nazwa": "Coconut Tree Hill",
+"typ": "przyroda",
+"lat": 5.93923,
+"lon": 80.46825
+},
+{
+"id": "port_mirissa",
+"nazwa": "Port Mirissa (rejsy na wieloryby)",
+"typ": "port",
+"lat": 5.94846,
+"lon": 80.44957
+},
+{
+"id": "fort_galle",
+"nazwa": "Fort Galle",
+"typ": "zabytek",
+"lat": 6.02665,
+"lon": 80.21756
+},
+{
+"id": "latarnia_galle",
+"nazwa": "Latarnia morska, Fort Galle",
+"typ": "zabytek",
+"lat": 6.02413,
+"lon": 80.21932
+},
+{
+"id": "galle_st",
+"nazwa": "Stacja Galle",
+"typ": "stacja",
+"lat": 6.03378,
+"lon": 80.21438
+},
+{
+"id": "fort_st",
+"nazwa": "Stacja Colombo Fort",
+"typ": "stacja",
+"lat": 6.93359,
+"lon": 79.85045
+},
+{
+"id": "h_colombo",
+"nazwa": "Marino Beach Colombo",
+"typ": "hotel",
+"lat": 6.89991,
+"lon": 79.85149,
+"adres": "590 Marine Drive, Colombo 00300",
+"link": "https://www.booking.com/Share-0w4knx"
+},
+{
+"id": "gangaramaya",
+"nazwa": "Świątynia Gangaramaya",
+"typ": "zabytek",
+"lat": 6.91672,
+"lon": 79.85664
+},
+{
+"id": "muzeum",
+"nazwa": "Muzeum Narodowe, Colombo",
+"typ": "zabytek",
+"lat": 6.90944,
+"lon": 79.86087
+},
+{
+"id": "galle_face",
+"nazwa": "Galle Face Green",
+"typ": "przyroda",
+"lat": 6.92378,
+"lon": 79.845
+},
+{
+"id": "lotus",
+"nazwa": "Lotus Tower",
+"typ": "zabytek",
+"lat": 6.92699,
+"lon": 79.85838
+},
+{
+"id": "meczet",
+"nazwa": "Czerwony Meczet i targ Pettah",
+"typ": "zabytek",
+"lat": 6.93836,
+"lon": 79.85184
+},
+{
+"id": "pidurangala",
+"nazwa": "Pidurangala",
+"typ": "przyroda",
+"lat": 7.96638,
+"lon": 80.76184
+},
+{
+"id": "demodara",
+"nazwa": "Stacja Demodara",
+"typ": "stacja",
+"lat": 6.90253,
+"lon": 81.06271
+},
+{
+"id": "ravana",
+"nazwa": "Wodospad Ravana",
+"typ": "przyroda",
+"lat": 6.85709,
+"lon": 81.06403
+},
+{
+"id": "adisham",
+"nazwa": "Adisham Bungalow, Haputale",
+"typ": "zabytek",
+"lat": 6.77231,
+"lon": 80.93111
+},
+{
+"id": "handunugoda",
+"nazwa": "Plantacja herbaty Handunugoda",
+"typ": "zabytek",
+"lat": 6.01372,
+"lon": 80.364
+},
+{
+"id": "jungle_beach",
+"nazwa": "Jungle Beach, Unawatuna",
+"typ": "plaza",
+"lat": 6.01875,
+"lon": 80.23944
+},
+{
+"id": "balaji",
+"nazwa": "Balaji Dosai, Kandy",
+"typ": "jedzenie",
+"lat": 7.29371,
+"lon": 80.63836
+},
+{
+"id": "empire",
+"nazwa": "The Empire Cafe, Kandy",
+"typ": "jedzenie",
+"lat": 7.29361,
+"lon": 80.63885
+},
+{
+"id": "matey",
+"nazwa": "Matey Hut, Ella",
+"typ": "jedzenie",
+"lat": 6.8738,
+"lon": 81.04643
+},
+{
+"id": "chill",
+"nazwa": "Cafe Chill, Ella",
+"typ": "jedzenie",
+"lat": 6.87202,
+"lon": 81.04917
+},
+{
+"id": "dewmini",
+"nazwa": "No. 1 Dewmini Roti Shop, Mirissa",
+"typ": "jedzenie",
+"lat": 5.94723,
+"lon": 80.46176
+},
+{
+"id": "church",
+"nazwa": "Church Street Social, Galle",
+"typ": "jedzenie",
+"lat": 6.02683,
+"lon": 80.21772
+},
+{
+"id": "crab",
+"nazwa": "Ministry of Crab, Colombo",
+"typ": "jedzenie",
+"lat": 6.93362,
+"lon": 79.8433
+}
+],
+"dni": [
+{
+"nr": 1,
+"data": "2027-01-21",
+"dzien_tygodnia": "czwartek",
+"tytul": "Przylot i Trzy Świątynie",
+"nocleg": "h_kandy",
+"uwagi": [
+"Pociąg Colombo–Kandy nie kursuje: zostaje samochód."
+],
+"punkty": [
+{
+"godzina": "07:55",
+"miejsce": "cmb",
+"opis": "Przylot TK1130 ze Stambułu",
+"status": "plan",
+"id": "2027-01-21-0",
+"opcjonalne": false
+},
+{
+"godzina": "09:00",
+"miejsce": "cmb",
+"opis": "Wyjazd zamówioną taksówką do Kandy, ok. 3–3,5 h (szacunek)",
+"status": "plan",
+"id": "2027-01-21-1",
+"opcjonalne": false
+},
+{
+"godzina": "12:30",
+"miejsce": "h_kandy",
+"opis": "Hotel, bagaże, lunch i odpoczynek po nocnym locie",
+"status": "plan",
+"id": "2027-01-21-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:30",
+"miejsce": "gadaladeniya",
+"opis": "Dwa tuk-tuki, start pętli Trzech Świątyń",
+"status": "plan",
+"id": "2027-01-21-3",
+"opcjonalne": false
+},
+{
+"godzina": "15:30",
+"miejsce": "lankathilaka",
+"opis": "Druga świątynia",
+"status": "plan",
+"id": "2027-01-21-4",
+"opcjonalne": false
+},
+{
+"godzina": "16:30",
+"miejsce": "embekke",
+"opis": "Trzecia świątynia, rzeźbione drewniane kolumny",
+"status": "plan",
+"id": "2027-01-21-5",
+"opcjonalne": false
+},
+{
+"godzina": "18:00",
+"miejsce": "h_kandy",
+"opis": "Powrót, zachód słońca 18:11",
+"status": "plan",
+"id": "2027-01-21-6",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 2,
+"data": "2027-01-22",
+"dzien_tygodnia": "piątek",
+"tytul": "Sigiriya i Polonnaruwa",
+"nocleg": "h_kandy",
+"uwagi": [
+"Święto pełni Duruthu Poya: większy ruch w świątyniach, brak sprzedaży alkoholu."
+],
+"punkty": [
+{
+"godzina": "05:00",
+"miejsce": "h_kandy",
+"opis": "Wyjazd zarezerwowanym samochodem, ok. 2,5–3 h",
+"status": "plan",
+"id": "2027-01-22-0",
+"opcjonalne": false
+},
+{
+"godzina": "07:45",
+"miejsce": "sigiriya",
+"opis": "Wejście na skałę, 2,5–3 h, bilet 35 USD, kasy od 7:00",
+"status": "plan",
+"id": "2027-01-22-1",
+"opcjonalne": false
+},
+{
+"godzina": "12:15",
+"miejsce": "polonnaruwa_kasa",
+"opis": "Lunch, bilet ok. 30 USD, wypożyczenie rowerów",
+"status": "plan",
+"id": "2027-01-22-2",
+"opcjonalne": false
+},
+{
+"godzina": "15:00",
+"miejsce": "gal_vihara",
+"opis": "Posągi Gal Vihara",
+"status": "plan",
+"id": "2027-01-22-3",
+"opcjonalne": false
+},
+{
+"godzina": "16:15",
+"miejsce": "polonnaruwa_kasa",
+"opis": "Wyjazd do Kandy, ok. 3,5 h (szacunek)",
+"status": "plan",
+"id": "2027-01-22-4",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "dambulla",
+"opis": "Zamiast Polonnaruwy, nie dodatkowo",
+"status": "opcja",
+"uwaga": "Sprzedaż biletów kończy się ok. 17:00; część źródeł podaje przerwę 11:30–13:00.",
+"id": "2027-01-22-5",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 3,
+"data": "2027-01-23",
+"dzien_tygodnia": "sobota",
+"tytul": "Kandy: ogród, jezioro, miasto",
+"nocleg": "h_kandy",
+"uwagi": [],
+"punkty": [
+{
+"godzina": "08:30",
+"miejsce": "ogrod",
+"opis": "Ogród botaniczny, 3540 LKR, otwarte od 7:30",
+"status": "plan",
+"id": "2027-01-23-0",
+"opcjonalne": false
+},
+{
+"godzina": "12:00",
+"miejsce": "jezioro_kandy",
+"opis": "Kandy i spacer wokół jeziora",
+"status": "plan",
+"id": "2027-01-23-1",
+"opcjonalne": false
+},
+{
+"godzina": "18:00",
+"miejsce": "zab",
+"opis": "Wieczorna puja 18:30–20:00, 3000 LKR, zakryte ramiona i nogi",
+"status": "rekomendacja",
+"id": "2027-01-23-2",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "pinnawala",
+"opis": "Sanktuarium słoni, bilet 17,70 USD",
+"status": "opcja",
+"uwaga": "Ok. 40 km od Kandy. Organizacje i przewodniki krytykują warunki; słonie i tak są w planie w Udawalawe.",
+"id": "2027-01-23-3",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 4,
+"data": "2027-01-24",
+"dzien_tygodnia": "niedziela",
+"tytul": "Pociąg przez wzgórza do Elli",
+"nocleg": "h_ella",
+"uwagi": [
+"Jedyny otwarty odcinek to Nanu Oya–Ella–Badulla. Potwierdzić rozkład dzień wcześniej (tel. 1971)."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "h_kandy",
+"opis": "Wyjazd samochodem, ok. 3–3,5 h (szacunek, w PDF 2–3 h)",
+"status": "plan",
+"id": "2027-01-24-0",
+"opcjonalne": false
+},
+{
+"godzina": "12:30",
+"miejsce": "gregory",
+"opis": "Lunch w Nuwara Eliya",
+"status": "rekomendacja",
+"id": "2027-01-24-1",
+"opcjonalne": false
+},
+{
+"godzina": "13:45",
+"miejsce": "nanuoya",
+"opis": "Stacja Nanu Oya: bilety w kasie za gotówkę",
+"status": "rekomendacja",
+"uwaga": "Wsiadanie tutaj zamiast w Ambewela daje większą szansę na miejsca siedzące; Ambewela jest ok. 30 min dalej na tej samej trasie.",
+"id": "2027-01-24-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:30",
+"miejsce": "nanuoya",
+"opis": "Pociąg 1015 do Elli (codziennie oprócz środy)",
+"status": "plan",
+"id": "2027-01-24-3",
+"opcjonalne": false
+},
+{
+"godzina": "15:00",
+"miejsce": "ambewela",
+"opis": "Pociąg mija Ambewela (ok.); można wsiąść tu, jak w PDF",
+"status": "plan",
+"id": "2027-01-24-4",
+"opcjonalne": false
+},
+{
+"godzina": "16:55",
+"miejsce": "ella_st",
+"opis": "Przyjazd do Elli. Najlepsze widoki: strona prawa, odcinek do Haputale",
+"status": "plan",
+"id": "2027-01-24-5",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "h_ella",
+"opis": "Hotel, wieczorem spacer po Elli",
+"status": "plan",
+"uwaga": "Zachód słońca 18:11, więc most lepiej następnego dnia.",
+"id": "2027-01-24-6",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Szybki wyjazd do Ambewela (2–3 h), pociąg Ambewela–Ella, spacer po Elli, most."
+},
+{
+"nr": 5,
+"data": "2027-01-25",
+"dzien_tygodnia": "poniedziałek",
+"tytul": "Herbata, most i Little Adam’s Peak",
+"nocleg": "h_ella",
+"uwagi": [
+"Udawalawe przeniesione na 26 stycznia."
+],
+"punkty": [
+{
+"godzina": "05:00",
+"miejsce": "h_ella",
+"opis": "Wyjazd do Lipton’s Seat",
+"status": "rekomendacja",
+"id": "2027-01-25-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:30",
+"miejsce": "lipton",
+"opis": "Widok o poranku, zanim przyjdą chmury",
+"status": "rekomendacja",
+"id": "2027-01-25-1",
+"opcjonalne": false
+},
+{
+"godzina": "08:30",
+"miejsce": "dambatenne",
+"opis": "Fabryka herbaty; zwiedzanie potwierdzić na miejscu",
+"status": "rekomendacja",
+"id": "2027-01-25-2",
+"opcjonalne": false
+},
+{
+"godzina": "11:15",
+"miejsce": "nine_arch",
+"opis": "Most Dziewięciu Łuków, pociąg ok. 11:30–12:00; drugi ok. 17:00–17:30",
+"status": "plan",
+"id": "2027-01-25-3",
+"opcjonalne": false
+},
+{
+"godzina": "11:25",
+"miejsce": "ella_st",
+"opis": "Krótka jazda pociągiem Ella–Demodara przez sam most, powrót tuk-tukiem",
+"status": "opcja",
+"uwaga": "Zamiast oglądania mostu z dołu o 11:15. Godzinę potwierdzić na stacji.",
+"id": "2027-01-25-4",
+"opcjonalne": true
+},
+{
+"godzina": "16:00",
+"miejsce": "little_adam",
+"opis": "Łatwy szlak, wstęp wolny",
+"status": "rekomendacja",
+"id": "2027-01-25-5",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Elephant Transit Home i Park Narodowy Udawalawe; plantacja Lipton w drodze powrotnej, jeśli starczy czasu."
+},
+{
+"nr": 6,
+"data": "2027-01-26",
+"dzien_tygodnia": "wtorek",
+"tytul": "Słonie w Udawalawe i dalej nad ocean",
+"nocleg": "h_mirissa",
+"uwagi": [
+"Postój w Udawalawe trzeba uzgodnić z kierowcą."
+],
+"punkty": [
+{
+"godzina": "06:00",
+"miejsce": "h_ella",
+"opis": "Wyjazd prywatnym transportem, ok. 2–2,5 h",
+"status": "plan",
+"id": "2027-01-26-0",
+"opcjonalne": false
+},
+{
+"godzina": "09:00",
+"miejsce": "eth",
+"opis": "Karmienie słoniątek (9:00, 12:00, 15:00, 18:00), ok. 5 USD",
+"status": "rekomendacja",
+"id": "2027-01-26-1",
+"opcjonalne": false
+},
+{
+"godzina": "09:45",
+"miejsce": "udawalawe",
+"opis": "Safari jeepem ok. 3 h; wstęp ok. 47 USD solo, taniej w grupie, plus jeep",
+"status": "rekomendacja",
+"id": "2027-01-26-2",
+"opcjonalne": false
+},
+{
+"godzina": "16:00",
+"miejsce": "h_mirissa",
+"opis": "Przyjazd do Mirissy, ok. 2,5 h jazdy",
+"status": "plan",
+"id": "2027-01-26-3",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Wyjazd rano na południe potwierdzonym prywatnym transportem."
+},
+{
+"nr": 7,
+"data": "2027-01-27",
+"dzien_tygodnia": "środa",
+"tytul": "Plaża w Mirissie",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Plażowanie i odpoczynek",
+"status": "plan",
+"id": "2027-01-27-0",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "coconut",
+"opis": "Zachód słońca 18:16",
+"status": "rekomendacja",
+"id": "2027-01-27-1",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 8,
+"data": "2027-01-28",
+"dzien_tygodnia": "czwartek",
+"tytul": "Wycieczka do Galle",
+"nocleg": "h_mirissa",
+"uwagi": [
+"Dzień można dowolnie zamienić."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "fort_galle",
+"opis": "Port i fort w Galle, ok. 1 h jazdy",
+"status": "plan",
+"id": "2027-01-28-0",
+"opcjonalne": false
+},
+{
+"godzina": "17:00",
+"miejsce": "latarnia_galle",
+"opis": "Spacer po murach",
+"status": "plan",
+"id": "2027-01-28-1",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 9,
+"data": "2027-01-29",
+"dzien_tygodnia": "piątek",
+"tytul": "Plaża albo wieloryby",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Plażowanie",
+"status": "plan",
+"id": "2027-01-29-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:30",
+"miejsce": "port_mirissa",
+"opis": "Rejs na wieloryby, 4–5 h, ok. 55 USD; sezon listopad–kwiecień",
+"status": "opcja",
+"id": "2027-01-29-1",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 10,
+"data": "2027-01-30",
+"dzien_tygodnia": "sobota",
+"tytul": "Dzień wolny",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Odpoczynek",
+"status": "plan",
+"id": "2027-01-30-0",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 11,
+"data": "2027-01-31",
+"dzien_tygodnia": "niedziela",
+"tytul": "Dzień wolny i pakowanie",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Odpoczynek",
+"status": "plan",
+"id": "2027-01-31-0",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 12,
+"data": "2027-02-01",
+"dzien_tygodnia": "poniedziałek",
+"tytul": "Morski szlak do Colombo",
+"nocleg": "h_colombo",
+"uwagi": [
+"Rozkład sprawdzony na październik 2026: potwierdzić dzień wcześniej."
+],
+"punkty": [
+{
+"godzina": "08:45",
+"miejsce": "h_mirissa",
+"opis": "Wyjazd do Galle",
+"status": "plan",
+"id": "2027-02-01-0",
+"opcjonalne": false
+},
+{
+"godzina": "10:50",
+"miejsce": "galle_st",
+"opis": "Pociąg 8085, siedzieć po lewej (strona morza)",
+"status": "plan",
+"uwaga": "Następny szybki: 14:50, w Colombo 17:10. Bez rezerwacji, bilet w kasie.",
+"id": "2027-02-01-1",
+"opcjonalne": false
+},
+{
+"godzina": "13:08",
+"miejsce": "fort_st",
+"opis": "Przyjazd do Colombo Fort",
+"status": "plan",
+"id": "2027-02-01-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:00",
+"miejsce": "h_colombo",
+"opis": "Hotel",
+"status": "plan",
+"id": "2027-02-01-3",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 13,
+"data": "2027-02-02",
+"dzien_tygodnia": "wtorek",
+"tytul": "Colombo",
+"nocleg": "h_colombo",
+"uwagi": [
+"Możliwe utrudnienia w ruchu przez próby przed Dniem Niepodległości (4 lutego)."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "meczet",
+"opis": "Czerwony Meczet i targ Pettah",
+"status": "rekomendacja",
+"id": "2027-02-02-0",
+"opcjonalne": false
+},
+{
+"godzina": "10:30",
+"miejsce": "gangaramaya",
+"opis": "Świątynia Gangaramaya",
+"status": "rekomendacja",
+"id": "2027-02-02-1",
+"opcjonalne": false
+},
+{
+"godzina": "11:45",
+"miejsce": "muzeum",
+"opis": "Muzeum Narodowe",
+"status": "rekomendacja",
+"id": "2027-02-02-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:00",
+"miejsce": "h_colombo",
+"opis": "Relaks po południu",
+"status": "plan",
+"id": "2027-02-02-3",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "galle_face",
+"opis": "Zachód słońca",
+"status": "rekomendacja",
+"id": "2027-02-02-4",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "lotus",
+"opis": "Taras widokowy",
+"status": "opcja",
+"id": "2027-02-02-5",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 14,
+"data": "2027-02-03",
+"dzien_tygodnia": "środa",
+"tytul": "Wylot",
+"nocleg": null,
+"uwagi": [],
+"punkty": [
+{
+"godzina": "05:15",
+"miejsce": "h_colombo",
+"opis": "Wyjazd na lotnisko; zamówić transport dzień wcześniej",
+"status": "plan",
+"id": "2027-02-03-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:15",
+"miejsce": "cmb",
+"opis": "Odprawa, 3 h przed lotem",
+"status": "plan",
+"id": "2027-02-03-1",
+"opcjonalne": false
+},
+{
+"godzina": "09:25",
+"miejsce": "cmb",
+"opis": "Wylot TK1131, Stambuł 15:55",
+"status": "plan",
+"id": "2027-02-03-2",
+"opcjonalne": false
+}
+]
+}
+],
+"loty": [
+{
+"nr": "TK1130",
+"z": "IST",
+"do": "CMB",
+"wylot": "2027-01-20T21:10+03:00",
+"przylot": "2027-01-21T07:55+05:30"
+},
+{
+"nr": "TK1131",
+"z": "CMB",
+"do": "IST",
+"wylot": "2027-02-03T09:25+05:30",
+"przylot": "2027-02-03T15:55+03:00"
+}
+],
+"polecane": [
+{
+"miejsce": "demodara",
+"tytul": "Przejazd przez Most Dziewięciu Łuków",
+"opis": "Pociąg Ella–Demodara jedzie po samym moście i przez pętlę Demodara. Kilkanaście minut (szacunek), powrót tuk-tukiem.",
+"dzien": "2027-01-25"
+},
+{
+"miejsce": "pidurangala",
+"tytul": "Pidurangala",
+"opis": "Skała z widokiem na Sigiriyę. Alternatywa, jeśli ktoś nie chce płacić 35 USD.",
+"dzien": "2027-01-22"
+},
+{
+"miejsce": "adisham",
+"tytul": "Adisham Bungalow",
+"opis": "Dom w stylu angielskim koło Haputale, blisko Lipton’s Seat. Godziny otwarcia sprawdzić.",
+"dzien": "2027-01-25"
+},
+{
+"miejsce": "ravana",
+"tytul": "Wodospad Ravana",
+"opis": "Przy drodze z Elli na południe, wstęp wolny. Nie wspinać się po skałach: we wrześniu 2026 był tam śmiertelny wypadek.",
+"dzien": "2027-01-26"
+},
+{
+"miejsce": "jungle_beach",
+"tytul": "Jungle Beach",
+"opis": "Mała plaża koło Galle, dobra na przerwę w kąpieli.",
+"dzien": "2027-01-28"
+},
+{
+"miejsce": "handunugoda",
+"tytul": "Plantacja Handunugoda",
+"opis": "Herbata między Mirissą a Galle, jeśli Lipton wypadnie z planu.",
+"dzien": "2027-01-28"
+},
+{
+"miejsce": "port_mirissa",
+"tytul": "Wieloryby",
+"opis": "Raja & the Whales, ok. 54 USD, wypłynięcie ok. 6:30, 4–5 h. Znani z trzymania dystansu.",
+"dzien": "2027-01-29"
+}
+],
+"jedzenie": [
+{
+"miejsce": "balaji",
+"opis": "Dosa z sambarem, tanio, w centrum",
+"zrodlo_rok": 2017
+},
+{
+"miejsce": "empire",
+"opis": "Kurczak z ryżem i curry, obok Świątyni Zęba",
+"zrodlo_rok": 2017
+},
+{
+"miejsce": "matey",
+"opis": "Małe curry domowe, kottu, smażona okra",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "chill",
+"opis": "Kuchnia lankijska i zachodnia",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "dewmini",
+"opis": "Roti robione na zamówienie; też lekcje gotowania ok. 5000 LKR",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "church",
+"opis": "Dania lankijskie i koktajle w Forcie, klimatyzacja",
+"zrodlo_rok": 2025
+},
+{
+"miejsce": "crab",
+"opis": "Kraby w Dutch Hospital, drogo; rezerwować z dużym wyprzedzeniem",
+"zrodlo_rok": 2026
+}
+],
+"zalatwic": [
+{
+"kiedy": "teraz",
+"co": "ETA dla każdej osoby (także dzieci) na eta.gov.lk; polskie paszporty bez opłaty, 30 dni"
+},
+{
+"kiedy": "teraz",
+"co": "Uzgodnić z kierowcą na 24 stycznia trasę do Nanu Oya zamiast Ambewela"
+},
+{
+"kiedy": "teraz",
+"co": "Uzgodnić z transportem na 26 stycznia postój w Udawalawe i zarezerwować jeepa"
+},
+{
+"kiedy": "teraz",
+"co": "Sprawdzić w potwierdzeniu dokładny adres hotelu w Kandy"
+},
+{
+"kiedy": "do 3 dni przed przylotem",
+"co": "Karta przyjazdu online, bezpłatna, eservices.immigration.gov.lk"
+},
+{
+"kiedy": "23 stycznia",
+"co": "Potwierdzić pociąg 14:30 z Nanu Oya (tel. 1971)"
+},
+{
+"kiedy": "31 stycznia",
+"co": "Potwierdzić pociąg 10:50 z Galle"
+},
+{
+"kiedy": "2 lutego",
+"co": "Zamówić transport na lotnisko na 5:15"
+}
+],
+"praktyczne": [
+"W świątyniach zakryte ramiona i kolana, buty zostają przed wejściem.",
+"Nie pozować tyłem do posągów Buddy.",
+"Gotówka w rupiach: tuk-tuki, kasy kolejowe, Dambulla, małe jadłodajnie.",
+"Cenę tuk-tuka ustalić przed jazdą, z czekaniem i powrotem. 2 USD z planu dotyczy 1–3 km; pętla Trzech Świątyń jest dużo dłuższa.",
+"Denga występuje w całym kraju: repelent. Po ugryzieniu przez zwierzę od razu do lekarza (wścieklizna).",
+"Drogi w górach tylko za dnia; po ulewach sprawdzić ostrzeżenia na nbro.gov.lk i meteo.gov.lk.",
+"22 stycznia i 4 lutego możliwy zakaz sprzedaży alkoholu."
+],
+"ciekawostki": [
+"Lwia Skała w Sigiriyi ma ok. 180 m wysokości ponad otoczenie, a na szczycie stał pałac króla Kaśjapy z V wieku.",
+"Most Dziewięciu Łuków zbudowano z kamienia, cegły i cementu, bez stalowej konstrukcji.",
+"Stacja Pattipola to najwyżej położona stacja na Sri Lance, ok. 1890 m n.p.m.",
+"Na pętli Demodara tor przechodzi pod samym sobą.",
+"Thomas Lipton naprawdę miał tu plantacje: kupił Dambatenne w 1890 roku.",
+"Dzień pełni księżyca (Poya) jest na Sri Lance zawsze dniem wolnym.",
+"Słoniątka z Elephant Transit Home wracają na wolność, dlatego ogląda się je tylko z dystansu."
+],
+"klimat_styczen": [
+{
+"miejsce": "Kandy",
+"max_c": 27,
+"min_c": 19,
+"dni_z_deszczem": 6
+},
+{
+"miejsce": "Ella",
+"max_c": 27,
+"min_c": null,
+"dni_z_deszczem": 7,
+"uwaga": "Źródło podaje sprzecznie 13 i 19 °C w nocy: zabrać ciepłą bluzę"
+},
+{
+"miejsce": "Mirissa",
+"max_c": 30,
+"min_c": null,
+"opad_mm": 30,
+"morze_c": 28
+},
+{
+"miejsce": "Colombo",
+"max_c": 30,
+"min_c": null,
+"opad_mm": 40
+}
+],
+"zrodla": [
+{
+"temat": "Pociąg Nanu Oya–Ella, rozkład",
+"url": "https://www.slrailwayforum.com/timetables/nanuoya-to-ella"
+},
+{
+"temat": "Pociągi do Kandy i Elli, stan na 27.12.2026",
+"url": "https://byc.lk/colombo-kandy-ella-train-status-2026"
+},
+{
+"temat": "Pociąg Galle–Colombo",
+"url": "https://blog.reservations.lk/colombo-to-galle-train-guide/"
+},
+{
+"temat": "ETA",
+"url": "https://solonomads.com/guides/sri-lanka/visa"
+},
+{
+"temat": "Sigiriya, ceny i godziny",
+"url": "https://goplanready.com/sigiriya-entrance-fee/"
+},
+{
+"temat": "Polonnaruwa",
+"url": "https://www.thesrilankaguides.com/city/polonnaruwa/ancient-ruins/"
+},
+{
+"temat": "Dambulla",
+"url": "https://ouratravel.com/dambulla-cave-temple-guide/"
+},
+{
+"temat": "Kandy",
+"url": "https://ouratravel.com/kandy-in-one-day/"
+},
+{
+"temat": "Udawalawe",
+"url": "https://www.udawalawa.com/blog/udawalawe-jeep-safari-guide/"
+},
+{
+"temat": "Elephant Transit Home",
+"url": "https://www.udawalawa.com/blog/udawalawe-elephant-transit-home-guide/"
+},
+{
+"temat": "Ella",
+"url": "https://blog.reservations.lk/things-to-do-in-ella/"
+},
+{
+"temat": "Status pociągu, wskazany przez Dawida",
+"url": "https://www.thecommonwanderer.com/blog/kandy-to-ella-train-guide"
+},
+{
+"temat": "Pogoda w Kandy",
+"url": "https://weather-and-climate.com/kandy-January-averages"
+},
+{
+"temat": "Restauracje w Elli",
+"url": "https://travelinsighter.com/best-restaurants-in-ella-sri-lanka/"
+},
+{
+"temat": "Restauracje w Mirissie",
+"url": "https://girlonazebra.com/restaurants-mirissa/"
+},
+{
+"temat": "Święta 2027",
+"url": "https://www.officeholidays.com/countries/sri-lanka/2027"
+}
+]
+},
+en:{
+"miejsca": [
+{
+"id": "cmb",
+"nazwa": "Bandaranaike Airport (CMB)",
+"typ": "lotnisko",
+"lat": 7.18016,
+"lon": 79.88426
+},
+{
+"id": "h_kandy",
+"nazwa": "Grand Hills, Kandy (in the PDF: Gran Hills)",
+"typ": "hotel",
+"lat": 7.25814,
+"lon": 80.62008,
+"adres": "A240/169 Spring Hill Estate, Bowalawatta, Kandy",
+"link": "https://www.booking.com/Share-d741yS",
+"uwaga": "Booking lists two very similar properties on the same road (The Grand Hills and Grand Hills kandy, about 150 m apart). Check the address in the confirmation."
+},
+{
+"id": "gadaladeniya",
+"nazwa": "Gadaladeniya Temple",
+"typ": "zabytek",
+"lat": 7.25752,
+"lon": 80.556
+},
+{
+"id": "lankathilaka",
+"nazwa": "Lankathilaka Temple",
+"typ": "zabytek",
+"lat": 7.23388,
+"lon": 80.56473
+},
+{
+"id": "embekke",
+"nazwa": "Embekke Devalaya",
+"typ": "zabytek",
+"lat": 7.21796,
+"lon": 80.56773
+},
+{
+"id": "sigiriya",
+"nazwa": "Sigiriya, Lion Rock",
+"typ": "zabytek",
+"lat": 7.957,
+"lon": 80.7603
+},
+{
+"id": "polonnaruwa_kasa",
+"nazwa": "Polonnaruwa, ticket office and museum",
+"typ": "zabytek",
+"lat": 7.94186,
+"lon": 80.99856
+},
+{
+"id": "gal_vihara",
+"nazwa": "Gal Vihara, Polonnaruwa",
+"typ": "zabytek",
+"lat": 7.96607,
+"lon": 81.00501
+},
+{
+"id": "dambulla",
+"nazwa": "Dambulla Cave Temple",
+"typ": "zabytek",
+"lat": 7.85648,
+"lon": 80.64861
+},
+{
+"id": "ogrod",
+"nazwa": "Royal Botanic Gardens, Peradeniya",
+"typ": "przyroda",
+"lat": 7.26818,
+"lon": 80.59663
+},
+{
+"id": "jezioro_kandy",
+"nazwa": "Kandy Lake",
+"typ": "przyroda",
+"lat": 7.29109,
+"lon": 80.64208
+},
+{
+"id": "zab",
+"nazwa": "Temple of the Tooth",
+"typ": "zabytek",
+"lat": 7.29373,
+"lon": 80.6416
+},
+{
+"id": "pinnawala",
+"nazwa": "Pinnawala Elephant Orphanage",
+"typ": "przyroda",
+"lat": 7.30055,
+"lon": 80.3853
+},
+{
+"id": "nanuoya",
+"nazwa": "Nanu Oya Station",
+"typ": "stacja",
+"lat": 6.93639,
+"lon": 80.7439
+},
+{
+"id": "ambewela",
+"nazwa": "Ambewela Station",
+"typ": "stacja",
+"lat": 6.87737,
+"lon": 80.81442
+},
+{
+"id": "gregory",
+"nazwa": "Nuwara Eliya, Gregory Lake Park",
+"typ": "przyroda",
+"lat": 6.95835,
+"lon": 80.77361
+},
+{
+"id": "ella_st",
+"nazwa": "Ella Station",
+"typ": "stacja",
+"lat": 6.87597,
+"lon": 81.04749
+},
+{
+"id": "h_ella",
+"nazwa": "Solitary Resort Ella",
+"typ": "hotel",
+"lat": 6.8664,
+"lon": 81.03802,
+"adres": "Sooriyagahawaththa, Kithal Ella, Ella 90090",
+"telefon": "+94 71 938 3422",
+"link": "https://www.booking.com/Share-vjtJJw"
+},
+{
+"id": "nine_arch",
+"nazwa": "Nine Arch Bridge",
+"typ": "zabytek",
+"lat": 6.87749,
+"lon": 81.06016
+},
+{
+"id": "little_adam",
+"nazwa": "Little Adam's Peak",
+"typ": "przyroda",
+"lat": 6.86511,
+"lon": 81.06309
+},
+{
+"id": "lipton",
+"nazwa": "Lipton's Seat",
+"typ": "przyroda",
+"lat": 6.78074,
+"lon": 81.01555
+},
+{
+"id": "dambatenne",
+"nazwa": "Dambatenne Tea Factory (Lipton)",
+"typ": "zabytek",
+"lat": 6.78333,
+"lon": 81.00341
+},
+{
+"id": "eth",
+"nazwa": "Elephant Transit Home",
+"typ": "przyroda",
+"lat": 6.42669,
+"lon": 80.81653
+},
+{
+"id": "udawalawe",
+"nazwa": "Udawalawe National Park, entrance",
+"typ": "przyroda",
+"lat": 6.43843,
+"lon": 80.88873
+},
+{
+"id": "h_mirissa",
+"nazwa": "BeachMirissa Hotel",
+"typ": "hotel",
+"lat": 5.94187,
+"lon": 80.46548,
+"adres": "Galle Road, Paluwatta, Bandaramulla, Mirissa",
+"telefon": "+94 77 933 2175",
+"link": "https://www.booking.com/Share-XYmm2t",
+"check_in": "14:00",
+"check_out": "11:00"
+},
+{
+"id": "plaza_mirissa",
+"nazwa": "Mirissa Beach",
+"typ": "plaza",
+"lat": 5.9451,
+"lon": 80.45886
+},
+{
+"id": "coconut",
+"nazwa": "Coconut Tree Hill",
+"typ": "przyroda",
+"lat": 5.93923,
+"lon": 80.46825
+},
+{
+"id": "port_mirissa",
+"nazwa": "Mirissa Harbour (whale watching)",
+"typ": "port",
+"lat": 5.94846,
+"lon": 80.44957
+},
+{
+"id": "fort_galle",
+"nazwa": "Galle Fort",
+"typ": "zabytek",
+"lat": 6.02665,
+"lon": 80.21756
+},
+{
+"id": "latarnia_galle",
+"nazwa": "Lighthouse, Galle Fort",
+"typ": "zabytek",
+"lat": 6.02413,
+"lon": 80.21932
+},
+{
+"id": "galle_st",
+"nazwa": "Galle Station",
+"typ": "stacja",
+"lat": 6.03378,
+"lon": 80.21438
+},
+{
+"id": "fort_st",
+"nazwa": "Colombo Fort Station",
+"typ": "stacja",
+"lat": 6.93359,
+"lon": 79.85045
+},
+{
+"id": "h_colombo",
+"nazwa": "Marino Beach Colombo",
+"typ": "hotel",
+"lat": 6.89991,
+"lon": 79.85149,
+"adres": "590 Marine Drive, Colombo 00300",
+"link": "https://www.booking.com/Share-0w4knx"
+},
+{
+"id": "gangaramaya",
+"nazwa": "Gangaramaya Temple",
+"typ": "zabytek",
+"lat": 6.91672,
+"lon": 79.85664
+},
+{
+"id": "muzeum",
+"nazwa": "National Museum, Colombo",
+"typ": "zabytek",
+"lat": 6.90944,
+"lon": 79.86087
+},
+{
+"id": "galle_face",
+"nazwa": "Galle Face Green",
+"typ": "przyroda",
+"lat": 6.92378,
+"lon": 79.845
+},
+{
+"id": "lotus",
+"nazwa": "Lotus Tower",
+"typ": "zabytek",
+"lat": 6.92699,
+"lon": 79.85838
+},
+{
+"id": "meczet",
+"nazwa": "Red Mosque and Pettah Market",
+"typ": "zabytek",
+"lat": 6.93836,
+"lon": 79.85184
+},
+{
+"id": "pidurangala",
+"nazwa": "Pidurangala",
+"typ": "przyroda",
+"lat": 7.96638,
+"lon": 80.76184
+},
+{
+"id": "demodara",
+"nazwa": "Demodara Station",
+"typ": "stacja",
+"lat": 6.90253,
+"lon": 81.06271
+},
+{
+"id": "ravana",
+"nazwa": "Ravana Falls",
+"typ": "przyroda",
+"lat": 6.85709,
+"lon": 81.06403
+},
+{
+"id": "adisham",
+"nazwa": "Adisham Bungalow, Haputale",
+"typ": "zabytek",
+"lat": 6.77231,
+"lon": 80.93111
+},
+{
+"id": "handunugoda",
+"nazwa": "Handunugoda Tea Estate",
+"typ": "zabytek",
+"lat": 6.01372,
+"lon": 80.364
+},
+{
+"id": "jungle_beach",
+"nazwa": "Jungle Beach, Unawatuna",
+"typ": "plaza",
+"lat": 6.01875,
+"lon": 80.23944
+},
+{
+"id": "balaji",
+"nazwa": "Balaji Dosai, Kandy",
+"typ": "jedzenie",
+"lat": 7.29371,
+"lon": 80.63836
+},
+{
+"id": "empire",
+"nazwa": "The Empire Cafe, Kandy",
+"typ": "jedzenie",
+"lat": 7.29361,
+"lon": 80.63885
+},
+{
+"id": "matey",
+"nazwa": "Matey Hut, Ella",
+"typ": "jedzenie",
+"lat": 6.8738,
+"lon": 81.04643
+},
+{
+"id": "chill",
+"nazwa": "Cafe Chill, Ella",
+"typ": "jedzenie",
+"lat": 6.87202,
+"lon": 81.04917
+},
+{
+"id": "dewmini",
+"nazwa": "No. 1 Dewmini Roti Shop, Mirissa",
+"typ": "jedzenie",
+"lat": 5.94723,
+"lon": 80.46176
+},
+{
+"id": "church",
+"nazwa": "Church Street Social, Galle",
+"typ": "jedzenie",
+"lat": 6.02683,
+"lon": 80.21772
+},
+{
+"id": "crab",
+"nazwa": "Ministry of Crab, Colombo",
+"typ": "jedzenie",
+"lat": 6.93362,
+"lon": 79.8433
+}
+],
+"dni": [
+{
+"nr": 1,
+"data": "2027-01-21",
+"dzien_tygodnia": "Thursday",
+"tytul": "Arrival and the Three Temples",
+"nocleg": "h_kandy",
+"uwagi": [
+"The Colombo–Kandy train is not running, so it has to be a car."
+],
+"punkty": [
+{
+"godzina": "07:55",
+"miejsce": "cmb",
+"opis": "TK1130 from Istanbul lands",
+"status": "plan",
+"id": "2027-01-21-0",
+"opcjonalne": false
+},
+{
+"godzina": "09:00",
+"miejsce": "cmb",
+"opis": "Leave for Kandy in the pre-booked taxi, about 3–3.5 h (estimate)",
+"status": "plan",
+"id": "2027-01-21-1",
+"opcjonalne": false
+},
+{
+"godzina": "12:30",
+"miejsce": "h_kandy",
+"opis": "Hotel, bags, lunch and a rest after the overnight flight",
+"status": "plan",
+"id": "2027-01-21-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:30",
+"miejsce": "gadaladeniya",
+"opis": "Two tuk-tuks, start of the Three Temples loop",
+"status": "plan",
+"id": "2027-01-21-3",
+"opcjonalne": false
+},
+{
+"godzina": "15:30",
+"miejsce": "lankathilaka",
+"opis": "Second temple",
+"status": "plan",
+"id": "2027-01-21-4",
+"opcjonalne": false
+},
+{
+"godzina": "16:30",
+"miejsce": "embekke",
+"opis": "Third temple, carved wooden pillars",
+"status": "plan",
+"id": "2027-01-21-5",
+"opcjonalne": false
+},
+{
+"godzina": "18:00",
+"miejsce": "h_kandy",
+"opis": "Back to the hotel, sunset 18:11",
+"status": "plan",
+"id": "2027-01-21-6",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 2,
+"data": "2027-01-22",
+"dzien_tygodnia": "Friday",
+"tytul": "Sigiriya and Polonnaruwa",
+"nocleg": "h_kandy",
+"uwagi": [
+"Duruthu Poya full moon holiday: temples are busier and no alcohol is sold."
+],
+"punkty": [
+{
+"godzina": "05:00",
+"miejsce": "h_kandy",
+"opis": "Leave in the booked car, about 2.5–3 h",
+"status": "plan",
+"id": "2027-01-22-0",
+"opcjonalne": false
+},
+{
+"godzina": "07:45",
+"miejsce": "sigiriya",
+"opis": "Climb the rock, 2.5–3 h, ticket USD 35, ticket office opens at 7:00",
+"status": "plan",
+"id": "2027-01-22-1",
+"opcjonalne": false
+},
+{
+"godzina": "12:15",
+"miejsce": "polonnaruwa_kasa",
+"opis": "Lunch, ticket about USD 30, bike hire",
+"status": "plan",
+"id": "2027-01-22-2",
+"opcjonalne": false
+},
+{
+"godzina": "15:00",
+"miejsce": "gal_vihara",
+"opis": "Gal Vihara statues",
+"status": "plan",
+"id": "2027-01-22-3",
+"opcjonalne": false
+},
+{
+"godzina": "16:15",
+"miejsce": "polonnaruwa_kasa",
+"opis": "Leave for Kandy, about 3.5 h (estimate)",
+"status": "plan",
+"id": "2027-01-22-4",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "dambulla",
+"opis": "Instead of Polonnaruwa, not as an extra",
+"status": "opcja",
+"uwaga": "Ticket sales end at about 17:00; some sources mention a break from 11:30 to 13:00.",
+"id": "2027-01-22-5",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 3,
+"data": "2027-01-23",
+"dzien_tygodnia": "Saturday",
+"tytul": "Kandy: gardens, lake, city",
+"nocleg": "h_kandy",
+"uwagi": [],
+"punkty": [
+{
+"godzina": "08:30",
+"miejsce": "ogrod",
+"opis": "Botanic gardens, LKR 3,540, open from 7:30",
+"status": "plan",
+"id": "2027-01-23-0",
+"opcjonalne": false
+},
+{
+"godzina": "12:00",
+"miejsce": "jezioro_kandy",
+"opis": "Kandy and a walk around the lake",
+"status": "plan",
+"id": "2027-01-23-1",
+"opcjonalne": false
+},
+{
+"godzina": "18:00",
+"miejsce": "zab",
+"opis": "Evening puja 18:30–20:00, LKR 3,000, shoulders and legs covered",
+"status": "rekomendacja",
+"id": "2027-01-23-2",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "pinnawala",
+"opis": "Elephant sanctuary, ticket USD 17.70",
+"status": "opcja",
+"uwaga": "About 40 km from Kandy. Animal organisations and guidebooks criticise the conditions; you will see elephants in Udawalawe anyway.",
+"id": "2027-01-23-3",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 4,
+"data": "2027-01-24",
+"dzien_tygodnia": "Sunday",
+"tytul": "Train through the hills to Ella",
+"nocleg": "h_ella",
+"uwagi": [
+"The only open section is Nanu Oya–Ella–Badulla. Confirm the timetable the day before (tel. 1971)."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "h_kandy",
+"opis": "Leave by car, about 3–3.5 h (estimate; the PDF says 2–3 h)",
+"status": "plan",
+"id": "2027-01-24-0",
+"opcjonalne": false
+},
+{
+"godzina": "12:30",
+"miejsce": "gregory",
+"opis": "Lunch in Nuwara Eliya",
+"status": "rekomendacja",
+"id": "2027-01-24-1",
+"opcjonalne": false
+},
+{
+"godzina": "13:45",
+"miejsce": "nanuoya",
+"opis": "Nanu Oya Station: buy tickets at the counter, cash only",
+"status": "rekomendacja",
+"uwaga": "Boarding here instead of at Ambewela gives you a better chance of a seat; Ambewela is about 30 min further along the same line.",
+"id": "2027-01-24-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:30",
+"miejsce": "nanuoya",
+"opis": "Train 1015 to Ella (daily except Wednesday)",
+"status": "plan",
+"id": "2027-01-24-3",
+"opcjonalne": false
+},
+{
+"godzina": "15:00",
+"miejsce": "ambewela",
+"opis": "The train passes Ambewela (approx.); you can board here, as in the PDF",
+"status": "plan",
+"id": "2027-01-24-4",
+"opcjonalne": false
+},
+{
+"godzina": "16:55",
+"miejsce": "ella_st",
+"opis": "Arrive in Ella. Best views: right-hand side, on the stretch to Haputale",
+"status": "plan",
+"id": "2027-01-24-5",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "h_ella",
+"opis": "Hotel, then an evening walk around Ella",
+"status": "plan",
+"uwaga": "Sunset is at 18:11, so the bridge is better left for the next day.",
+"id": "2027-01-24-6",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Early start to Ambewela (2–3 h), train Ambewela–Ella, walk around Ella, the bridge."
+},
+{
+"nr": 5,
+"data": "2027-01-25",
+"dzien_tygodnia": "Monday",
+"tytul": "Tea, the bridge and Little Adam’s Peak",
+"nocleg": "h_ella",
+"uwagi": [
+"Udawalawe has moved to 26 January."
+],
+"punkty": [
+{
+"godzina": "05:00",
+"miejsce": "h_ella",
+"opis": "Leave for Lipton’s Seat",
+"status": "rekomendacja",
+"id": "2027-01-25-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:30",
+"miejsce": "lipton",
+"opis": "Morning view before the clouds roll in",
+"status": "rekomendacja",
+"id": "2027-01-25-1",
+"opcjonalne": false
+},
+{
+"godzina": "08:30",
+"miejsce": "dambatenne",
+"opis": "Tea factory; check on site whether tours are running",
+"status": "rekomendacja",
+"id": "2027-01-25-2",
+"opcjonalne": false
+},
+{
+"godzina": "11:15",
+"miejsce": "nine_arch",
+"opis": "Nine Arch Bridge, train at about 11:30–12:00; another at about 17:00–17:30",
+"status": "plan",
+"id": "2027-01-25-3",
+"opcjonalne": false
+},
+{
+"godzina": "11:25",
+"miejsce": "ella_st",
+"opis": "Short train ride Ella–Demodara across the bridge itself, back by tuk-tuk",
+"status": "opcja",
+"uwaga": "Instead of watching the bridge from below at 11:15. Confirm the time at the station.",
+"id": "2027-01-25-4",
+"opcjonalne": true
+},
+{
+"godzina": "16:00",
+"miejsce": "little_adam",
+"opis": "Easy trail, free entry",
+"status": "rekomendacja",
+"id": "2027-01-25-5",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Elephant Transit Home and Udawalawe National Park; the Lipton plantation on the way back if there is time."
+},
+{
+"nr": 6,
+"data": "2027-01-26",
+"dzien_tygodnia": "Tuesday",
+"tytul": "Elephants in Udawalawe, then on to the ocean",
+"nocleg": "h_mirissa",
+"uwagi": [
+"The stop in Udawalawe has to be agreed with the driver."
+],
+"punkty": [
+{
+"godzina": "06:00",
+"miejsce": "h_ella",
+"opis": "Leave by private transfer, about 2–2.5 h",
+"status": "plan",
+"id": "2027-01-26-0",
+"opcjonalne": false
+},
+{
+"godzina": "09:00",
+"miejsce": "eth",
+"opis": "Baby elephant feeding (9:00, 12:00, 15:00, 18:00), about USD 5",
+"status": "rekomendacja",
+"id": "2027-01-26-1",
+"opcjonalne": false
+},
+{
+"godzina": "09:45",
+"miejsce": "udawalawe",
+"opis": "Jeep safari, about 3 h; entry about USD 47 solo, cheaper in a group, plus the jeep",
+"status": "rekomendacja",
+"id": "2027-01-26-2",
+"opcjonalne": false
+},
+{
+"godzina": "16:00",
+"miejsce": "h_mirissa",
+"opis": "Arrive in Mirissa, about 2.5 h drive",
+"status": "plan",
+"id": "2027-01-26-3",
+"opcjonalne": false
+}
+],
+"wersja_z_pdf": "Morning departure south by confirmed private transfer."
+},
+{
+"nr": 7,
+"data": "2027-01-27",
+"dzien_tygodnia": "Wednesday",
+"tytul": "Beach day in Mirissa",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Beach and rest",
+"status": "plan",
+"id": "2027-01-27-0",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "coconut",
+"opis": "Sunset 18:16",
+"status": "rekomendacja",
+"id": "2027-01-27-1",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 8,
+"data": "2027-01-28",
+"dzien_tygodnia": "Thursday",
+"tytul": "Day trip to Galle",
+"nocleg": "h_mirissa",
+"uwagi": [
+"This day can be swapped with any other."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "fort_galle",
+"opis": "Galle harbour and fort, about 1 h drive",
+"status": "plan",
+"id": "2027-01-28-0",
+"opcjonalne": false
+},
+{
+"godzina": "17:00",
+"miejsce": "latarnia_galle",
+"opis": "Walk along the ramparts",
+"status": "plan",
+"id": "2027-01-28-1",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 9,
+"data": "2027-01-29",
+"dzien_tygodnia": "Friday",
+"tytul": "Beach or whales",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Beach time",
+"status": "plan",
+"id": "2027-01-29-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:30",
+"miejsce": "port_mirissa",
+"opis": "Whale watching trip, 4–5 h, about USD 55; season November–April",
+"status": "opcja",
+"id": "2027-01-29-1",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 10,
+"data": "2027-01-30",
+"dzien_tygodnia": "Saturday",
+"tytul": "Free day",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Rest",
+"status": "plan",
+"id": "2027-01-30-0",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 11,
+"data": "2027-01-31",
+"dzien_tygodnia": "Sunday",
+"tytul": "Free day and packing",
+"nocleg": "h_mirissa",
+"uwagi": [],
+"punkty": [
+{
+"godzina": null,
+"miejsce": "plaza_mirissa",
+"opis": "Rest",
+"status": "plan",
+"id": "2027-01-31-0",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 12,
+"data": "2027-02-01",
+"dzien_tygodnia": "Monday",
+"tytul": "Coastal train to Colombo",
+"nocleg": "h_colombo",
+"uwagi": [
+"Timetable checked as of October 2026: confirm the day before."
+],
+"punkty": [
+{
+"godzina": "08:45",
+"miejsce": "h_mirissa",
+"opis": "Leave for Galle",
+"status": "plan",
+"id": "2027-02-01-0",
+"opcjonalne": false
+},
+{
+"godzina": "10:50",
+"miejsce": "galle_st",
+"opis": "Train 8085, sit on the left (sea side)",
+"status": "plan",
+"uwaga": "Next fast train: 14:50, reaching Colombo at 17:10. No reservation, buy tickets at the counter.",
+"id": "2027-02-01-1",
+"opcjonalne": false
+},
+{
+"godzina": "13:08",
+"miejsce": "fort_st",
+"opis": "Arrive at Colombo Fort",
+"status": "plan",
+"id": "2027-02-01-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:00",
+"miejsce": "h_colombo",
+"opis": "Hotel",
+"status": "plan",
+"id": "2027-02-01-3",
+"opcjonalne": false
+}
+]
+},
+{
+"nr": 13,
+"data": "2027-02-02",
+"dzien_tygodnia": "Tuesday",
+"tytul": "Colombo",
+"nocleg": "h_colombo",
+"uwagi": [
+"Traffic disruption is possible because of rehearsals for Independence Day (4 February)."
+],
+"punkty": [
+{
+"godzina": "09:00",
+"miejsce": "meczet",
+"opis": "Red Mosque and Pettah Market",
+"status": "rekomendacja",
+"id": "2027-02-02-0",
+"opcjonalne": false
+},
+{
+"godzina": "10:30",
+"miejsce": "gangaramaya",
+"opis": "Gangaramaya Temple",
+"status": "rekomendacja",
+"id": "2027-02-02-1",
+"opcjonalne": false
+},
+{
+"godzina": "11:45",
+"miejsce": "muzeum",
+"opis": "National Museum",
+"status": "rekomendacja",
+"id": "2027-02-02-2",
+"opcjonalne": false
+},
+{
+"godzina": "14:00",
+"miejsce": "h_colombo",
+"opis": "Relaxed afternoon",
+"status": "plan",
+"id": "2027-02-02-3",
+"opcjonalne": false
+},
+{
+"godzina": "17:30",
+"miejsce": "galle_face",
+"opis": "Sunset",
+"status": "rekomendacja",
+"id": "2027-02-02-4",
+"opcjonalne": false
+},
+{
+"godzina": null,
+"miejsce": "lotus",
+"opis": "Observation deck",
+"status": "opcja",
+"id": "2027-02-02-5",
+"opcjonalne": true
+}
+]
+},
+{
+"nr": 14,
+"data": "2027-02-03",
+"dzien_tygodnia": "Wednesday",
+"tytul": "Flight home",
+"nocleg": null,
+"uwagi": [],
+"punkty": [
+{
+"godzina": "05:15",
+"miejsce": "h_colombo",
+"opis": "Leave for the airport; book the transfer the day before",
+"status": "plan",
+"id": "2027-02-03-0",
+"opcjonalne": false
+},
+{
+"godzina": "06:15",
+"miejsce": "cmb",
+"opis": "Check-in, 3 h before the flight",
+"status": "plan",
+"id": "2027-02-03-1",
+"opcjonalne": false
+},
+{
+"godzina": "09:25",
+"miejsce": "cmb",
+"opis": "TK1131 departs, Istanbul 15:55",
+"status": "plan",
+"id": "2027-02-03-2",
+"opcjonalne": false
+}
+]
+}
+],
+"loty": [
+{
+"nr": "TK1130",
+"z": "IST",
+"do": "CMB",
+"wylot": "2027-01-20T21:10+03:00",
+"przylot": "2027-01-21T07:55+05:30"
+},
+{
+"nr": "TK1131",
+"z": "CMB",
+"do": "IST",
+"wylot": "2027-02-03T09:25+05:30",
+"przylot": "2027-02-03T15:55+03:00"
+}
+],
+"polecane": [
+{
+"miejsce": "demodara",
+"tytul": "Ride across the Nine Arch Bridge",
+"opis": "The Ella–Demodara train runs over the bridge itself and through the Demodara loop. Under 20 minutes (estimate), back by tuk-tuk.",
+"dzien": "2027-01-25"
+},
+{
+"miejsce": "pidurangala",
+"tytul": "Pidurangala",
+"opis": "A rock with a view of Sigiriya. An alternative for anyone who doesn’t want to pay USD 35.",
+"dzien": "2027-01-22"
+},
+{
+"miejsce": "adisham",
+"tytul": "Adisham Bungalow",
+"opis": "An English-style house near Haputale, close to Lipton’s Seat. Check the opening hours.",
+"dzien": "2027-01-25"
+},
+{
+"miejsce": "ravana",
+"tytul": "Ravana Falls",
+"opis": "By the road south from Ella, free entry. Don’t climb the rocks: there was a fatal accident there in September 2026.",
+"dzien": "2027-01-26"
+},
+{
+"miejsce": "jungle_beach",
+"tytul": "Jungle Beach",
+"opis": "A small beach near Galle, good for a swim break.",
+"dzien": "2027-01-28"
+},
+{
+"miejsce": "handunugoda",
+"tytul": "Handunugoda Tea Estate",
+"opis": "Tea between Mirissa and Galle, in case Lipton drops out of the plan.",
+"dzien": "2027-01-28"
+},
+{
+"miejsce": "port_mirissa",
+"tytul": "Whales",
+"opis": "Raja & the Whales, about USD 54, departs at about 6:30, 4–5 h. Known for keeping their distance from the whales.",
+"dzien": "2027-01-29"
+}
+],
+"jedzenie": [
+{
+"miejsce": "balaji",
+"opis": "Dosa with sambar, cheap, in the centre",
+"zrodlo_rok": 2017
+},
+{
+"miejsce": "empire",
+"opis": "Chicken with rice and curry, next to the Temple of the Tooth",
+"zrodlo_rok": 2017
+},
+{
+"miejsce": "matey",
+"opis": "Small home-style curries, kottu, fried okra",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "chill",
+"opis": "Sri Lankan and Western food",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "dewmini",
+"opis": "Roti made to order; also cooking classes, about LKR 5,000",
+"zrodlo_rok": 2026
+},
+{
+"miejsce": "church",
+"opis": "Sri Lankan dishes and cocktails in the Fort, air-conditioned",
+"zrodlo_rok": 2025
+},
+{
+"miejsce": "crab",
+"opis": "Crab in the Dutch Hospital, expensive; book well in advance",
+"zrodlo_rok": 2026
+}
+],
+"zalatwic": [
+{
+"kiedy": "now",
+"co": "ETA for every person (children too) at eta.gov.lk; free for Polish passports, 30 days"
+},
+{
+"kiedy": "now",
+"co": "Agree with the driver for 24 January to go to Nanu Oya instead of Ambewela"
+},
+{
+"kiedy": "now",
+"co": "Agree a stop in Udawalawe with the 26 January transfer and book a jeep"
+},
+{
+"kiedy": "now",
+"co": "Check the exact address of the Kandy hotel in the confirmation"
+},
+{
+"kiedy": "within 3 days before arrival",
+"co": "Online arrival card, free, eservices.immigration.gov.lk"
+},
+{
+"kiedy": "23 January",
+"co": "Confirm the 14:30 train from Nanu Oya (tel. 1971)"
+},
+{
+"kiedy": "31 January",
+"co": "Confirm the 10:50 train from Galle"
+},
+{
+"kiedy": "2 February",
+"co": "Book the airport transfer for 5:15"
+}
+],
+"praktyczne": [
+"In temples, cover your shoulders and knees; shoes stay at the entrance.",
+"Don’t pose with your back to Buddha statues.",
+"Carry cash in rupees: tuk-tuks, railway ticket counters, Dambulla, small eateries.",
+"Agree the tuk-tuk price before you set off, including waiting and the return. The USD 2 in the plan is for 1–3 km; the Three Temples loop is much longer.",
+"Dengue occurs across the whole country: use repellent. After any animal bite, see a doctor straight away (rabies).",
+"Mountain roads in daylight only; after heavy rain, check the warnings at nbro.gov.lk and meteo.gov.lk.",
+"Alcohol sales may be banned on 22 January and 4 February."
+],
+"ciekawostki": [
+"Lion Rock in Sigiriya rises about 180 m above its surroundings, and King Kashyapa’s 5th-century palace stood on top.",
+"The Nine Arch Bridge was built of stone, brick and cement, with no steel structure.",
+"Pattipola is the highest railway station in Sri Lanka, at about 1,890 m above sea level.",
+"On the Demodara loop, the track passes underneath itself.",
+"Thomas Lipton really did own plantations here: he bought Dambatenne in 1890.",
+"The full moon day (Poya) is always a public holiday in Sri Lanka.",
+"The calves at the Elephant Transit Home are released back into the wild, so you only watch them from a distance."
+],
+"klimat_styczen": [
+{
+"miejsce": "Kandy",
+"max_c": 27,
+"min_c": 19,
+"dni_z_deszczem": 6
+},
+{
+"miejsce": "Ella",
+"max_c": 27,
+"min_c": null,
+"dni_z_deszczem": 7,
+"uwaga": "The source gives both 13 and 19 °C at night: pack a warm layer"
+},
+{
+"miejsce": "Mirissa",
+"max_c": 30,
+"min_c": null,
+"opad_mm": 30,
+"morze_c": 28
+},
+{
+"miejsce": "Colombo",
+"max_c": 30,
+"min_c": null,
+"opad_mm": 40
+}
+],
+"zrodla": [
+{
+"temat": "Nanu Oya–Ella train, timetable",
+"url": "https://www.slrailwayforum.com/timetables/nanuoya-to-ella"
+},
+{
+"temat": "Trains to Kandy and Ella, status on 27 Dec 2026",
+"url": "https://byc.lk/colombo-kandy-ella-train-status-2026"
+},
+{
+"temat": "Galle–Colombo train",
+"url": "https://blog.reservations.lk/colombo-to-galle-train-guide/"
+},
+{
+"temat": "ETA",
+"url": "https://solonomads.com/guides/sri-lanka/visa"
+},
+{
+"temat": "Sigiriya, prices and hours",
+"url": "https://goplanready.com/sigiriya-entrance-fee/"
+},
+{
+"temat": "Polonnaruwa",
+"url": "https://www.thesrilankaguides.com/city/polonnaruwa/ancient-ruins/"
+},
+{
+"temat": "Dambulla",
+"url": "https://ouratravel.com/dambulla-cave-temple-guide/"
+},
+{
+"temat": "Kandy",
+"url": "https://ouratravel.com/kandy-in-one-day/"
+},
+{
+"temat": "Udawalawe",
+"url": "https://www.udawalawa.com/blog/udawalawe-jeep-safari-guide/"
+},
+{
+"temat": "Elephant Transit Home",
+"url": "https://www.udawalawa.com/blog/udawalawe-elephant-transit-home-guide/"
+},
+{
+"temat": "Ella",
+"url": "https://blog.reservations.lk/things-to-do-in-ella/"
+},
+{
+"temat": "Train status, link from Dawid",
+"url": "https://www.thecommonwanderer.com/blog/kandy-to-ella-train-guide"
+},
+{
+"temat": "Weather in Kandy",
+"url": "https://weather-and-climate.com/kandy-January-averages"
+},
+{
+"temat": "Restaurants in Ella",
+"url": "https://travelinsighter.com/best-restaurants-in-ella-sri-lanka/"
+},
+{
+"temat": "Restaurants in Mirissa",
+"url": "https://girlonazebra.com/restaurants-mirissa/"
+},
+{
+"temat": "Public holidays 2027",
+"url": "https://www.officeholidays.com/countries/sri-lanka/2027"
+}
+]
+}};
+const UI={pl:{
+ when:'21 stycznia – 3 lutego 2027',theme:'Motyw',light:'Jasny',dark:'Ciemny',nav:'Zakładki',
+ foot:'Sprawdzone w internecie 27 grudnia 2026. Rozkłady, ceny i godziny otwarcia się zmieniają, więc potwierdźcie je dzień wcześniej. Czasy przejazdów to szacunki. Odhaczenia zapisują się tylko na tym urządzeniu.',attr:'Mapy: © OpenStreetMap contributors, Overture Maps Foundation.',
+ sec:['Trasa','Jedzenie','Polecane','Pogoda','Ciekawostki','Praktyczne'],mon:['','stycznia','lutego'],ms:['','sty','lut'],wd:['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],
+ count:n=>n>1?`Za ${n} dni`:'Już jutro',dayOf:n=>`Dzień ${n} z 14`,over:'Do następnego razu',day:'Dzień',of:'z',done:'zrobione',Done:'Zrobione',reset:'Wyczyść',
+ gm:'Otwórz w Mapach Google',gr:'Trasa w Mapach Google',nomap:'Mapa się nie wczytała. Odświeżcie stronę.',mapOf:'Mapa',mapAll:'Mapa całej trasy',airport:'Lotnisko',mapNo:'Numer na mapie',hotel:'Hotel',map:'Mapa',prop:'propozycja',
+ view:{},fits:(n,d)=>`Pasuje do dnia ${n}, ${d}`,capL:'Linia ciągła: przejazd drogą, orientacyjnie. ',capR:'Kropki: pociąg. ',capN:'Dotknięcie numeru pokazuje punkt planu, H to hotel.',
+ opt:'Opcjonalnie',stay:'Nocleg',recd:'Polecane na ten dzień',pdf:'Co było w pierwotnym PDF',capAll:'Linie ciągłe: przejazdy między noclegami. Przerywane: wycieczki. Kropki: pociąg. Dotknięcie miejsca otwiera jego dzień.',
+ bases:'Cztery bazy, 13 nocy',noc:n=>n+(n<5?' noce':' nocy'),inout:(a,b)=>`od ${a}, do ${b}`,tel:'tel.',fl:'Loty',dep:'wylot',arr:'przylot',local:'Godziny lokalne.',
+ foodL:'Miejsca po drodze, wybrane z przewodników. Przy starszych źródłach sprawdźcie, czy lokal nadal działa.',old:y=>`źródło z ${y} r., sprawdźcie`,recL:'Dodatki na wolny czas. Żaden nie jest obowiązkowy.',
+ wxL:'Typowy przełom stycznia i lutego, a nie prognoza. Słońce zachodzi ok. 18:10–18:20.',wday:'w dzień',wnight:'w nocy',rain:'Dni z deszczem w miesiącu',mm:n=>`Opad: ok. ${n} mm w miesiącu`,sea:'Woda w oceanie',wq:'pogoda',fc:'Aktualna prognoza',warn:'Ostrzeżenia przed ulewami i osuwiskami:',and:'i',
+ did:'Czy wiecie, że…',next:'Kolejna ciekawostka',todo:'Do załatwienia',know:'Dobrze wiedzieć',src:'Źródła'},
+en:{
+ when:'21 January – 3 February 2027',theme:'Theme',light:'Light',dark:'Dark',nav:'Tabs',
+ foot:'Checked online on 27 December 2026. Timetables, prices and opening hours change, so confirm them the day before. Travel times are estimates. Ticks are saved on this device only.',attr:'Maps: © OpenStreetMap contributors, Overture Maps Foundation.',
+ sec:['Route','Food','Extras','Weather','Trivia','Tips'],mon:['','January','February'],ms:['','Jan','Feb'],wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+ count:n=>n>1?`${n} days to go`:'Tomorrow!',dayOf:n=>`Day ${n} of 14`,over:'Until next time',day:'Day',of:'of',done:'done',Done:'Done',reset:'Clear',
+ gm:'Open in Google Maps',gr:'Route in Google Maps',nomap:'The map did not load. Please refresh the page.',mapOf:'Map',mapAll:'Map of the whole route',airport:'Airport',mapNo:'Number on the map',hotel:'Hotel',map:'Map',prop:'suggestion',
+ view:{'Cały dzień':'Whole day','Trzy Świątynie':'Three Temples','Trasa pociągu':'Train route','Ella z bliska':'Ella close-up','Fort Galle':'Galle Fort'},fits:(n,d)=>`Fits day ${n}, ${d}`,capL:'Solid line: approximate road route. ',capR:'Dots: train. ',capN:'Tap a number to see its stop in the plan; H is the hotel.',
+ opt:'Optional',stay:'Where we stay',recd:'Extras for this day',pdf:'What the original PDF said',capAll:'Solid lines: transfers between hotels. Dashed: day trips. Dots: train. Tap a place to open its day.',
+ bases:'Four bases, 13 nights',noc:n=>n+' nights',inout:(a,b)=>`check-in from ${a}, check-out by ${b}`,tel:'tel.',fl:'Flights',dep:'departs',arr:'arrives',local:'Local times.',
+ foodL:'Places along the way, picked from travel guides. Where the source is older, check that the place is still open.',old:y=>`source from ${y}, please check`,recL:'Ideas for free time. None of them are required.',
+ wxL:'Typical for late January and early February, not a forecast. Sunset is at about 18:10–18:20.',wday:'by day',wnight:'at night',rain:'Rainy days in the month',mm:n=>`Rainfall: about ${n} mm in the month`,sea:'Sea temperature',wq:'weather',fc:'Current forecast',warn:'Heavy rain and landslide warnings:',and:'and',
+ did:'Did you know…',next:'Another fact',todo:'To do',know:'Good to know',src:'Sources'}};
+let L,U,D,P,DAYS;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=k=>P[k].nazwa.replace(/ \((w|in the) PDF.*?\)/,'');
+const BASE={h_kandy:'kandy',h_ella:'ella',h_mirissa:'mirissa',h_colombo:'colombo'},CN={kandy:'Kandy',ella:'Ella',mirissa:'Mirissa',colombo:'Colombo'};
+const mkDays=()=>D.dni.map(d=>({...d,key:'dzien-'+d.nr,base:BASE[d.nocleg]||'colombo',wd:new Date(d.data+'T12:00Z').getUTCDay(),dd:+d.data.slice(8),mm:+d.data.slice(5,7)}));
+const SEC=['trasa','jedzenie','polecane','pogoda','ciekawostki','praktyczne'],ALL=[...SEC,...DATA.pl.dni.map(d=>'dzien-'+d.nr)];
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TICK=get('sl-ticks',{});let cur='trasa',view=0,tf=Math.floor(Math.random()*DATA.pl.ciekawostki.length);
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const day=k=>DAYS.find(d=>d.key===k),byDate=x=>DAYS.find(d=>d.data===x),short=d=>`${d.dd} ${U.ms[d.mm]}`;
+// Hotele po nazwie, reszta po współrzędnych
+const Q=k=>{const p=P[k];return encodeURIComponent(p.typ==='hotel'||p.typ==='jedzenie'?nm(k)+(p.adres?', '+p.adres:'')+', Sri Lanka':p.lat+','+p.lon)};
+const G=k=>'https://www.google.com/maps/search/?api=1&query='+Q(k);
+const A=(u,t,c='')=>`<a ${c?`class="${c}" `:''}href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+function dirs(d){let s=[];for(const p of d.punkty)if(!p.opcjonalne&&p.miejsce!=='ambewela'&&s.at(-1)!==p.miejsce)s.push(p.miejsce);
+ if(s.length>2&&s.at(-1)===d.nocleg&&s.indexOf(d.nocleg)<s.length-1)s.pop();
+ if(s.length<2)return A(G(s[0]),U.gm,'btn');
+ const w=s.slice(1,-1);return A(`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${Q(s[0])}&destination=${Q(s.at(-1))}${w.length?'&waypoints='+w.map(Q).join('%7C'):''}`,U.gr,'btn')}
+// Mapy: gotowe ścieżki z maps.js, viewBox 1000 × h
+const p=(d,a)=>d?`<path d="${d}" ${a}/>`:'';
+function base(m,c){const z=m.w<12?1.7:1,l='class="lin" stroke="var(--';
+ return p(m.land,'fill="var(--land)"')+p(m.forest,'fill="var(--forest)"')+p(m.beach,'fill="var(--beach)"')+p(m.water,'class="wat"')+p(m.river,l+'water)" stroke-width="4"')
+ +p(m.D,l+'road2)" stroke-width="5"')+p(m.C,l+`road)" stroke-width="${4*z}"`)+p(m.B,l+`road)" stroke-width="${6*z}"`)+p(m.A,l+'mroad)" stroke-width="9"')
+ +p(m.rail,l+'rail)" stroke-width="3.5" stroke-dasharray="12 7"')
+ +m.rt.map(([k,d])=>k==='r'?p(d,l+`land)" stroke-width="17"`)+p(d,`class="lin" stroke="${c}" stroke-width="10" stroke-dasharray="3 17"`):p(d,l+`land)" stroke-width="${k==='t'?10:15}"`)+p(d,`class="lin" stroke="${c}" stroke-width="${k==='t'?5:9}"${k==='t'?' stroke-dasharray="14 12"':''}`)).join('')}
+const NUMS=d=>{const n={},o={};let i=0;for(const s of [...d.punkty].sort((a,b)=>a.opcjonalne-b.opcjonalne))if(!n[s.miejsce]){n[s.miejsce]=++i;if(s.opcjonalne)o[s.miejsce]=1}return{n,o}};
+function dayMap(d){const M=window.MAPS;if(!M)return'<p class="note">'+U.nomap+'</p>';
+ const m=(M[d.dd]||M[27])[view]||(M[d.dd]||M[27])[0],{n,o}=NUMS(d),R=43;
+ if(d.nocleg&&!n[d.nocleg])n[d.nocleg]='H';const ks=Object.keys(n).filter(k=>m.pt[k]).map(k=>({k,x:m.pt[k][0],y:m.pt[k][1],a:m.pt[k]}));
+ for(let t=0;t<80;t++)for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=ks[i],b=ks[j];let dx=b.x-a.x,dy=b.y-a.y,q=Math.hypot(dx,dy);if(q>=2*R)continue;if(q<1){dx=1;dy=.4;q=1}const s=(2*R-q)/2/q+.002;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s}
+ for(const a of ks){a.x=Math.min(955,Math.max(45,a.x));a.y=Math.min(m.h-45,Math.max(45,a.y))}
+ const used=ks.map(a=>[a.x-R,a.y-R,a.x+R,a.y+R]),tw=[];
+ for(const [t,x,y] of m.t){const w=t.length*18,b=[x-w/2,y-34,x+w/2,y+6];if(b[0]<8||b[2]>992||b[1]<5||b[3]>m.h-8||used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;used.push(b);tw.push(`<text class="tw" x="${x}" y="${y}" text-anchor="middle">${esc(t)}</text>`)}
+ const c=`var(--${d.base})`;
+ return `<svg viewBox="0 0 1000 ${m.h}" role="group" aria-label="${U.mapOf}: ${esc(d.tytul)}">${base(m,c)}${tw.join('')}${ks.map(a=>Math.hypot(a.x-a.a[0],a.y-a.a[1])>12?`<path d="M${a.a}L${a.x} ${a.y}" stroke="var(--ink)" stroke-width="4"/><circle cx="${a.a[0]}" cy="${a.a[1]}" r="8" fill="var(--ink)"/>`:'').join('')}${ks.map(a=>`<g class="mk" transform="translate(${a.x} ${a.y})" data-go="${a.k}" tabindex="0" role="button" aria-label="${n[a.k]==='H'?U.hotel:n[a.k]}: ${esc(nm(a.k))}"><g class="z"><circle r="58" fill="transparent"/><circle r="37" fill="${o[a.k]?'var(--card)':c}" stroke="${o[a.k]?c:'var(--card)'}" stroke-width="6"/><text y="14" fill="${o[a.k]?c:'var(--bg)'}">${n[a.k]}</text></g></g>`).join('')}</svg>`}
+// [miejsce, podpis, dzień, dx, dy, kotwica, baza?]
+const OV=[['h_kandy','Kandy',1,0,-34,'middle',1],['h_ella','Ella',5,32,4,'start',1],['h_mirissa','Mirissa',7,0,58,'middle',1],['h_colombo','Colombo',13,30,40,'start',1],['cmb','',1,24,-10,'start'],['sigiriya','Sigiriya',2,-4,-24,'middle'],['polonnaruwa_kasa','Polonnaruwa',2,0,44,'middle'],['nanuoya','Nanu Oya',4,-22,8,'end'],['udawalawe','Udawalawe',6,26,10,'start'],['fort_galle','Galle',8,-10,48,'middle']];
+function overMap(){const M=window.MAPS;if(!M)return'<p class="note">'+U.nomap+'</p>';const m=M.all[0];
+ return `<svg viewBox="0 0 1000 ${m.h}" role="group" aria-label="${U.mapAll}">${base(m,'var(--accent)')}${OV.map(([k,t,n,x,y,a,b])=>{const c=b?`var(--${BASE[k]})`:'var(--ink)',q=m.pt[k];return `<g class="mk" transform="translate(${q})" data-tab="dzien-${n}" tabindex="0" role="button" aria-label="${t||U.airport}, ${U.day} ${n}"><circle r="55" fill="transparent"/><circle r="${b?21:12}" fill="${c}" stroke="var(--card)" stroke-width="6"/><text class="lb${b?'':' s'}" x="${x}" y="${y}" style="text-anchor:${a}">${t||U.airport}</text></g>`}).join('')}</svg>`}
+const NUMc=(s,N)=>`<span class="num${N.o[s.miejsce]?' o':''}" aria-label="${U.mapNo}: ${N.n[s.miejsce]}">${N.n[s.miejsce]}</span>`;
+const stop=(s,N)=>`<li class="stop${TICK[s.id]?' done':''}" data-p="${s.miejsce}"><label class="cb"><input type="checkbox" id="t-${s.id}" data-id="${s.id}" ${TICK[s.id]?'checked':''} aria-label="${U.Done}: ${esc(nm(s.miejsce))}"></label><time>${s.godzina||'–'}</time><div><h4>${esc(nm(s.miejsce))}${s.status==='rekomendacja'?' <span class="tag">'+U.prop+'</span>':''}</h4><p>${esc(s.opis)}</p>${s.uwaga?`<p class="al">${esc(s.uwaga)}</p>`:''}${A(G(s.miejsce),U.map)}</div>${NUMc(s,N)}</li>`;
+const rec=r=>{const d=byDate(r.dzien);return `<li><h4>${esc(r.tytul)}</h4><p>${esc(r.opis)}</p><div class="lk">${A(G(r.miejsce),U.map)}${d&&d.key!==cur?`<a href="#${d.key}">${U.fits(d.nr,short(d))}</a>`:''}</div></li>`};
+const cnt=d=>[d.punkty.filter(s=>TICK[s.id]).length,d.punkty.length];
+function dayPane(d){const N=NUMS(d),mn=d.punkty.filter(s=>!s.opcjonalne),op=d.punkty.filter(s=>s.opcjonalne),rc=D.polecane.filter(r=>r.dzien===d.data),[a,b]=cnt(d),ms=(window.MAPS||{})[d.dd]||[],i=DAYS.indexOf(d),pv=DAYS[i-1],nx=DAYS[i+1];
+ return `<div class="head"><div><p class="sub">${U.day} ${d.nr} · ${d.dzien_tygodnia}, ${d.dd} ${U.mon[d.mm]}</p><h2>${esc(d.tytul)}</h2></div><div class="cnt">${a} ${U.of} ${b} ${U.done} &nbsp;<button class="txt" id="reset">${U.reset}</button></div></div>
+ <div class="cols" style="--c:var(--${d.base})"><div class="stick"><div class="map">${dayMap(d)}</div><div class="mbar">${ms.length>1?ms.map((m,j)=>`<button class="btn" data-view="${j}" aria-pressed="${j===view}">${esc(U.view[m.n]||m.n)}</button>`).join(''):''}${dirs(d)}</div><p class="cap">${(ms[view]?.rt.length?U.capL:'')+(ms[view]?.rt.some(r=>r[0]==='r')?U.capR:'')+U.capN}</p></div>
+ <div>${d.uwagi.map(u=>`<p class="note">${esc(u)}</p>`).join('')}<ol class="stops">${mn.map(s=>stop(s,N)).join('')}</ol>${op.length?`<h3 class="oh">${U.opt}</h3><ol class="stops">${op.map(s=>stop(s,N)).join('')}</ol>`:''}
+ ${d.nocleg?`<h3 class="oh">${U.stay}</h3><div class="box" data-p="${d.nocleg}"><h4>${esc(nm(d.nocleg))}</h4><p class="sub">${esc(P[d.nocleg].adres)}</p><div class="lk">${A(G(d.nocleg),U.map)}${A(P[d.nocleg].link,'Booking')}</div></div>`:''}
+ ${rc.length?`<h3 class="oh">${U.recd}</h3><ul class="cards">${rc.map(rec).join('')}</ul>`:''}
+ ${d.wersja_z_pdf?`<details><summary>${U.pdf}</summary><p class="sub">${esc(d.wersja_z_pdf)}</p></details>`:''}</div></div>
+ <div class="pn">${pv?`<a class="btn" href="#${pv.key}">← ${U.wd[pv.wd]} ${short(pv)}</a>`:'<span></span>'}${nx?`<a class="btn" href="#${nx.key}">${U.wd[nx.wd]} ${short(nx)} →</a>`:''}</div>`}
+const STAY=[['h_kandy','21–24',[1],3],['h_ella','24–26',[1],2],['h_mirissa','26–1',[1,2],6],['h_colombo','1–3',[2],2]];
+const fd=s=>`${s.slice(8,10)}.${s.slice(5,7)}, ${s.slice(11,16)}`;
+const PANE={
+ trasa:()=>`<div class="cols over"><div><div class="map">${overMap()}</div><p class="cap">${U.capAll}</p></div>
+ <div><h2 style="margin-bottom:14px">${U.bases}</h2><ul class="stay">${STAY.map(([k,d,m,n])=>{const q=P[k];return `<li style="--c:var(--${BASE[k]})"><div class="dt"><b>${d}</b>${m.map(x=>U.ms[x]).join('/')}</div><div><h4>${CN[BASE[k]]}: ${esc(nm(k).replace(/, Kandy$/,''))}</h4><p class="sub">${U.noc(n)} · ${esc(q.adres)}${q.check_in?` · ${U.inout(q.check_in,q.check_out)}`:''}${q.telefon?` · ${U.tel} ${esc(q.telefon)}`:''}</p>${q.uwaga?`<p class="tag w" style="margin-top:6px;white-space:normal">${esc(q.uwaga)}</p>`:''}<div class="lk">${A(G(k),U.map)}${A(q.link,'Booking')}</div></div></li>`}).join('')}</ul>
+ <h3 class="oh">${U.fl}</h3><div class="fl">${D.loty.map(f=>`<div><b>${f.z} → ${f.do}<br>${f.nr}</b><span>${U.dep} ${fd(f.wylot)}<br>${U.arr} ${fd(f.przylot)}</span></div>`).join('')}</div><p class="cap">${U.local}</p></div></div>`,
+ jedzenie:()=>`<h2>${U.sec[1]}</h2><p class="lead">${U.foodL}</p><ul class="cards">${D.jedzenie.map(f=>`<li><h4>${esc(nm(f.miejsce))}</h4><p>${esc(f.opis)}</p>${f.zrodlo_rok<2025?`<div><span class="tag w">${U.old(f.zrodlo_rok)}</span></div>`:''}${A(G(f.miejsce),U.map)}</li>`).join('')}</ul>`,
+ polecane:()=>`<h2>${U.sec[2]}</h2><p class="lead">${U.recL}</p><ul class="cards">${D.polecane.map(rec).join('')}</ul>`,
+ pogoda:()=>`<h2>${U.sec[3]}</h2><p class="lead">${U.wxL}</p><div class="wx">${D.klimat_styczen.map(k=>`<div class="box" style="--c:var(--${k.miejsce.toLowerCase()})"><h4>${k.miejsce}</h4><div class="big">${k.max_c}°C</div><p class="sub">${U.wday}${k.min_c?`, ${k.min_c}°C ${U.wnight}`:''}</p>${k.dni_z_deszczem?`<p>${U.rain}: ${k.dni_z_deszczem}</p>`:''}${k.opad_mm?`<p>${U.mm(k.opad_mm)}</p>`:''}${k.morze_c?`<p>${U.sea}: ${k.morze_c}°C</p>`:''}${k.uwaga?`<p class="sub">${esc(k.uwaga)}</p>`:''}${A('https://www.google.com/search?q='+encodeURIComponent(U.wq+' '+k.miejsce+' Sri Lanka'),U.fc)}</div>`).join('')}</div><p class="lead" style="margin-top:16px">${U.warn} ${A('https://meteo.gov.lk','meteo.gov.lk')} ${U.and} ${A('https://nbro.gov.lk','nbro.gov.lk')}.</p>`,
+ ciekawostki:()=>`<div class="feat"><p>${U.did}</p><p class="big">${esc(D.ciekawostki[tf])}</p><button id="next">${U.next}</button></div><ul class="cards">${D.ciekawostki.map(x=>`<li><p>${esc(x)}</p></li>`).join('')}</ul>`,
+ praktyczne:()=>`<h2 style="margin-bottom:16px">${U.sec[5]}</h2><div class="cols"><div class="box"><h3>${U.todo}</h3><ul class="todo">${D.zalatwic.map((z,i)=>`<li${TICK['z'+i]?' class="done"':''}><label><input type="checkbox" id="t-z${i}" data-id="z${i}" ${TICK['z'+i]?'checked':''}><span><span class="tag w">${esc(z.kiedy)}</span><p>${esc(z.co)}</p></span></label></li>`).join('')}</ul></div><div class="box"><h3>${U.know}</h3><ul>${D.praktyczne.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><details style="margin-top:14px"><summary>${U.src}</summary><ul class="cards">${D.zrodla.map(z=>`<li>${A(z.url,z.temat)}</li>`).join('')}</ul></details>`};
+function tabs(){$('secs').innerHTML=SEC.map((k,i)=>`<button role="tab" id="tab-${k}" data-tab="${k}" aria-controls="pane" aria-selected="${k===cur}">${U.sec[i]}</button>`).join('');
+ $('days').innerHTML=DAYS.map(d=>{const[a,b]=cnt(d);return `<button role="tab" id="tab-${d.key}" data-tab="${d.key}" aria-controls="pane" aria-selected="${d.key===cur}" class="${a===b?'full':''}" style="--c:var(--${d.base})" aria-label="${d.dzien_tygodnia}, ${d.dd} ${U.mon[d.mm]}: ${esc(d.tytul)}, ${a} ${U.of} ${b}"><small>${U.wd[d.wd]}</small><b>${d.dd}</b></button>`}).join('')}
+function render(){const x=[$('secs').scrollLeft,$('days').scrollLeft];tabs();$('secs').scrollLeft=x[0];$('days').scrollLeft=x[1];
+ const b=$('tab-'+cur),r=b.parentElement;if(b.offsetLeft<r.scrollLeft+r.offsetLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.offsetLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-r.clientWidth/2+30;
+ const d=day(cur);$('pane').setAttribute('aria-labelledby','tab-'+cur);$('pane').innerHTML=d?dayPane(d):PANE[cur]()}
+function go(k,push){if(!ALL.includes(k))k='trasa';const ch=k!==cur;cur=k;if(ch)view=0;render();if(push)try{history.replaceState(null,'','#'+L+'-'+k)}catch(e){location.hash=L+'-'+k}
+ const n=document.querySelector('.nav'),y=n.previousElementSibling.offsetHeight;if(ch&&scrollY>y)scrollTo(0,y)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-view],[data-go],[data-th],[data-lang],a[href^="#"],#next,#reset');if(!t)return;
+ if(t.dataset.tab)go(t.dataset.tab,1);else if(t.dataset.view){view=+t.dataset.view;render()}else if(t.dataset.th)theme(t.dataset.th);else if(t.dataset.lang){lang(t.dataset.lang);go(cur,1)}
+ else if(t.dataset.go){const l=document.querySelector(`.stop[data-p="${t.dataset.go}"]`)||document.querySelector(`.box[data-p="${t.dataset.go}"]`);if(l){l.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit')}}
+ else if(t.id==='next'){tf=(tf+1)%D.ciekawostki.length;render();$('next').focus()}else if(t.id==='reset'){day(cur).punkty.forEach(s=>delete TICK[s.id]);set('sl-ticks',TICK);render()}
+ else{e.preventDefault();go(t.getAttribute('href').slice(1),1);scrollTo(0,document.querySelector('.hero').offsetHeight)}});
+document.addEventListener('keydown',e=>{const m=e.target.closest?.('.mk');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ if(e.target.role==='tab'||e.target.getAttribute?.('role')==='tab')if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go(ALL[(ALL.indexOf(cur)+(e.key==='ArrowRight'?1:ALL.length-1))%ALL.length],1);$('tab-'+cur).focus()}});
+$('pane').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked)TICK[i]=1;else delete TICK[i];set('sl-ticks',TICK);const y=scrollY;render();scrollTo(0,y);$('t-'+i)?.focus({preventScroll:true})});
+// #en-dzien-4 otwiera od razu po angielsku; samo #dzien-4 też działa
+const parse=()=>{const m=location.hash.slice(1).match(/^(?:(pl|en)-)?(.+)$/);return{l:m?.[1],k:m?.[2]}};
+addEventListener('hashchange',()=>{const h=parse();if(h.l&&h.l!==L)lang(h.l);go(h.k)});
+function lang(l,save=1){L=l;U=UI[l];D=DATA[l];P=Object.fromEntries(D.miejsca.map(p=>[p.id,p]));DAYS=mkDays();document.documentElement.lang=l;
+ for(const [i,k] of [['when','when'],['foot','foot'],['attr','attr'],['thL','light'],['thD','dark']])$(i).textContent=U[k];$('thG').setAttribute('aria-label',U.theme);$('nav').setAttribute('aria-label',U.nav);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ const n=Math.round((Date.parse('2027-01-21')-Date.parse(today))/864e5),d=byDate(today);$('count').textContent=n>0?U.count(n):d?U.dayOf(d.nr):U.over;if(save)set('sl-lang',l)}
+function theme(t,save=1){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));if(save)set('sl-theme',t)}
+theme(get('sl-theme',0)||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),0);
+$('tr').innerHTML=[470,548,626].map(x=>`<g transform="translate(${x} 262)"><rect width="74" height="32" rx="6" fill="#1f5fc0"/><path d="M0 22h74v4H0z" fill="#fff"/>${[8,24,40,56].map(w=>`<rect x="${w}" y="7" width="11" height="10" rx="2" fill="#ffe6a0"/>`).join('')}</g>`).join('');
+{const h=parse(),s=get('sl-lang',0);lang(h.l||(UI[s]?s:(navigator.language||'').startsWith('pl')?'pl':'en'),0);cur=ALL.includes(h.k)?h.k:byDate(today)?.key||'trasa'}
+render();
+}
+</script>
+</body>
+</html>
